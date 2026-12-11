@@ -34,12 +34,32 @@
   h1,h2,h3,.jua{font-family:Jua,Pretendard,sans-serif;font-weight:400;margin:0}
   button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
   input{font-family:inherit}
+  /* 첫 줄(타이틀·자물쇠·바구니)만 상단에 붙어 있고, 탭·검색·필터는 스크롤과 함께 올라가요 */
   .bar{
     position:sticky; top:0; z-index:30;
-    background:var(--bg-blur); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-    padding-top:env(safe-area-inset-top);
+    background:var(--bg-blur); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+    border-bottom:1px solid transparent;
+    padding-top:env(safe-area-inset-top); padding-bottom:8px;
+    transition:background .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
+  .bar.stuck{
+    background:var(--bg); border-bottom-color:var(--line);
+    box-shadow:0 3px 12px rgba(140,115,40,.09);
+  }
+  .to-top{
+    position:fixed; right:16px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:40;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    width:50px; height:50px; border-radius:16px;
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    box-shadow:0 6px 16px rgba(140,115,40,.16);
+    font-size:9px; font-weight:800; letter-spacing:.8px; line-height:1;
+    opacity:0; transform:translateY(10px) scale(.92); pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .to-top.show{opacity:1; transform:none; pointer-events:auto}
+  .to-top:active{transform:scale(.96)}
+  .to-top svg{display:block;flex-shrink:0}
   .bar-in{max-width:1000px;margin:0 auto;padding:10px 14px 0;display:flex;align-items:center;gap:10px}
   .brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
   .brand-mark{font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
@@ -392,7 +412,7 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   /* ---- top tab segments ---- */
-  .tabs-row{padding:8px 14px 0;max-width:1000px;margin:0 auto}
+  .tabs-row{padding:0 14px 0;max-width:1000px;margin:0 auto}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:4px}
   .tabs button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;padding:8px 5px;
     font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;line-height:1.3}
@@ -542,11 +562,12 @@
   }
   .dice.rolling{animation:diceRoll .52s cubic-bezier(.32,.68,.3,1) 1 both}
   @media (prefers-reduced-motion: reduce){
-    .sheet,.dock,.toast{transition:none}
+    .sheet,.dock,.toast,.to-top{transition:none}
     .dice.rolling{animation:none}
   }
   @media (min-width:900px){
-    .tabs-row{padding:12px 28px 0;max-width:1280px}
+    .tabs-row{padding:4px 28px 0;max-width:1280px}
+    .to-top{right:24px;bottom:calc(26px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:18px;font-size:10.5px}
     .tabs button{font-size:17px;padding:11px 10px;gap:8px;border-radius:14px}
     .tabs button .em{font-size:21px}
     .steps.simple>li{font-size:19px;line-height:1.62;gap:10px}
@@ -579,7 +600,7 @@
   <path d="M0,0 L10,5 L0,10 z" fill="#FFAA8F"/></marker>
 </defs></svg>
 
-<header class="bar">
+<header class="bar" id="topBar">
   <div class="bar-in">
     <div class="brand">
       <span class="brand-mark" id="brandMark">🧪</span>
@@ -596,6 +617,9 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.75-1.4L21 7H6"/></svg><span class="n" id="cartN">0</span>
     </button>
   </div>
+</header>
+
+<div class="bar-tools">
   <div class="tabs-row">
     <div class="tabs" role="tablist" aria-label="놀이 고르기">
       <button type="button" role="tab" id="tabLab" data-tab-btn="lab" class="on" aria-selected="true"><span class="em">🧪</span><span class="tx">윤우의 실험실</span></button>
@@ -611,7 +635,7 @@
   </div>
   <div class="chips" id="catChips" role="tablist" aria-label="카테고리"></div>
   <div class="levels" id="lvChips" aria-label="연령"></div>
-</header>
+</div>
 
 <main>
   <div class="stats" id="stats"></div>
@@ -619,6 +643,11 @@
   <div class="empty" id="empty" hidden><span class="big">🔎</span>조건에 맞는 실험이 없어요.<br>검색어를 지우거나 다른 연령을 눌러보세요.</div>
   <p class="empty" id="footNote" style="padding-top:26px">실험은 모두 어른과 함께, 안전 규칙을 지켜서 해요 💛</p>
 </main>
+
+<button type="button" class="to-top" id="toTop" aria-label="페이지 맨 위로 이동">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5.6"/><path d="M5.6 12 12 5.6 18.4 12"/></svg>
+  <span>TOP</span>
+</button>
 
 <!-- detail sheet -->
 <div class="sheet" id="detail" aria-hidden="true" role="dialog" aria-label="설명서">
@@ -3127,6 +3156,33 @@ function rollDice(){
   }
   document.addEventListener('touchend', finish, {passive:true});
   document.addEventListener('touchcancel', finish, {passive:true});
+})();
+
+/* ---------------- sticky first row + back to top ---------------- */
+(function(){
+  var bar=document.getElementById('topBar');
+  var top=document.getElementById('toTop');
+  if(!bar || !top) return;
+  var queued=false;
+  function apply(){
+    queued=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+    if(y>2) bar.classList.add('stuck'); else bar.classList.remove('stuck');
+    if(y>200) top.classList.add('show'); else top.classList.remove('show');
+  }
+  function onScroll(){
+    if(queued) return;
+    queued=true;
+    if(window.requestAnimationFrame) requestAnimationFrame(apply);
+    else setTimeout(apply,16);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  top.addEventListener('click', function(){
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{ window.scrollTo({top:0, behavior: reduce?'auto':'smooth'}); }
+    catch(e){ window.scrollTo(0,0); }
+  });
+  apply();
 })();
 
 /* ---------------- init ---------------- */
