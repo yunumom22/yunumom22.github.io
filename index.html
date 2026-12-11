@@ -115,8 +115,12 @@
   .b4{background:#F08A72} .b5{background:var(--mint)} .b6{background:var(--sky)} .b7{background:var(--amber)} .b8{background:var(--grape)}
   .cat-tag{position:absolute;top:8px;right:8px;z-index:2;font-size:11px;background:rgba(255,255,255,.86);
     color:#3A2F27;border-radius:8px;padding:2px 6px;font-weight:700}
-  .new-tag{position:absolute;bottom:8px;left:8px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.4px;
+  .new-tag{position:absolute;bottom:8px;right:8px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.4px;
     background:#FF4E6A;color:#fff;border-radius:7px;padding:2px 6px;box-shadow:0 2px 6px rgba(255,78,106,.35)}
+  /* 완료한 항목에 내가 매긴 별점 (카드 이미지 좌측 하단) */
+  .star-badge{position:absolute;bottom:7px;left:7px;z-index:4;font-size:10px;line-height:1;letter-spacing:-.5px;
+    background:rgba(255,255,255,.93);border:1px solid #F0D9A8;border-radius:8px;padding:3px 5px;
+    box-shadow:0 2px 6px rgba(180,140,40,.22)}
   .stamp{
     position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none;
   }
@@ -332,6 +336,54 @@
   }
   .gate-go.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
   .gate-go[hidden]{display:none}
+  /* ---- 완료 별점 + 추천 ---- */
+  .rate{
+    width:100%;max-width:352px;max-height:calc(100% - 8px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:20px 16px 16px;box-shadow:0 18px 44px rgba(0,0,0,.24);text-align:center;
+  }
+  .rate h3{font-family:Jua,sans-serif;font-size:19px;line-height:1.35;margin:0 0 4px}
+  .rate p.sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.45}
+  .rate-stars{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+  .rate-btn{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
+    transition:transform .1s ease,border-color .1s ease;
+  }
+  .rate-btn:active{transform:scale(.975)}
+  .rate-btn.on{border-color:var(--brand);background:var(--brand-soft)}
+  .rate-btn .st{font-size:21px;letter-spacing:1px;line-height:1;flex:0 0 auto}
+  .rate-btn .lb{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .rate-btn .lb b{font-size:14.5px;font-weight:800}
+  .rate-btn .lb small{font-size:11px;color:var(--muted);font-weight:700}
+  .rate-skip{margin-top:14px;font-size:12.5px;color:var(--muted);font-weight:800;
+    text-decoration:underline;background:none;border:0;padding:4px 8px}
+  .rate-hero{font-size:30px;letter-spacing:2px;line-height:1;margin:0 0 8px;animation:ratePop .4s ease-out}
+  @keyframes ratePop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+  .rate-cards{display:flex;flex-direction:column;gap:9px;margin:14px 0 2px}
+  .rate-card{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:8px 10px 8px 8px;
+    transition:transform .1s ease;
+  }
+  .rate-card:active{transform:scale(.985)}
+  .rate-card .thumb{width:54px;height:54px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:var(--art-bg);display:block}
+  .rate-card .thumb img,.rate-card .thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+  .rate-card .inf{flex:1;min-width:0;display:block}
+  .rate-card .inf b{display:block;font-size:13.5px;line-height:1.3;font-weight:800;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rate-card .inf .mt{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rate-card .go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--brand);
+    background:var(--brand-soft);border-radius:9px;padding:5px 8px}
+  .rate-all{font-size:13.5px;font-weight:700;color:var(--ink);background:var(--mint-soft);
+    border-radius:14px;padding:12px;line-height:1.5;margin:12px 0 0}
+  .rate-row{display:flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .rate-row b{font-size:12px;color:var(--muted);flex:0 0 auto}
+  .rate-row-st{flex:1;min-width:0;font-size:14px;letter-spacing:1px}
+  .rate-fix{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--brand);
+    background:var(--brand-soft);border-radius:9px;padding:6px 9px}
   .toast{
     position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
     background:var(--toast-bg);color:var(--toast-ink);border:var(--toast-border);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;
@@ -425,6 +477,23 @@
     .stats{font-size:16px;margin-bottom:16px}
     .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
     .badge,.cat-tag,.new-tag{font-size:13.5px;padding:4px 10px}
+    .star-badge{font-size:14px;padding:4px 7px;bottom:10px;left:10px}
+    .rate{max-width:440px;padding:26px 22px 20px}
+    .rate h3{font-size:24px}
+    .rate p.sub{font-size:15px}
+    .rate-btn{padding:16px 18px;gap:14px;border-radius:18px}
+    .rate-btn .st{font-size:28px}
+    .rate-btn .lb b{font-size:19px}
+    .rate-btn .lb small{font-size:14px}
+    .rate-hero{font-size:42px}
+    .rate-card .thumb{width:72px;height:72px}
+    .rate-card .inf b{font-size:18px}
+    .rate-card .inf .mt{font-size:14px}
+    .rate-card .go{font-size:15px;padding:7px 12px}
+    .rate-all,.rate-skip{font-size:16px}
+    .rate-row b{font-size:15px}
+    .rate-row-st{font-size:20px}
+    .rate-fix{font-size:15px;padding:8px 12px}
     .card .body{padding:15px 16px 16px;gap:8px}
     .card .meta{font-size:14.5px}
     .card h3{font-size:24px;line-height:1.25}
@@ -677,6 +746,11 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- 완료 별점 + 추천 -->
+<div class="gate-bg" id="rateBg" hidden role="dialog" aria-modal="true" aria-label="별점 남기기">
+  <div class="rate" id="rateCard"></div>
+</div>
 
 <div id="shopLinkPool" hidden>
   <a class="mb cp" data-shop-cp="volcano_0" href="https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%ED%82%B9%EC%86%8C%EB%8B%A4&amp;rocketAll=true" aria-label="베이킹소다 2큰술 쿠팡에서 보기">쿠팡</a>
@@ -1820,6 +1894,13 @@ const TABS = {
     cartBtn:'🧺 오늘 실험 담기', cartBtnOn:'🧺 담겨 있어요',
     doneBtn:'✓ 완료 도장', doneBtnOn:'✓ 완료했어요',
     doneToast:'🏅 실험 완료! 도장 쾅!', undoT:'도장을 뺐어요',
+    rateTitle:'실험은 어땠어?',
+    rateHint:'윤우의 솔직한 마음을 알려줘!',
+    rateLabels:['조금 아쉬워','재밌었어','최고야!'],
+    rateSubs:['다음엔 다른 걸 해볼까?','또 해보고 싶어','또 하고 싶어!'],
+    rateMsgs:['조금 아쉬웠구나.. 이런 색다른 실험은 어때?','흥미로웠어! 비슷한 실험도 시도해볼까?','너무 재밌어! 이런 실험 더 추천해줘!'],
+    rateAll:'모든 실험을 다 해봤어! 정말 대단해 🎉',
+    rateNext:'다음에 할래요',
     hintYt:'아래 빨간 버튼을 누르면 유튜브 앱에서 영상을 볼 수 있어요.',
     hintIg:'아래 버튼을 누르면 인스타그램에서 릴스 영상을 볼 수 있어요.',
     hintNone:'영상이 없는 실험이에요. 사진을 보고 천천히 따라 해 보세요.'
@@ -1838,6 +1919,13 @@ const TABS = {
     cartBtn:'🧺 오늘 만들기 담기', cartBtnOn:'🧺 담겨 있어요',
     doneBtn:'✓ 완료 도장', doneBtnOn:'✓ 완성했어요',
     doneToast:'🏅 완성! 도장 쾅!', undoT:'도장을 뺐어요',
+    rateTitle:'작품은 어땠어?',
+    rateHint:'윤우의 솔직한 마음을 알려줘!',
+    rateLabels:['조금 아쉬워','재밌었어','최고야!'],
+    rateSubs:['다음엔 다른 걸 만들어볼까?','또 만들어보고 싶어','또 만들고 싶어!'],
+    rateMsgs:['조금 아쉬웠구나.. 이런 색다른 작품은 어때?','흥미로웠어! 비슷한 작품도 만들어볼까?','너무 재밌어! 이런 작품 더 추천해줘!'],
+    rateAll:'모든 작품을 다 만들어봤어! 정말 대단해 🎉',
+    rateNext:'다음에 할래요',
     hintYt:'아래 빨간 버튼을 누르면 유튜브 앱에서 영상을 볼 수 있어요.',
     hintIg:'아래 버튼을 누르면 인스타그램에서 원본 릴스를 볼 수 있어요.',
     hintNone:'그림을 보고 천천히 따라 해 보세요.'
@@ -1906,7 +1994,8 @@ const SK = {
   cart:id=>PRE(id)+'_cart_'+id,
   done:id=>PRE(id)+'_done_'+id,
   prep:(id,i)=>PRE(id)+'_prep_'+id+'_'+i,
-  step:(id,i)=>PRE(id)+'_step_'+id+'_'+i
+  step:(id,i)=>PRE(id)+'_step_'+id+'_'+i,
+  rate:id=>PRE(id)+'_rate_'+id
 };
 /* 계정별 저장: 로그인하면 u_<아이디>_ 접두어가 붙고, 비로그인은 기존 exp_/art_ 키 그대로 */
 function nsKey(k){ return (acct ? 'u_'+acct+'_' : '') + k; }
@@ -1923,15 +2012,16 @@ let acct = null;
   }catch(e){}
 })();
 const S = {
-  tab:'lab', cart:new Set(), done:new Set(), prep:new Set(), step:new Set(),
+  tab:'lab', cart:new Set(), done:new Set(), prep:new Set(), step:new Set(), rate:new Map(),
   f:{ lab:{cat:'all', lv:0, q:''}, art:{cat:'all', lv:0, q:''} },
   open:null, cur:null
 };
 function readSaved(){
-  S.cart.clear(); S.done.clear(); S.prep.clear(); S.step.clear();
+  S.cart.clear(); S.done.clear(); S.prep.clear(); S.step.clear(); S.rate.clear();
   ALL.forEach(it=>{
     if (LS.get(SK.cart(it.id))==='1') S.cart.add(it.id);
     if (LS.get(SK.done(it.id))==='1') S.done.add(it.id);
+    const rv=parseInt(LS.get(SK.rate(it.id))||'0',10); if(rv>=1 && rv<=3) S.rate.set(it.id,rv);
     it.mat.forEach((m,i)=>{ if (LS.get(SK.prep(it.id,i))==='1') S.prep.add(it.id+'_'+i); });
     it.steps.forEach((s,i)=>{ if (LS.get(SK.step(it.id,i))==='1') S.step.add(it.id+'_'+i); });
   });
@@ -2019,6 +2109,11 @@ function cardMatsHTML(it){
     return '<span class="cm'+(ok?' ok':'')+'">'+(ok?'✓ ':'')+label+'</span>';
   }).join('')+'</div>';
 }
+function starBadgeHTML(id){
+  const r=S.rate.get(id)||0;
+  if(!S.done.has(id) || !r) return '';
+  return '<span class="star-badge" aria-label="내 별점 '+r+'개">'+'⭐'.repeat(r)+'</span>';
+}
 function cardHTML(it){
   const t=TABS[it.tab], c=t.cats[it.cat];
   const inCart=S.cart.has(it.id), isDone=S.done.has(it.id);
@@ -2027,6 +2122,7 @@ function cardHTML(it){
     + '<span class="badge b'+it.lv+'">'+LV[it.lv]+'</span>'
     + '<span class="cat-tag">'+c.emoji+'</span>'
     + (it.isNew?'<span class="new-tag">NEW</span>':'')
+    + starBadgeHTML(it.id)
     + (isDone?'<span class="stamp"><i>'+t.stamp+'</i></span>':'')
     + '</div>'
     + '<div class="body">'
@@ -2068,6 +2164,12 @@ function syncCard(id){
   const old=art.querySelector('.stamp');
   if(isDone && !old){ const s=document.createElement('span'); s.className='stamp'; s.innerHTML='<i>'+TABS[it.tab].stamp+'</i>'; art.appendChild(s); }
   if(!isDone && old){ old.remove(); }
+  const sb=art.querySelector('.star-badge');
+  const sr=S.rate.get(id)||0;
+  if(isDone && sr){
+    if(sb){ sb.textContent='⭐'.repeat(sr); sb.setAttribute('aria-label','내 별점 '+sr+'개'); }
+    else { const n=document.createElement('span'); n.className='star-badge'; n.setAttribute('aria-label','내 별점 '+sr+'개'); n.textContent='⭐'.repeat(sr); art.appendChild(n); }
+  } else if(sb){ sb.remove(); }
   const matsEl=card.querySelector('.card-mats');
   if(matsEl) matsEl.outerHTML=cardMatsHTML(it);
 }
@@ -2118,6 +2220,7 @@ function openDetail(id){
   });
   h+='</ol></div>';
   h+='<div class="sect"><div class="why"><b>'+t.whyTitle+'</b>'+it.why+'</div></div>';
+  h+='<div class="sect" id="dtRate"'+(S.done.has(it.id)?'':' hidden')+'>'+rateRowHTML(it)+'</div>';
   h+='<p class="dt-line" style="margin-top:16px;font-size:12px">'+(it.igUrl?t.hintIg:(it.tab==='lab'?t.hintYt:t.hintNone))+'</p>';
   h+='</div>';
   $('#detailBody').innerHTML=h;
@@ -2148,6 +2251,95 @@ function openSheet(which){
   document.body.style.overflow='hidden';
   const el=document.getElementById(which);
   el.classList.add('open'); el.setAttribute('aria-hidden','false');
+}
+
+/* ---------------- 완료 별점 + 추천 ---------------- */
+let rateId=null;
+function rateRowHTML(it){
+  const rv=S.rate.get(it.id)||0;
+  return '<div class="rate-row"><b>내 별점</b><span class="rate-row-st">'
+    + (rv?'⭐'.repeat(rv):'아직 없어요')
+    + '</span><button class="rate-fix" data-rate-edit="'+it.id+'">'+(rv?'별점 바꾸기':'별점 남기기')+'</button></div>';
+}
+function updateRateRow(id){
+  const el=document.getElementById('dtRate');
+  const it=byId(id);
+  if(!el || !it || S.cur!==id) return;
+  el.hidden = !S.done.has(id);
+  el.innerHTML = rateRowHTML(it);
+}
+function starStr(n){ return '⭐'.repeat(n); }
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const tm=a[i]; a[i]=a[j]; a[j]=tm; }
+  return a;
+}
+/* 별점별 추천: 1개는 다른 카테고리, 2·3개는 같은 카테고리 + 같은 연령대 우대 */
+function recommendFor(it, n){
+  const t=TABS[it.tab];
+  const undone=t.items.filter(x=>x.id!==it.id && !S.done.has(x.id));
+  if(!undone.length) return [];
+  if(n===1){
+    let picks=shuffle(undone.filter(x=>x.cat!==it.cat)).slice(0,2);
+    if(!picks.length) picks=shuffle(undone.slice()).slice(0,2);
+    else if(picks.length<2){
+      const rest=undone.filter(x=>picks.indexOf(x)<0);
+      picks=picks.concat(shuffle(rest).slice(0,2-picks.length));
+    }
+    return picks;
+  }
+  const score=x=>(x.cat===it.cat?4:0)+(x.lv===it.lv?2:0)+(Math.abs(x.lv-it.lv)===1?1:0);
+  const buckets={};
+  undone.forEach(x=>{ const s=score(x); if(!buckets[s]) buckets[s]=[]; buckets[s].push(x); });
+  let order=[];
+  Object.keys(buckets).map(Number).sort((a,b)=>b-a).forEach(s=>{ order=order.concat(shuffle(buckets[s])); });
+  return order.slice(0,2);
+}
+function rateCardHTML(x){
+  const tt=TABS[x.tab], c=tt.cats[x.cat];
+  return '<button class="rate-card" data-rate-go="'+x.id+'">'
+    + '<span class="thumb">'+artOf(x)+'</span>'
+    + '<span class="inf"><b>'+x.t+'</b>'
+    + '<span class="mt">'+c.emoji+' '+c.name+' · '+LV[x.lv]+' · ⏱ '+x.time+'</span></span>'
+    + '<span class="go">보기 ›</span></button>';
+}
+function openRate(id){
+  const it=byId(id); if(!it) return;
+  rateId=id;
+  renderRatePick();
+  $('#rateBg').hidden=false;
+}
+function closeRate(){ $('#rateBg').hidden=true; rateId=null; }
+function renderRatePick(){
+  const it=byId(rateId); if(!it) return;
+  const t=TABS[it.tab], cur=S.rate.get(rateId)||0;
+  let h='<h3>'+t.rateTitle+'</h3><p class="sub">'+t.rateHint+'</p><div class="rate-stars">';
+  [1,2,3].forEach(n=>{
+    h+='<button class="rate-btn'+(cur===n?' on':'')+'" data-rate-pick="'+n+'">'
+      + '<span class="st">'+starStr(n)+'</span>'
+      + '<span class="lb"><b>'+t.rateLabels[n-1]+'</b><small>'+t.rateSubs[n-1]+'</small></span></button>';
+  });
+  h+='</div><button class="rate-skip" data-rate-x="1">'+(cur?'그냥 닫을래요':t.rateNext)+'</button>';
+  $('#rateCard').innerHTML=h;
+}
+function pickRate(n){
+  const it=byId(rateId); if(!it || n<1 || n>3) return;
+  S.rate.set(it.id, n); LS.set(SK.rate(it.id), String(n));
+  syncCard(it.id); updateRateRow(it.id);
+  renderRateResult(n);
+}
+function renderRateResult(n){
+  const it=byId(rateId); if(!it) return;
+  const t=TABS[it.tab];
+  const picks=recommendFor(it, n);
+  let h='<div class="rate-hero" aria-hidden="true">'+starStr(n)+'</div>'
+    + '<h3>'+t.rateMsgs[n-1]+'</h3>';
+  if(picks.length){
+    h+='<div class="rate-cards">'+picks.map(rateCardHTML).join('')+'</div>';
+  }else{
+    h+='<p class="rate-all">'+t.rateAll+'</p>';
+  }
+  h+='<button class="rate-skip" data-rate-x="1">닫기</button>';
+  $('#rateCard').innerHTML=h;
 }
 
 /* ---------------- accounts UI ---------------- */
@@ -2319,6 +2511,14 @@ function openCart(){
 
 /* ---------------- actions ---------------- */
 document.addEventListener('click', function(ev){
+  const rt=ev.target.closest('[data-rate-pick],[data-rate-go],[data-rate-edit],[data-rate-x]');
+  if(rt){
+    ev.preventDefault(); ev.stopPropagation();
+    if(rt.hasAttribute('data-rate-pick')){ pickRate(+rt.getAttribute('data-rate-pick')); return; }
+    if(rt.hasAttribute('data-rate-edit')){ openRate(rt.getAttribute('data-rate-edit')); return; }
+    if(rt.hasAttribute('data-rate-go')){ const rid=rt.getAttribute('data-rate-go'); closeRate(); openDetail(rid); return; }
+    closeRate(); return;
+  }
   const tb=ev.target.closest('[data-tab-btn]');
   if(tb){ setTab(tb.getAttribute('data-tab-btn')); return; }
   if(ev.target.closest('#authBtn')){ openAuth(); return; }
@@ -2398,13 +2598,24 @@ $('#footCart').addEventListener('click',()=>{ if(S.cur) toggleCart(S.cur); });
 $('#footDone').addEventListener('click',()=>{
   const it=byId(S.cur); if(!it) return;
   const t=TABS[it.tab];
-  if(S.done.has(it.id)){ S.done.delete(it.id); LS.del(SK.done(it.id)); toast(t.undoT); }
-  else { S.done.add(it.id); LS.set(SK.done(it.id),'1'); toast(t.doneToast); }
-  syncCard(it.id); syncFoot(it); $('#stats').innerHTML=statsHTML(visible());
+  if(S.done.has(it.id)){
+    S.done.delete(it.id); LS.del(SK.done(it.id));
+    S.rate.delete(it.id); LS.del(SK.rate(it.id));
+    toast(t.undoT);
+    syncCard(it.id); syncFoot(it); updateRateRow(it.id); $('#stats').innerHTML=statsHTML(visible());
+    return;
+  }
+  S.done.add(it.id); LS.set(SK.done(it.id),'1'); toast(t.doneToast);
+  syncCard(it.id); syncFoot(it); updateRateRow(it.id); $('#stats').innerHTML=statsHTML(visible());
+  openRate(it.id);
 });
 $('#q').addEventListener('input', ev=>{ S.f[S.tab].q=ev.target.value; renderGrid(); });
 document.addEventListener('keydown', ev=>{
-  if(ev.key==='Escape'){ const op=document.querySelector('.sheet.open'); if(op) closeSheet(op.id); return; }
+  if(ev.key==='Escape'){
+    const rb=document.getElementById('rateBg');
+    if(rb && !rb.hidden){ closeRate(); return; }
+    const op=document.querySelector('.sheet.open'); if(op) closeSheet(op.id); return;
+  }
   if(ev.key==='Enter' && ev.target && (ev.target.id==='authId' || ev.target.id==='authPin')){
     ev.preventDefault(); doAuth('login'); return;
   }
@@ -2412,6 +2623,7 @@ document.addEventListener('keydown', ev=>{
     ev.preventDefault(); openDetail(ev.target.getAttribute('data-open'));
   }
 });
+$('#rateBg').addEventListener('click', ev=>{ if(ev.target.id==='rateBg') closeRate(); });
 
 /* ---------------- parental gate ---------------- */
 let gateAns=0, gateId='';
