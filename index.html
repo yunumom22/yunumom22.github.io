@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>윤우의 실험실·미술놀이</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#FFF9DF; --bg-blur:rgba(255,249,223,.94);
+    --card:#FFFFFF; --ink:#2D2926; --muted:#7E756B; --line:#EFE4BE;
+    --pgreen:#A8E6C1; --pgreen-ink:#165233; --pgreen-line:#83D4A4;
+    --brand:#FF7E67; --brand-soft:#FFE9E4;
+    --mint:#68CFA0; --mint-soft:#E2F7EC;
+    --grape:#9E86FF; --grape-soft:#EFEAFF;
+    --sky:#6AC2EC; --sky-soft:#E3F4FC;
+    --amber:#F0B443; --amber-soft:#FFF3D6;
+    --shadow:0 4px 16px rgba(140,115,40,.08);
+    --brand-line:#F6C0CB;
+    --chip-on-bg:#A8E6C1; --chip-on-ink:#165233; --chip-on-line:#83D4A4;
+    --toast-bg:#A8E6C1; --toast-ink:#165233; --toast-border:1px solid #83D4A4;
+    --art-bg:#FFF9EF;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+    line-height:1.45; -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  h1,h2,h3,.jua{font-family:Jua,Pretendard,sans-serif;font-weight:400;margin:0}
+  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  input{font-family:inherit}
+  .bar{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg-blur); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .bar-in{max-width:1000px;margin:0 auto;padding:10px 14px 0;display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+  .brand-mark{font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+  .brand h1{font-size:19px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .brand-txt{min-width:0;flex:1}
+  .brand-row{display:flex;align-items:center;gap:7px;min-width:0}
+  .sis{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;text-decoration:none;
+    background:#FFE1E6;color:#C1304A;border:1px solid #F6C0CB;border-radius:999px;
+    padding:3px 8px;font-size:10.5px;font-weight:800;white-space:nowrap;line-height:1.4;
+  }
+  .brand p{margin:1px 0 0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cart-btn{
+    position:relative;display:flex;align-items:center;gap:6px;
+    background:var(--brand-soft);border-radius:999px;padding:8px 12px 8px 10px;
+    font-size:15px;font-weight:700;color:var(--brand);
+  }
+  .cart-btn svg{display:block;flex-shrink:0}
+  .cart-btn .n{
+    background:var(--brand);color:#fff;border-radius:999px;min-width:20px;height:20px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 5px;
+  }
+  .search-row{gap:8px;padding-bottom:8px}
+  .search{
+    flex:1;display:flex;align-items:center;gap:7px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:0 11px;height:40px;min-width:0;
+  }
+  .search span{font-size:14px;opacity:.6}
+  .search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14px;color:var(--ink)}
+  .search input::placeholder{color:var(--muted);opacity:.8}
+  .dice{
+    width:40px;height:40px;border-radius:14px;background:var(--card);border:1px solid var(--line);
+    font-size:18px;display:flex;align-items:center;justify-content:center;
+  }
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 14px 8px;max-width:1000px;margin:0 auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;
+  }
+  .chip.on{background:var(--chip-on-bg);color:var(--chip-on-ink);border-color:var(--chip-on-line)}
+  .levels{display:flex;gap:6px;padding:0 14px 9px;max-width:1000px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+  .levels::-webkit-scrollbar{display:none}
+  .lv-chip{
+    flex:0 0 auto;border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+  }
+  .lv-chip.on{color:#fff}
+  .lv-chip.on[data-lv="0"]{background:var(--chip-on-bg);color:var(--chip-on-ink);border-color:var(--chip-on-line)}
+  .lv-chip.on[data-lv="4"]{background:#F08A72;border-color:#F08A72}
+  .lv-chip.on[data-lv="5"]{background:var(--mint);border-color:var(--mint)}
+  .lv-chip.on[data-lv="6"]{background:var(--sky);border-color:var(--sky)}
+  .lv-chip.on[data-lv="7"]{background:var(--amber);border-color:var(--amber)}
+  .lv-chip.on[data-lv="8"]{background:var(--grape);border-color:var(--grape)}
+  main{max-width:1000px;margin:0 auto;padding:12px 14px calc(176px + env(safe-area-inset-bottom))}
+  .stats{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+  .stats b{color:var(--ink);font-weight:700}
+  .stats .dot{opacity:.4}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:11px}
+  .grid[hidden]{display:none}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative;
+    text-align:left;padding:0;transition:transform .12s ease;
+  }
+  .card:active{transform:scale(.983)}
+  .card .art{aspect-ratio:1/1;position:relative;background:var(--art-bg)}
+  .card .art img,.card .art svg{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{
+    position:absolute;top:8px;left:8px;z-index:2;
+    font-size:10px;font-weight:800;letter-spacing:.2px;padding:3px 7px;border-radius:8px;color:#fff;
+  }
+  .b4{background:#F08A72} .b5{background:var(--mint)} .b6{background:var(--sky)} .b7{background:var(--amber)} .b8{background:var(--grape)}
+  .cat-tag{position:absolute;top:8px;right:8px;z-index:2;font-size:11px;background:rgba(255,255,255,.86);
+    color:#3A2F27;border-radius:8px;padding:2px 6px;font-weight:700}
+  .new-tag{position:absolute;bottom:8px;left:8px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.4px;
+    background:#FF4E6A;color:#fff;border-radius:7px;padding:2px 6px;box-shadow:0 2px 6px rgba(255,78,106,.35)}
+  .stamp{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none;
+  }
+  .stamp i{
+    font-style:normal;font-family:Jua,sans-serif;font-size:15px;color:#D93A22;
+    border:3px double #D93A22;border-radius:10px;padding:3px 9px;transform:rotate(-13deg);
+    background:rgba(255,255,255,.72);letter-spacing:1px;animation:stampIn .34s ease-out;
+  }
+  @keyframes stampIn{
+    0%{transform:rotate(-13deg) scale(1.7);opacity:0}
+    65%{transform:rotate(-13deg) scale(.92);opacity:1}
+    100%{transform:rotate(-13deg) scale(1);opacity:1}
+  }
+  .card .body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .card .meta{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);font-weight:600}
+  .card .meta .t{display:inline-flex;align-items:center;gap:3px}
+  .card h3{font-size:15px;line-height:1.22;letter-spacing:-.2px}
+  .card .line{font-size:11px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+  .card-mats{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}
+  .cm,.m-chip{
+    font-size:10.5px;font-weight:600;line-height:1.25;padding:3px 6px;border-radius:7px;
+    background:var(--bg);color:var(--muted);border:1px solid var(--line);
+    max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .cm.ok{background:var(--mint-soft);color:#1E7A4D;border-color:#BDEBD2}
+  .add{
+    margin-top:auto;border-radius:11px;padding:7px 8px;font-size:12px;font-weight:800;
+    background:var(--brand-soft);color:var(--brand);border:1px solid transparent;
+    display:block;text-align:center;
+  }
+  .add.on{background:var(--brand);color:#fff}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:50px 20px;line-height:1.7}
+  .empty .big{font-size:40px;display:block;margin-bottom:8px}
+  /* sheets */
+  .sheet{
+    position:fixed;inset:0;z-index:80;background:var(--bg);
+    display:flex;flex-direction:column;
+    transform:translateY(103%);visibility:hidden;
+    transition:transform .3s cubic-bezier(.2,.85,.2,1),visibility .3s;
+  }
+  .sheet.open{transform:none;visibility:visible}
+  .sheet-top{
+    display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+    border-bottom:1px solid var(--line);background:var(--bg-blur);
+  }
+  .close{width:34px;height:34px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .sheet-top-t{font-family:Jua,sans-serif;font-size:16px;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-top .spacer{width:34px;flex:0 0 auto}
+  .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-x:hidden;min-width:0;
+    padding:0 0 calc(10px + env(safe-area-inset-bottom))}
+  .dt-art{aspect-ratio:4/3;width:100%;background:var(--art-bg);position:relative}
+  .dt-art img,.dt-art svg{width:100%;height:100%;object-fit:cover;display:block}
+  .dt-wrap{max-width:720px;margin:0 auto;padding:14px 14px 0;min-width:0}
+  .dt-kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .pill{font-size:11px;font-weight:800;border-radius:8px;padding:3px 8px;background:var(--card);border:1px solid var(--line)}
+  .pill.lv4{background:#FFE9E4;color:#D95E45;border-color:transparent}
+  .pill.lv5{background:var(--mint-soft);color:#2A9D68;border-color:transparent}
+  .pill.lv6{background:var(--sky-soft);color:#1E8CC4;border-color:transparent}
+  .pill.lv7{background:var(--amber-soft);color:#C48512;border-color:transparent}
+  .pill.lv8{background:var(--grape-soft);color:var(--grape);border-color:transparent}
+  .dt-title{font-size:24px;line-height:1.22;letter-spacing:-.4px}
+  .dt-line{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+  .sect{margin-top:20px}
+  .sect h4{font-family:Jua,sans-serif;font-size:15px;margin:0 0 9px;display:flex;align-items:center;gap:6px}
+  .sect h4 .n{font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:1px 6px;font-family:Pretendard,sans-serif;font-weight:700}
+  .mat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
+  .mat li label{
+    display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:9px 11px;font-size:13.5px;cursor:pointer;
+  }
+  .mat input{width:19px;height:19px;accent-color:var(--brand);flex:0 0 auto;margin:0}
+  .mat li label.checked{color:var(--muted);text-decoration:line-through;background:var(--bg)}
+  .mat li.matrow{
+    display:flex;align-items:center;gap:8px;min-width:0;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px 7px 11px;
+  }
+  .mat li.matrow.checked{background:var(--bg)}
+  .mat li.matrow label{
+    flex:1;min-width:0;background:transparent;border:none;border-radius:0;padding:2px 0;
+  }
+  .mat li.matrow label.checked{background:transparent}
+  .mbtns{display:grid;grid-template-columns:42px 48px;gap:4px;align-items:center;flex:0 0 auto}
+  a.mb,.mb{
+    font-size:11px;font-weight:800;border-radius:8px;padding:6px 0;text-decoration:none;
+    white-space:nowrap;line-height:1.2;text-align:center;display:block;
+  }
+  .mb-empty{display:block;height:1px}
+  /* 쿠팡·다이소 버튼: 브라우저 기본 링크 스타일에 밀리지 않게 a 태그에 직접 지정 */
+  a.mb.cp{background:#E62938;color:#FFFFFF;border:1px solid #CC1F2D}
+  a.mb.ds{background:#FF6B4A;color:#FFFFFF;border:1px solid #E85636}
+  a.mb.cp:visited{color:#FFFFFF}
+  a.mb.ds:visited{color:#FFFFFF}
+  .steps .stepcb{width:22px;height:22px;accent-color:var(--pgreen-ink);flex:0 0 auto;margin:1px 0 0;padding:0}
+  .steps .steptxt{flex:1;min-width:0}
+  .steps li.done .steptxt{text-decoration:line-through;color:var(--muted);opacity:.72}
+  .steps li.done .stepnum{background:var(--bg);color:var(--muted)}
+  .why{
+    background:var(--grape-soft);border-radius:16px;padding:13px 14px;font-size:13.5px;line-height:1.6;
+  }
+  .why b{display:block;font-size:12px;color:var(--grape);margin-bottom:4px;letter-spacing:.2px}
+  .safe{background:var(--brand-soft);border-radius:16px;padding:12px 14px 12px;font-size:13px}
+  .safe b{display:block;font-size:12px;color:var(--brand);margin-bottom:5px}
+  .safe ul{margin:0;padding-left:17px}
+  .safe li{margin:2px 0;line-height:1.5}
+  .sheet-foot{
+    flex-shrink:0;background:var(--bg-blur);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  }
+  .yt[hidden]{display:none}
+  .foot-inner{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+  .yt{
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;
+    background:#F47A70;border-radius:14px;padding:9px 12px;
+    border:0;font:inherit;width:100%;text-align:left;cursor:pointer;
+    -webkit-appearance:none;appearance:none;box-sizing:border-box;
+  }
+  .yt.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+  .coupang-box{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px}
+  .coupang-box h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+  .coupang-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .coupang-row:first-of-type{border-top:0;padding-top:2px}
+  .coupang-row .c-info{flex:1;min-width:0}
+  .coupang-row .c-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .coupang-row .c-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .coupang-row .c-meta b{color:#C83226}
+  .coupang-row .c-go{flex:0 0 auto;background:var(--pgreen);color:var(--pgreen-ink);font-size:12px;font-weight:800;padding:7px 10px;border-radius:10px;text-decoration:none}
+  .yt .ico{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:11px}
+  .yt .tx{flex:1;min-width:0}
+  .yt .tx b{display:block;font-size:13.5px}
+  .yt .tx small{display:block;font-size:11px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yt .ext{font-size:14px;opacity:.9}
+  .foot-btns{display:flex;gap:8px}
+  .btn{flex:1;border-radius:14px;padding:12px 10px;font-size:14px;font-weight:800}
+  .btn.ghost{background:var(--card);border:1px solid var(--line)}
+  .btn.ghost.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+  .btn.solid{background:var(--pgreen);color:var(--pgreen-ink)}
+  .btn.solid.on{background:var(--mint);color:#fff}
+  /* cart */
+  .cart-wrap{max-width:720px;margin:0 auto;padding:12px 14px 0;min-width:0}
+  .cart-sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px}
+  .cart-sum h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 8px}
+  .cart-sum .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .cart-sum .tag{font-size:11.5px;background:var(--mint-soft);color:#2A9D68;border-radius:8px;padding:4px 7px;font-weight:700}
+  .cart-item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px;margin-top:9px}
+  .cart-item .thumb{width:54px;height:54px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:var(--art-bg)}
+  .cart-item .thumb img,.cart-item .thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+  .cart-item .info{flex:1;min-width:0}
+  .cart-item .info h3{font-size:14px;line-height:1.25}
+  .cart-item .info p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+  .rm{width:30px;height:30px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12px;flex:0 0 auto}
+  .cart-group{margin-top:14px}
+  .cart-group h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 7px;display:flex;gap:6px;align-items:center}
+  .cart-group h4 span{font-size:10.5px;color:var(--muted);font-family:Pretendard,sans-serif;font-weight:700}
+  .shop-actions{display:flex;gap:8px;max-width:720px;margin:0 auto}
+  .shop-actions[hidden]{display:none}
+  .btn-cp,.btn-ds{
+    flex:1;border-radius:14px;padding:12px 10px;font-size:13px;font-weight:800;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .btn-cp{background:#FFE9E4;color:#C83226;border:1px solid #F7C2B8}
+  .btn-ds{background:var(--pgreen);color:var(--pgreen-ink);border:1px solid var(--pgreen-line)}
+  .shop-panel{max-width:720px;margin:12px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px}
+  .shop-panel[hidden]{display:none}
+  .shop-panel h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 4px}
+  .shop-panel p{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+  .shop-list{display:flex;flex-direction:column;gap:7px}
+  .shop-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;
+    text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;
+  }
+  .shop-item[hidden]{display:none}
+  .shop-item .s-go{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:8px;flex:0 0 auto}
+  .shop-item.cp .s-go{background:#FFE9E4;color:#C83226}
+  .shop-item.ds .s-go{background:var(--pgreen);color:var(--pgreen-ink)}
+  .ask{
+    display:flex;align-items:center;gap:8px;justify-content:center;margin:18px auto 0;max-width:720px;
+    background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:11px;font-size:12.5px;
+    color:var(--muted);text-decoration:none;
+  }
+  .ask[hidden]{display:none}
+  .gate-bg{
+    position:fixed;inset:0;z-index:110;background:rgba(45,41,38,.45);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .gate-bg[hidden]{display:none}
+  .gate{
+    width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);
+    border-radius:22px;padding:20px 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.22);text-align:center;
+  }
+  .gate h3{font-family:Jua,sans-serif;font-size:19px;margin:0 0 6px}
+  .gate p{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.45}
+  .gate-q{
+    font-family:Jua,sans-serif;font-size:28px;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;
+  }
+  .gate-in{
+    width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;
+    text-align:center;font-size:20px;font-weight:800;outline:none;background:#fff;color:var(--ink);
+  }
+  .gate-in:focus{border-color:var(--pgreen-line)}
+  .gate-err{min-height:18px;font-size:12px;color:#D93A22;font-weight:700;margin:6px 0 8px}
+  .gate-btns{display:flex;gap:8px}
+  .gate-btns button{flex:1;border-radius:12px;padding:11px;font-size:14px;font-weight:800}
+  .gate-cancel{background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+  .gate-ok{background:var(--pgreen);color:var(--pgreen-ink)}
+  .gate-go{
+    display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;
+    background:#F47A70;color:#fff;border-radius:12px;padding:12px;font-size:14px;font-weight:800;text-decoration:none;
+  }
+  .gate-go.ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)}
+  .gate-go[hidden]{display:none}
+  .toast{
+    position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    background:var(--toast-bg);color:var(--toast-ink);border:var(--toast-border);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:95;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---- top tab segments ---- */
+  .tabs-row{padding:8px 14px 0;max-width:1000px;margin:0 auto}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:4px}
+  .tabs button{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;padding:8px 5px;
+    font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;line-height:1.3}
+  .tabs button .tx{overflow:hidden;text-overflow:ellipsis}
+  .tabs button .em{font-size:15px;line-height:1}
+  .tabs button.on{background:var(--brand);color:#fff;box-shadow:0 3px 9px rgba(0,0,0,.12)}
+  /* ---- step cards ---- */
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+  .steps>li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 11px 8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);list-style:none}
+  .step-head{display:flex;gap:9px;align-items:flex-start}
+  .stepnum{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+    font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px;
+    font-family:Pretendard,sans-serif}
+  .steptxt{flex:1;min-width:0;font-size:14px;line-height:1.5}
+  .steps.cards .stepcb{accent-color:var(--brand)}
+  .stepfig{margin:9px 0 2px 31px;background:var(--art-bg);border:1px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
+  .stepfig svg{display:block;width:100%;height:auto}
+  .steps li.done .stepfig{opacity:.55}
+  .steps li.done .steptxt{text-decoration:line-through;color:var(--muted);opacity:.8}
+  .steps li.done .stepnum{background:var(--bg);color:var(--muted)}
+  /* ---- plain step list ---- */
+  .steps.simple{gap:9px}
+  .steps.simple>li{background:none;border:0;border-radius:0;box-shadow:none;padding:0;list-style:none;
+    display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+  .steps.simple .steptxt{font-size:inherit;line-height:inherit}
+  /* ---- account button / login ---- */
+  .auth-btn{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .auth-btn svg{display:block;flex-shrink:0}
+  .auth-btn .adot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;
+    background:var(--brand);border:1.5px solid var(--card);display:none}
+  .auth-btn.on{border-color:var(--brand-line)}
+  .auth-btn.on .adot{display:block}
+  .auth-wrap{max-width:480px;margin:0 auto;padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
+  .auth-hero{text-align:center;margin:2px 0 16px}
+  .auth-hero .big{font-size:40px;display:block;margin-bottom:6px;line-height:1}
+  .auth-hero h3{font-size:19px;line-height:1.3}
+  .auth-hero p{font-size:12.5px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+  .auth-f{display:block;margin-top:11px}
+  .auth-f span{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .auth-f input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;
+    font-size:16px;font-weight:700;background:var(--card);color:var(--ink);outline:none}
+  .auth-f input:focus{border-color:var(--brand)}
+  .auth-err{min-height:17px;font-size:12px;color:#D93A22;font-weight:700;margin:8px 0 0}
+  .auth-go{display:block;width:100%;text-align:center;margin-top:8px}
+  .auth-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:12px 0 0}
+  .auth-me{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+  .auth-me h3{font-size:18px}
+  .auth-me p{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+  .auth-btns{display:flex;gap:8px;margin-top:12px}
+  .auth-btns .auth-go{flex:1;width:auto;margin-top:0}
+  .auth-list{margin-top:18px}
+  .auth-list h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 8px;color:var(--muted)}
+  .auth-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-size:13.5px;font-weight:800;margin-top:6px;text-align:left}
+  .auth-chip .sw{font-size:11.5px;color:var(--brand);font-weight:800;flex:0 0 auto}
+
+  @media (min-width:700px){
+    .sis{font-size:12.5px;padding:4px 11px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+    .bar-in{padding:12px 22px 0}
+    .chips,.levels{padding-left:22px;padding-right:22px}
+    main{padding-left:22px;padding-right:22px}
+    .dt-title{font-size:28px}
+    .mat{grid-template-columns:1fr 1fr}
+    .steps .stepcb{width:26px;height:26px}
+  }
+  @media (min-width:900px){
+    .bar-in,.chips,.levels,main{max-width:1280px;padding-left:28px;padding-right:28px}
+    .brand-mark{font-size:34px}
+    .brand h1{font-size:28px}
+    .sis{font-size:14.5px;padding:5px 13px;gap:5px}
+    .brand p{font-size:16px}
+    .cart-btn{font-size:18px;padding:10px 16px 10px 14px}
+    .search{height:48px}
+    .search input{font-size:17px}
+    .dice{width:48px;height:48px;font-size:23px}
+    .chip{font-size:17px;padding:10px 18px}
+    .lv-chip{font-size:16px;padding:9px 15px}
+    .stats{font-size:16px;margin-bottom:16px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+    .badge,.cat-tag,.new-tag{font-size:13.5px;padding:4px 10px}
+    .card .body{padding:15px 16px 16px;gap:8px}
+    .card .meta{font-size:14.5px}
+    .card h3{font-size:24px;line-height:1.25}
+    .card .line{font-size:16px;line-height:1.42}
+    .card-mats{gap:6px;margin:4px 0 9px}
+    .cm{font-size:14.5px;padding:5px 9px;border-radius:9px}
+    .add{font-size:16.5px;padding:12px 14px}
+    .sheet-top-t{font-size:22px}
+    #detailBody{
+      display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);
+      gap:30px;align-items:start;max-width:1160px;width:100%;margin:0 auto;
+      padding:26px 28px calc(26px + env(safe-area-inset-bottom));
+    }
+    #detailBody .dt-art{
+      aspect-ratio:1/1;border-radius:22px;overflow:hidden;
+      box-shadow:var(--shadow);border:1px solid var(--line);
+      position:sticky;top:24px;
+    }
+    #detailBody .dt-wrap{max-width:none;margin:0;padding:0}
+    .pill{font-size:14.5px;padding:5px 11px}
+    .dt-title{font-size:38px}
+    .dt-line{font-size:19px}
+    .sect h4{font-size:22px}
+    .mat li label{font-size:18.5px;padding:12px 14px}
+    .mat input{width:24px;height:24px}
+    .steps li{font-size:19.5px;line-height:1.62}
+    .steps .stepnum{width:32px;height:32px;font-size:15px}
+    .steps .stepcb{width:30px;height:30px;margin-top:2px}
+    .why,.safe{font-size:18px;line-height:1.65}
+    .why b,.safe b{font-size:15px}
+    #detail .foot-inner{max-width:1160px;flex-direction:row;align-items:center;gap:12px}
+    #detail .foot-inner .yt{flex:1.15;min-width:0}
+    #detail .foot-inner .foot-btns{flex:1;min-width:0}
+    .yt .tx b{font-size:17.5px}
+    .yt .tx small{font-size:14px}
+    .btn{font-size:17.5px;padding:15px 14px}
+    .cart-wrap,.shop-actions,.shop-panel,.ask{max-width:980px}
+    .shop-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  }
+  @keyframes diceRoll{
+    0%{transform:rotate(0deg) scale(1)}
+    20%{transform:rotate(150deg) scale(1.16) translateY(-5px)}
+    45%{transform:rotate(330deg) scale(1.22) translateY(2px)}
+    70%{transform:rotate(520deg) scale(1.1) translateY(-4px)}
+    100%{transform:rotate(720deg) scale(1) translateY(0)}
+  }
+  .dice.rolling{animation:diceRoll .52s cubic-bezier(.32,.68,.3,1) 1 both}
+  @media (prefers-reduced-motion: reduce){
+    .sheet,.dock,.toast{transition:none}
+    .dice.rolling{animation:none}
+  }
+  @media (min-width:900px){
+    .tabs-row{padding:12px 28px 0;max-width:1280px}
+    .tabs button{font-size:17px;padding:11px 10px;gap:8px;border-radius:14px}
+    .tabs button .em{font-size:21px}
+    .steps.simple>li{font-size:19px;line-height:1.62;gap:10px}
+    .steps.cards>li{padding:14px 15px 12px;border-radius:18px}
+    .steps.cards .steptxt{font-size:19.5px;line-height:1.55}
+    .steps.cards .stepfig{margin:12px 0 4px 38px;padding:10px;border-radius:14px}
+    .mbtns{grid-template-columns:58px 66px;gap:6px}
+    a.mb{font-size:13.5px;padding:8px 0;border-radius:10px}
+    .auth-btn{width:48px;height:48px;border-radius:16px}
+    .auth-btn svg{width:24px;height:24px}
+    .auth-wrap{max-width:560px;padding:26px 0 30px}
+    .auth-hero h3{font-size:24px}
+    .auth-hero p{font-size:16px}
+    .auth-f span{font-size:15px}
+    .auth-f input{height:56px;font-size:20px}
+    .auth-go{font-size:17px}
+    .auth-note{font-size:14px}
+    .auth-me h3{font-size:22px}
+    .auth-me p{font-size:16px}
+    .auth-chip{font-size:16px;padding:14px 16px}
+  }
+
+</style>
+</head>
+<body data-tab="lab">
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="#E2374E"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="#FFAA8F"/></marker>
+</defs></svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <span class="brand-mark" id="brandMark">🧪</span>
+      <div class="brand-txt">
+        <div class="brand-row"><h1 id="brandTitle">윤우의 실험실</h1></div>
+        <p id="brandSub">오늘은 어떤 실험을 골라볼까?</p>
+      </div>
+    </div>
+    <button class="auth-btn" id="authBtn" aria-label="로그인" title="로그인">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.6" width="15" height="9.8" rx="2.6"/><path d="M8 10.6V7.9a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.4" fill="#111111" stroke="none"/><path d="M12 16.4v1.7"/></svg>
+      <span class="adot" aria-hidden="true"></span>
+    </button>
+    <button class="cart-btn" id="cartBtn" aria-label="준비물 바구니 열기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.75-1.4L21 7H6"/></svg><span class="n" id="cartN">0</span>
+    </button>
+  </div>
+  <div class="tabs-row">
+    <div class="tabs" role="tablist" aria-label="놀이 고르기">
+      <button type="button" role="tab" id="tabLab" data-tab-btn="lab" class="on" aria-selected="true"><span class="em">🧪</span><span class="tx">윤우의 실험실</span></button>
+      <button type="button" role="tab" id="tabArt" data-tab-btn="art" aria-selected="false"><span class="em">🎨</span><span class="tx">윤우의 미술놀이</span></button>
+    </div>
+  </div>
+  <div class="bar-in search-row">
+    <div class="search">
+      <span>🔍</span>
+      <input id="q" type="search" placeholder="실험 이름이나 재료로 찾기 (예: 식초)" autocomplete="off" aria-label="검색">
+    </div>
+    <button class="dice" id="diceBtn" aria-label="랜덤으로 하나 골라주기">🎲</button>
+  </div>
+  <div class="chips" id="catChips" role="tablist" aria-label="카테고리"></div>
+  <div class="levels" id="lvChips" aria-label="연령"></div>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><span class="big">🔎</span>조건에 맞는 실험이 없어요.<br>검색어를 지우거나 다른 연령을 눌러보세요.</div>
+  <p class="empty" id="footNote" style="padding-top:26px">실험은 모두 어른과 함께, 안전 규칙을 지켜서 해요 💛</p>
+</main>
+
+<!-- detail sheet -->
+<div class="sheet" id="detail" aria-hidden="true" role="dialog" aria-label="설명서">
+  <div class="sheet-top">
+    <div class="spacer"></div>
+    <div class="sheet-top-t" id="detailTop">설명서</div>
+    <button class="close" data-close="detail" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="detailBody"></div>
+  <div class="sheet-foot">
+    <div class="foot-inner">
+      <button type="button" class="yt" data-yt-id="volcano" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>국립광주과학관 · 사이언스파크 14 - 주방 속 화산 폭발</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="lemon" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:08부터] 국립어린이과학관 · 집에서 리코타치즈 만들기!│Fun! Fun! 과학실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="mentos" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:08부터] 국립어린이과학관 · 콜라 대폭발 실험│Fun! Fun! 과학실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="lava" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:08부터] 국립어린이과학관 · 반짝반짝! 라바램프 만들기│Fun! Fun! 과학실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="toothpaste" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립광주과학관 · 과학실험쇼 - 코끼리 치약실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="secret" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립대구과학관 Scientry · 우리만 아는 비밀편지 만들기</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="sugar" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:18부터] 국립어린이과학관 · 무지개탑 만들기│키즈과학콘텐츠│방콕! 과학실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="walking" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:10부터] 국립어린이과학관 · [어린이의 질문 10] 기름과 물은 왜 섞이지 않나요?</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="chroma" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:27부터] 국립중앙과학관 · [함께해요 과학실험] 색소를 분리해요! 크로마토그래피</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="milk" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립대구과학관 Scientry · 알록달록 우유 마블링</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="floatdraw" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:10부터] 국립어린이과학관 · 물에서 움직이는 그림│Fun! Fun! 과학실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="carnation" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[6:10부터] KBS 키즈 · 팡팡 과학 마법사 - 반반 꽃 만들기 (2022)</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="magnetfish" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:10부터] 국립부산과학관 · [온라인 전시해설] 낚자~! 자석물고기 낚시 [전지적 유아시점]</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="static" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>국립대구과학관 Scientry · 찌릿찌릿 풍선 정전기</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="magnetcar" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:15부터] 국립광주과학관 · [사이버 과학관] 사이언스 톡 - 자석으로 움직이는 물체를 멈출 수 있을까</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="whatsticks" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립중앙과학관 · [3분실험실] 시리얼이 자석에 붙는다고!?</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="cuprocket" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립대구과학관 Scientry · 날아라 종이컵~!</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="rubbercar" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:25부터] 국립중앙과학관 아카이브 Archive · 2022 가을 온앤오프 사이언스데이 - A-23 고무줄 동력 자동차 만들기</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="balloonrocket" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:08부터] 국립부산과학관 · [과학전시해설] 달을 향해 풍선 로켓 발사~! | 작용 반작용</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="aircannon" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립대구과학관 Scientry · 집에서도 만들기 쉬운 공기대포! | 사이언스 라이브 쇼 EP.02</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="pingpong" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:10부터] [공식]부산과학체험관 · 아하! 과학시연 - 공중부양 탁구공 마술로 알아보는 베르누이법칙</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="bottle" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>EBS 키즈 · 키득키득 실험실 - 빈 병 안의 풍선을 불 수 있을까?! #001</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="sodaballoon" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[8:20부터] EBS 키즈 · 두근두근 방방 - 풍선이 저절로 불어져요 #001</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="siphon" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>EBS Learning · 과학실험 사이펀 - Scifun 25회, 물에뜨고 싶은 사이펀의 꿈 #004</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="icefish" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:08부터] 국립부산과학관 · 얼음은 왜 녹을까?!</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="saltsugar" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>국립대구과학관 Scientry · 소금물을 찾아라!!!</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="icetreasure" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:10부터] 국립어린이과학관 · 과냉각│Science Experiment (과냉각·눈꽃·인공눈)</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="bean" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:43부터] 국립중앙과학관 · [함께해요 과학실험] 콩나물은 처음이라,,,</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="celery" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[2:42부터] 국립중앙과학관 · [함께해요 과학실험] 바쁘다 바빠, 식물의 하루! (증산작용 실험)</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="leaf" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] EBSi · 잎의 색소 분리하기 l Real 과학 실험</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt ig" data-yt-id="toothpasteboat" hidden><span class="ico">▶</span><span class="tx"><b>인스타그램 릴스 보기</b><small>@daeune84 · 치약 하나로 배가 움직인다고요?</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt ig" data-yt-id="pufferfish" hidden><span class="ico">▶</span><span class="tx"><b>인스타그램 릴스 보기</b><small>@jihyemom_official · 화난 복어 풍선 만들기</small></span><span class="ext">↗</span></button>
+      
+      <button type="button" class="yt ig" id="igBtn" hidden><span class="ico">▶</span><span class="tx"><b>인스타그램 릴스로 보기</b><small></small></span><span class="ext">↗</span></button>
+      <div class="foot-btns">
+        <button class="btn ghost" id="footCart">🧺 오늘 실험 담기</button>
+        <button class="btn solid" id="footDone">✓ 완료 도장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- cart sheet -->
+<div class="sheet" id="cartSheet" aria-hidden="true" role="dialog" aria-label="준비물 바구니">
+  <div class="sheet-top">
+    <div class="spacer"></div>
+    <div class="sheet-top-t">🧺 오늘의 준비물 바구니</div>
+    <button class="close" data-close="cartSheet" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="cartBody"></div>
+</div>
+
+<!-- account sheet -->
+<div class="sheet" id="authSheet" aria-hidden="true" role="dialog" aria-label="로그인">
+  <div class="sheet-top">
+    <div class="spacer"></div>
+    <div class="sheet-top-t" id="authTop">🔐 로그인</div>
+    <button class="close" data-close="authSheet" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="authBody"></div>
+</div>
+
+<!-- parental gate -->
+<div class="gate-bg" id="gateBg" hidden role="dialog" aria-modal="true" aria-label="보호자 확인">
+  <div class="gate">
+    <h3>🔒 보호자 확인</h3>
+    <p>어린이가 외부 영상으로 바로 나가지 않도록<br>어른만 풀 수 있는 문제를 확인해요.</p>
+    <div class="gate-q" id="gateQ">7 × 8 = ?</div>
+    <input class="gate-in" id="gateIn" type="number" inputmode="numeric" placeholder="정답 입력" autocomplete="off">
+    <div class="gate-err" id="gateErr"></div>
+    <div class="gate-btns" id="gateBtns">
+      <button class="gate-cancel" id="gateCancel" type="button">취소</button>
+      <button class="gate-ok" id="gateOk" type="button">확인</button>
+    </div>
+    <div id="gateGoWrap" hidden>
+      <a class="gate-go" data-gate-id="volcano" href="https://www.youtube.com/watch?v=h9mNco4OO2A" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="lemon" href="https://www.youtube.com/watch?v=vj4RL2VOxQU&t=8" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="mentos" href="https://www.youtube.com/watch?v=-yIghI42Mbk&t=8" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="lava" href="https://www.youtube.com/watch?v=6Bdl_y4kDGI&t=8" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="toothpaste" href="https://www.youtube.com/watch?v=-qWCEK46eWQ&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="secret" href="https://www.youtube.com/watch?v=aHV_ENL1deA&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="sugar" href="https://www.youtube.com/watch?v=H6acP1xGlgU&t=18" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="walking" href="https://www.youtube.com/watch?v=w62K_t6uclg&t=10" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="chroma" href="https://www.youtube.com/watch?v=FysA0a8gsiA&t=27" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="milk" href="https://www.youtube.com/watch?v=1mb720E8m_o&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="floatdraw" href="https://www.youtube.com/watch?v=UUlkn7DONeQ&t=10" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="carnation" href="https://www.youtube.com/watch?v=a8FLK05PjWc&t=370" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="magnetfish" href="https://www.youtube.com/watch?v=tVYjp2O7x4E&t=10" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="static" href="https://www.youtube.com/watch?v=ih5NyATfNDg" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="magnetcar" href="https://www.youtube.com/watch?v=qM4vuXXFnrI&t=15" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="whatsticks" href="https://www.youtube.com/watch?v=UdawcYT8rio&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="cuprocket" href="https://www.youtube.com/watch?v=zokqlq5o9vY&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="rubbercar" href="https://www.youtube.com/watch?v=hiMQ29l84z8&t=25" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="balloonrocket" href="https://www.youtube.com/watch?v=3FBXpWVBxfs&t=8" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="aircannon" href="https://www.youtube.com/watch?v=smXG2UxUmK0&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="pingpong" href="https://www.youtube.com/watch?v=m1CZJn1h090&t=10" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="bottle" href="https://www.youtube.com/watch?v=GA-IqdmKpyQ" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="sodaballoon" href="https://www.youtube.com/watch?v=rBqwXOrKsbg&t=500" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="siphon" href="https://www.youtube.com/watch?v=enj0xJy-WPY" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="icefish" href="https://www.youtube.com/watch?v=qrN6v-1xGKc&t=8" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="saltsugar" href="https://www.youtube.com/watch?v=jtOo8edjOL8" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="icetreasure" href="https://www.youtube.com/watch?v=nvhWEalTs8w&t=10" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="bean" href="https://www.youtube.com/watch?v=7H8A5PVPm5Q&t=43" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="celery" href="https://www.youtube.com/watch?v=0nIebbj65vI&t=162" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go" data-gate-id="leaf" href="https://www.youtube.com/watch?v=Bj6j7zF8b9Q&t=5" hidden>▶ 확인 완료! 유튜브 영상 보기 ↗</a>
+      <a class="gate-go ig" data-gate-id="toothpasteboat" href="https://www.instagram.com/p/DX102JiTpVn/" hidden>▶ 확인 완료! 인스타그램 릴스 보기 ↗</a>
+      <a class="gate-go ig" data-gate-id="pufferfish" href="https://www.instagram.com/p/DggMlTivT9E/" hidden>▶ 확인 완료! 인스타그램 릴스 보기 ↗</a>
+      
+      <a class="gate-go ig" data-gate-id="bat" href="https://www.instagram.com/p/DgTmXuHB88K/" hidden>▶ 확인 완료! 인스타그램 릴스 보기 ↗</a>
+      <a class="gate-go ig" data-gate-id="rocket" href="https://www.instagram.com/p/DgbIIbxTKKY/" hidden>▶ 확인 완료! 인스타그램 릴스 보기 ↗</a>
+      <div id="gateIgHint" hidden style="margin-top:8px;font-size:12px;color:var(--muted);line-height:1.45">※ 인스타 앱이 이미 켜져 있으면 원래 보던 화면이 뜰 수 있어요. 인스타 앱을 완전히 닫고 다시 눌러 보세요!</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="shopLinkPool" hidden>
+  <a class="mb cp" data-shop-cp="volcano_0" href="https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%ED%82%B9%EC%86%8C%EB%8B%A4&amp;rocketAll=true" aria-label="베이킹소다 2큰술 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="volcano_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1021918" aria-label="베이킹소다 2큰술 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="volcano_1" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%B4%88&amp;rocketAll=true" aria-label="식초 반 컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="volcano_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=104520221" aria-label="식초 반 컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="volcano_2" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="빨간 색소 or 물감 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="volcano_3" href="https://www.coupang.com/np/search?q=%EC%A3%BC%EB%B0%A9%EC%84%B8%EC%A0%9C&amp;rocketAll=true" aria-label="주방세제 한 펌프 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="volcano_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1038029" aria-label="주방세제 한 펌프 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="lemon_0" href="https://www.coupang.com/np/search?q=%EB%A0%88%EB%AA%AC&amp;rocketAll=true" aria-label="레몬 1개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="lemon_1" href="https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%ED%82%B9%EC%86%8C%EB%8B%A4&amp;rocketAll=true" aria-label="베이킹소다 1큰술 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="lemon_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1021918" aria-label="베이킹소다 1큰술 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="lemon_4" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 (선택) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="mentos_0" href="https://www.coupang.com/np/search?q=%EC%82%AC%EC%9D%B4%EB%8B%A4%20500ml&amp;rocketAll=true" aria-label="탄산 사이다 500ml 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="mentos_1" href="https://www.coupang.com/np/search?q=%EB%A9%98%ED%86%A0%EC%8A%A4&amp;rocketAll=true" aria-label="멘토스 5~6알 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="mentos_2" href="https://www.coupang.com/np/search?q=%EC%A2%85%EC%9D%B4%EC%BB%B5&amp;rocketAll=true" aria-label="종이컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="mentos_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040818" aria-label="종이컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="lava_3" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="lava_4" href="https://www.coupang.com/np/search?q=%EB%B0%9C%ED%8F%AC%EB%B9%84%ED%83%80%EB%AF%BC&amp;rocketAll=true" aria-label="발포 비타민 or 알카젤처 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="toothpaste_1" href="https://www.coupang.com/np/search?q=%EA%B3%BC%EC%82%B0%ED%99%94%EC%88%98%EC%86%8C&amp;rocketAll=true" aria-label="과산화수소 3% 반 컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="toothpaste_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048089" aria-label="과산화수소 3% 반 컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="toothpaste_2" href="https://www.coupang.com/np/search?q=%EB%93%9C%EB%9D%BC%EC%9D%B4%EC%9D%B4%EC%8A%A4%ED%8A%B8&amp;rocketAll=true" aria-label="드라이 이스트 1큰술 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="toothpaste_4" href="https://www.coupang.com/np/search?q=%EC%A3%BC%EB%B0%A9%EC%84%B8%EC%A0%9C&amp;rocketAll=true" aria-label="주방세제 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="toothpaste_4" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1038029" aria-label="주방세제 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="toothpaste_5" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="toothpaste_7" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%20%EC%8B%A4%ED%97%98%20%EA%B3%A0%EA%B8%80&amp;rocketAll=true" aria-label="고글 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="toothpaste_7" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1033264" aria-label="고글 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="secret_0" href="https://www.coupang.com/np/search?q=%EB%A0%88%EB%AA%AC%EC%A6%99&amp;rocketAll=true" aria-label="레몬즙 or 우유 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="secret_1" href="https://www.coupang.com/np/search?q=%EB%A9%B4%EB%B4%89&amp;rocketAll=true" aria-label="면봉 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="secret_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072896" aria-label="면봉 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="secret_3" href="https://www.coupang.com/np/search?q=%ED%8B%B0%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EC%B4%88&amp;rocketAll=true" aria-label="양초 (어른만) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="sugar_3" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 5가지 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="walking_0" href="https://www.coupang.com/np/search?q=%ED%88%AC%EB%AA%85%20%EC%9D%BC%ED%9A%8C%EC%9A%A9%20%EC%BB%B5&amp;rocketAll=true" aria-label="투명컵 6개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="walking_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1066984" aria-label="투명컵 6개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="walking_2" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="빨강 색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="walking_3" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="노랑 색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="walking_4" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="파랑 색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="chroma_0" href="https://www.coupang.com/np/search?q=%EC%BB%A4%ED%94%BC%ED%95%84%ED%84%B0&amp;rocketAll=true" aria-label="커피필터 or 키친타월 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="chroma_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1001974" aria-label="커피필터 or 키친타월 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="chroma_1" href="https://www.coupang.com/np/search?q=%EC%88%98%EC%84%B1%20%EC%82%AC%EC%9D%B8%ED%8E%9C&amp;rocketAll=true" aria-label="검정 사인펜 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="chroma_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1036943" aria-label="검정 사인펜 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="chroma_2" href="https://www.coupang.com/np/search?q=%EC%88%98%EC%84%B1%20%EC%82%AC%EC%9D%B8%ED%8E%9C&amp;rocketAll=true" aria-label="갈색 사인펜 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="chroma_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1036943" aria-label="갈색 사인펜 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="chroma_5" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="chroma_5" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="milk_1" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 3~4가지 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="milk_2" href="https://www.coupang.com/np/search?q=%EB%A9%B4%EB%B4%89&amp;rocketAll=true" aria-label="면봉 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="milk_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072896" aria-label="면봉 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="milk_3" href="https://www.coupang.com/np/search?q=%EC%A3%BC%EB%B0%A9%EC%84%B8%EC%A0%9C&amp;rocketAll=true" aria-label="주방세제 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="milk_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1038029" aria-label="주방세제 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="floatdraw_0" href="https://www.coupang.com/np/search?q=%ED%99%94%EC%9D%B4%ED%8A%B8%EB%B3%B4%EB%93%9C%EB%A7%88%EC%B9%B4&amp;rocketAll=true" aria-label="유성매직 (흰보드마카) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="floatdraw_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1064299" aria-label="유성매직 (흰보드마카) 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="floatdraw_3" href="https://www.coupang.com/np/search?q=%EB%B9%A8%EB%8C%80&amp;rocketAll=true" aria-label="빨대 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="floatdraw_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073911" aria-label="빨대 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="carnation_0" href="https://www.coupang.com/np/search?q=%EC%83%9D%ED%99%94%20%EC%B9%B4%EB%84%A4%EC%9D%B4%EC%85%98&amp;rocketAll=true" aria-label="흰 카네이션 or 흰 꽃 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="carnation_2" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="carnation_4" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="carnation_4" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="magnetfish_0" href="https://www.coupang.com/np/search?q=%EB%A7%89%EB%8C%80%EC%9E%90%EC%84%9D&amp;rocketAll=true" aria-label="막대자석 or 냉장고 자석 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="magnetfish_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=87849" aria-label="막대자석 or 냉장고 자석 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="static_0" href="https://www.coupang.com/np/search?q=%ED%92%8D%EC%84%A0&amp;rocketAll=true" aria-label="풍선 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="static_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" aria-label="풍선 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="static_2" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="static_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="magnetcar_0" href="https://www.coupang.com/np/search?q=%EB%AF%B8%EB%8B%88%EC%B9%B4%20%EC%9E%A5%EB%82%9C%EA%B0%90&amp;rocketAll=true" aria-label="장난감 자동차 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="magnetcar_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048692" aria-label="장난감 자동차 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="magnetcar_1" href="https://www.coupang.com/np/search?q=%EB%A7%89%EB%8C%80%EC%9E%90%EC%84%9D&amp;rocketAll=true" aria-label="막대자석 2개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="magnetcar_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=87849" aria-label="막대자석 2개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="whatsticks_0" href="https://www.coupang.com/np/search?q=%EB%A7%89%EB%8C%80%EC%9E%90%EC%84%9D&amp;rocketAll=true" aria-label="막대자석 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="whatsticks_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=87849" aria-label="막대자석 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="cuprocket_0" href="https://www.coupang.com/np/search?q=%EC%A2%85%EC%9D%B4%EC%BB%B5&amp;rocketAll=true" aria-label="종이컵 3개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="cuprocket_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040818" aria-label="종이컵 3개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="cuprocket_1" href="https://www.coupang.com/np/search?q=%EA%B3%A0%EB%AC%B4%EC%A4%84&amp;rocketAll=true" aria-label="고무줄 2개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="cuprocket_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=50282" aria-label="고무줄 2개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="cuprocket_3" href="https://www.coupang.com/np/search?q=%EC%83%89%EC%A2%85%EC%9D%B4&amp;rocketAll=true" aria-label="색종이 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="cuprocket_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57618" aria-label="색종이 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="rubbercar_3" href="https://www.coupang.com/np/search?q=%EA%B3%A0%EB%AC%B4%EC%A4%84&amp;rocketAll=true" aria-label="고무줄 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="rubbercar_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=50282" aria-label="고무줄 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="rubbercar_5" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="rubbercar_5" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="balloonrocket_0" href="https://www.coupang.com/np/search?q=%ED%92%8D%EC%84%A0&amp;rocketAll=true" aria-label="풍선 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="balloonrocket_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" aria-label="풍선 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="balloonrocket_1" href="https://www.coupang.com/np/search?q=%EB%B9%A8%EB%8C%80&amp;rocketAll=true" aria-label="빨대 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="balloonrocket_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073911" aria-label="빨대 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="aircannon_0" href="https://www.coupang.com/np/search?q=%EC%A2%85%EC%9D%B4%EC%BB%B5&amp;rocketAll=true" aria-label="종이컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="aircannon_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040818" aria-label="종이컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="aircannon_1" href="https://www.coupang.com/np/search?q=%ED%92%8D%EC%84%A0&amp;rocketAll=true" aria-label="풍선 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="aircannon_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" aria-label="풍선 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="aircannon_4" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="aircannon_4" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pingpong_0" href="https://www.coupang.com/np/search?q=%ED%83%81%EA%B5%AC%EA%B3%B5&amp;rocketAll=true" aria-label="탁구공 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pingpong_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048118" aria-label="탁구공 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pingpong_1" href="https://www.coupang.com/np/search?q=%EB%B9%A8%EB%8C%80&amp;rocketAll=true" aria-label="구부러지는 빨대 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pingpong_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073911" aria-label="구부러지는 빨대 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="bottle_1" href="https://www.coupang.com/np/search?q=%ED%92%8D%EC%84%A0&amp;rocketAll=true" aria-label="풍선 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="bottle_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" aria-label="풍선 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="sodaballoon_1" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%B4%88&amp;rocketAll=true" aria-label="식초 반 컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="sodaballoon_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=104520221" aria-label="식초 반 컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="sodaballoon_2" href="https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%ED%82%B9%EC%86%8C%EB%8B%A4&amp;rocketAll=true" aria-label="베이킹소다 2큰술 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="sodaballoon_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1021918" aria-label="베이킹소다 2큰술 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="sodaballoon_3" href="https://www.coupang.com/np/search?q=%ED%92%8D%EC%84%A0&amp;rocketAll=true" aria-label="풍선 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="sodaballoon_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" aria-label="풍선 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="siphon_0" href="https://www.coupang.com/np/search?q=%EB%B9%A8%EB%8C%80&amp;rocketAll=true" aria-label="구부러지는 빨대 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="siphon_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073911" aria-label="구부러지는 빨대 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="siphon_3" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 (선택) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="bean_0" href="https://www.coupang.com/np/search?q=%EA%B0%95%EB%82%AD%EC%BD%A9&amp;rocketAll=true" aria-label="마른 강낭콩 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="bean_2" href="https://www.coupang.com/np/search?q=%ED%88%AC%EB%AA%85%20%EC%9D%BC%ED%9A%8C%EC%9A%A9%20%EC%BB%B5&amp;rocketAll=true" aria-label="투명 컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="bean_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1066984" aria-label="투명 컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="celery_0" href="https://www.coupang.com/np/search?q=%EC%85%80%EB%9F%AC%EB%A6%AC&amp;rocketAll=true" aria-label="셀러리 (잎이 있는 것) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="celery_1" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%9A%A9%EC%83%89%EC%86%8C&amp;rocketAll=true" aria-label="색소 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="leaf_3" href="https://www.coupang.com/np/search?q=%EC%86%8C%EB%8F%85%EC%9A%A9%20%EC%95%8C%EC%BD%94%EC%98%AC&amp;rocketAll=true" aria-label="소독용 알코올 (어른) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="leaf_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048092" aria-label="소독용 알코올 (어른) 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="leaf_4" href="https://www.coupang.com/np/search?q=%EC%BB%A4%ED%94%BC%ED%95%84%ED%84%B0&amp;rocketAll=true" aria-label="커피필터 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="leaf_4" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1001974" aria-label="커피필터 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="leaf_5" href="https://www.coupang.com/np/search?q=%ED%88%AC%EB%AA%85%20%EC%9D%BC%ED%9A%8C%EC%9A%A9%20%EC%BB%B5&amp;rocketAll=true" aria-label="투명컵 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="leaf_5" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1066984" aria-label="투명컵 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="toothpasteboat_0" href="https://www.coupang.com/np/search?q=%EC%8A%A4%ED%8B%B0%EB%A1%9C%ED%8F%BC%20%EC%A0%91%EC%8B%9C&amp;rocketAll=true" aria-label="스티로폼 접시 or 얇은 스티로폼 조각 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="toothpasteboat_4" href="https://www.coupang.com/np/search?q=%EC%9C%A0%EC%84%B1%EB%A7%A4%EC%A7%81&amp;rocketAll=true" aria-label="유성매직 (배 꾸미기) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="toothpasteboat_4" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1000626" aria-label="유성매직 (배 꾸미기) 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pufferfish_0" href="https://www.coupang.com/np/search?q=%ED%92%8D%EC%84%A0&amp;rocketAll=true" aria-label="풍선 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pufferfish_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" aria-label="풍선 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pufferfish_1" href="https://www.coupang.com/np/search?q=%EC%8B%9D%EC%B4%88&amp;rocketAll=true" aria-label="식초 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pufferfish_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=104520221" aria-label="식초 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pufferfish_2" href="https://www.coupang.com/np/search?q=%EB%B2%A0%EC%9D%B4%ED%82%B9%EC%86%8C%EB%8B%A4&amp;rocketAll=true" aria-label="베이킹소다 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pufferfish_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1021918" aria-label="베이킹소다 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pufferfish_5" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pufferfish_5" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pufferfish_6" href="https://www.coupang.com/np/search?q=%EC%9B%80%EC%A7%81%EC%9D%B4%EB%8A%94%EB%88%88%EC%95%8C%EC%8A%A4%ED%8B%B0%EC%BB%A4&amp;rocketAll=true" aria-label="눈알 스티커 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pufferfish_6" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=B202609158624" aria-label="눈알 스티커 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="pufferfish_7" href="https://www.coupang.com/np/search?q=%EC%9C%A0%EC%84%B1%EB%A7%A4%EC%A7%81&amp;rocketAll=true" aria-label="유성매직 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="pufferfish_7" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1000626" aria-label="유성매직 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="bat_0" href="https://www.coupang.com/np/search?q=%EA%B2%80%EC%9D%80%EC%83%89%EC%A2%85%EC%9D%B4&amp;rocketAll=true" aria-label="정사각형 검은 색종이 1장 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="bat_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57618" aria-label="정사각형 검은 색종이 1장 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="bat_1" href="https://www.coupang.com/np/search?q=%EC%9B%80%EC%A7%81%EC%9D%B4%EB%8A%94%EB%88%88%EC%95%8C%EC%8A%A4%ED%8B%B0%EC%BB%A4&amp;rocketAll=true" aria-label="움직이는 눈알 스티커 2개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="bat_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=B202609158624" aria-label="움직이는 눈알 스티커 2개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="bat_2" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%92%80&amp;rocketAll=true" aria-label="풀 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="bat_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1059721" aria-label="풀 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="rocket_0" href="https://www.coupang.com/np/search?q=%EC%83%89%EC%A2%85%EC%9D%B4&amp;rocketAll=true" aria-label="정사각형 색종이 1장 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="rocket_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57618" aria-label="정사각형 색종이 1장 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="rocket_1" href="https://www.coupang.com/np/search?q=%EB%B9%A8%EB%8C%80&amp;rocketAll=true" aria-label="빨대 1개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="rocket_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073911" aria-label="빨대 1개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="decal_0" href="https://www.coupang.com/np/search?q=%EB%8F%84%ED%99%94%EC%A7%80&amp;rocketAll=true" aria-label="도화지 1장 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="decal_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1039717" aria-label="도화지 1장 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="decal_1" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%AC%BC%EA%B0%90&amp;rocketAll=true" aria-label="물감 3~4색 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="decal_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1025261" aria-label="물감 3~4색 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="decal_2" href="https://www.coupang.com/np/search?q=%EB%B6%93&amp;rocketAll=true" aria-label="붓 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="decal_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1029883" aria-label="붓 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="decal_3" href="https://www.coupang.com/np/search?q=%EB%A9%B4%EB%B4%89&amp;rocketAll=true" aria-label="면봉 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="decal_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072896" aria-label="면봉 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="decal_5" href="https://www.coupang.com/np/search?q=%EC%88%98%EC%84%B1%20%EC%82%AC%EC%9D%B8%ED%8E%9C&amp;rocketAll=true" aria-label="사인펜 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="decal_5" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1036943" aria-label="사인펜 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="octo_0" href="https://www.coupang.com/np/search?q=%EC%A2%85%EC%9D%B4%EC%BB%B5&amp;rocketAll=true" aria-label="종이컵 1개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="octo_0" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040818" aria-label="종이컵 1개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="octo_1" href="https://www.coupang.com/np/search?q=%EC%83%89%EC%A2%85%EC%9D%B4&amp;rocketAll=true" aria-label="색종이 2~3장 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="octo_1" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57618" aria-label="색종이 2~3장 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="octo_2" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%92%80&amp;rocketAll=true" aria-label="풀 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="octo_2" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1059721" aria-label="풀 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="octo_3" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&amp;rocketAll=true" aria-label="가위 (어른이) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="octo_3" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 (어른이) 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="octo_4" href="https://www.coupang.com/np/search?q=%EC%9B%80%EC%A7%81%EC%9D%B4%EB%8A%94%EB%88%88%EC%95%8C%EC%8A%A4%ED%8B%B0%EC%BB%A4&amp;rocketAll=true" aria-label="움직이는 눈알 스티커 2개 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="octo_4" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=B202609158624" aria-label="움직이는 눈알 스티커 2개 다이소몰에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="octo_5" href="https://www.coupang.com/np/search?q=%EC%88%98%EC%84%B1%20%EC%82%AC%EC%9D%B8%ED%8E%9C&amp;rocketAll=true" aria-label="사인펜 쿠팡에서 보기">쿠팡</a>
+  <a class="mb ds" data-shop-ds="octo_5" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1036943" aria-label="사인펜 다이소몰에서 보기">다이소</a>
+</div>
+<script>
+/* ---------------- data ---------------- */
+/* ── 윤우의 실험실 ── */
+const CATS_L = {
+  chem:   { name:'거품·화학', emoji:'🌋', color:'#E8553B', tint:'#FFE6DF' },
+  color:  { name:'색깔·물',   emoji:'🎨', color:'#7C5CFF', tint:'#ECE7FF' },
+  force:  { name:'자석·힘',   emoji:'⚡', color:'#D68A00', tint:'#FFF1D6' },
+  air:    { name:'공기·기압', emoji:'🎈', color:'#1E9BD7', tint:'#DFF2FB' },
+  nature: { name:'얼음·자연', emoji:'❄️', color:'#2FA37C', tint:'#DFF3EA' }
+};
+const LV = { 4:'4세', 5:'5세', 6:'6세', 7:'7세', 8:'초등' };
+const NEW_IDS = ['pufferfish', 'toothpasteboat', 'volcano', 'static', 'pingpong'];
+
+const EXPS = [
+/* ---------- 거품·화학 ---------- */
+{
+  id:'volcano', t:'화산 폭발 대소동', cat:'chem', lv:5, time:'10분',
+  line:'베이킹소다와 식초가 만나면 부글부글!',
+  art:{img:'images/s1-volcano.jpg'},
+  mat:['베이킹소다 2큰술','식초 반 컵','빨간 색소 or 물감','주방세제 한 펌프','작은 병 or 컵','큰 쟁반'],
+  steps:[
+    '쟁반 위에 작은 병을 세워요.',
+    '오늘은 이 병이 화산이에요.',
+    '병 속에 베이킹소다 두 큰술을 넣어요.',
+    '주방세제를 한 펌프 짜 넣어요.',
+    '빨간 색소를 두 방울 떨어뜨려요.',
+    '어른이 식초를 조금씩 부어줘요.',
+    '부글부글 솟는 거품을 눈으로 관찰해요.',
+    '거품이 멈추면 베이킹소다를 다시 넣어요.',
+    '한 번 더 화산을 터뜨려 봐요.'
+  ],
+  why:'베이킹소다(염기)와 식초(산)가 만나면 이산화탄소 기체가 생겨요. 그 기체가 세제 거품을 밀어 올려서 화산처럼 부풀어 오르는 거예요.',
+  safe:['식초가 눈에 들어가지 않게 해요.','거품은 먹지 않아요.','쟁반을 꼭 깔아서 바닥을 지켜요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=h9mNco4OO2A', ch:'국립광주과학관 · 사이언스파크 14 - 주방 속 화산 폭발' }
+},
+{
+  id:'lemon', t:'레몬 화산 주스', cat:'chem', lv:5, time:'10분',
+  line:'레몬 반쪽에서 보글보글 거품이!',
+  art:{img:'images/s11-lemon-volcano.jpg'},
+  mat:['레몬 1개','베이킹소다 1큰술','포크','작은 접시','색소 (선택)'],
+  steps:[
+    '레몬을 반으로 잘라요. (칼은 어른이!)',
+    '포크로 과육을 콕콕 찍어 즙을 내요.',
+    '접시 위에 레몬을 올려요.',
+    '레몬 위에 베이킹소다를 수북하게 뿌려요.',
+    '보글보글 올라오는 거품을 관찰해요.',
+    '레몬즙을 더 짜서 부어요.',
+    '거품이 다시 나는지 살펴봐요.'
+  ],
+  why:'레몬의 시큼한 산과 베이킹소다가 만나면 화산 실험과 똑같이 기포가 생겨요. 냄새까지 맡아보면 더 재미있어요.',
+  safe:['레몬즙이 손의 상처나 눈에 닿지 않게 해요.','눈을 비비지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=vj4RL2VOxQU&t=8', ch:'[0:08부터] 국립어린이과학관 · 집에서 리코타치즈 만들기!│Fun! Fun! 과학실험' }
+},
+{
+  id:'mentos', t:'사이다 멘토스 분수', cat:'chem', lv:7, time:'10분',
+  line:'밖에서 터뜨리는 탄산 폭발!',
+  art:{img:'images/s12-mentos-fountain.jpg'},
+  mat:['탄산 사이다 500ml','멘토스 5~6알','종이컵','바깥의 넓은 곳'],
+  steps:[
+    '꼭 바깥 넓은 곳에서 해요.',
+    '실내에서는 절대 하지 않아요.',
+    '어른이 사이다 병뚜껑을 열어요.',
+    '종이컵에 멘토스를 담아 손에 쥐어요.',
+    '사이다 위에 멘토스를 한 번에 쏟아요.',
+    '두세 걸음 재빨리 물러나요.',
+    '솟아오르는 분수를 관찰해요.',
+    '멘토스 개수를 바꿔 다시 해 봐요.',
+    '분수 높이가 달라지는지 비교해요.'
+  ],
+  why:'사이다 속 탄산 기체가 멘토스의 울퉁불퉁한 표면에 한꺼번에 달라붙어요. 기체가 확 터져 나오면서 사이다가 분수처럼 솟아요.',
+  safe:['절대 얼굴 가까이에서 하지 않아요.','실내에서는 하지 않아요.','젖어도 괜찮은 옷을 입어요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=-yIghI42Mbk&t=8', ch:'[0:08부터] 국립어린이과학관 · 콜라 대폭발 실험│Fun! Fun! 과학실험' }
+},
+{
+  id:'lava', t:'흔들흔들 용암 램프', cat:'chem', lv:6, time:'15분',
+  line:'기름과 물 속에서 색방울이 춤춰요',
+  art:{img:'images/s10-lava-lamp.jpg'},
+  mat:['투명한 병','식용유','물','색소','발포 비타민 or 알카젤처','손전등 (선택)'],
+  steps:[
+    '병에 물을 삼분의 일만큼 넣어요.',
+    '색소를 넣고 살짝 흔들어요.',
+    '식용유를 병이 거의 찰 때까지 부어요.',
+    '발포 비타민을 반으로 쪼개요. (손은 어른이 도와줘요)',
+    '쪼갠 비타민을 병에 넣어요.',
+    '색방울이 올라갔다 내려오는 걸 관찰해요.',
+    '어두운 곳에서 손전등을 비춰 봐요.'
+  ],
+  why:'물과 기름은 섞이지 않아서 두 층으로 나뉘어요. 물속에서 생긴 기포가 색물을 위로 데려갔다가, 위에서 톡 터지면 다시 아래로 내려와요.',
+  safe:['기름과 비타민은 먹지 않아요.','병을 흔들면 두 층이 섞이니 조용히 세워둬요.','발포 비타민은 어른이 넣어줘요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=6Bdl_y4kDGI&t=8', ch:'[0:08부터] 국립어린이과학관 · 반짝반짝! 라바램프 만들기│Fun! Fun! 과학실험' }
+},
+{
+  id:'toothpaste', t:'코끼리 치약 폭발', cat:'chem', lv:8, time:'20분',
+  line:'거품이 산처럼 부풀어 오르는 마법',
+  art:{img:'images/s13-elephant-toothpaste.jpg'},
+  mat:['빈 페트병','과산화수소 3% 반 컵','드라이 이스트 1큰술','따뜻한 물 3큰술','주방세제','색소','큰 쟁반','고글'],
+  steps:[
+    '이스트와 따뜻한 물을 섞어요.',
+    '5분 동안 그대로 둬요.',
+    '페트병에 과산화수소를 부어요.',
+    '주방세제와 색소를 넣고 살짝 돌려요.',
+    '병을 큰 쟁반 가운데에 올려요.',
+    '이스트 물을 한 번에 부어요.',
+    '재빨리 뒤로 물러나요.',
+    '병 밖으로 뿜어져 나오는 거품을 지켜봐요.',
+    '끝나고 병을 살짝 만져 봐요. 따뜻한가요?'
+  ],
+  why:'이스트가 과산화수소를 물과 산소로 아주 빠르게 나눠요. 갑자기 생긴 산소가 세제 거품을 순식간에 부풀려요. 이때 열도 나서 병이 따뜻해져요.',
+  safe:['꼭 3% 과산화수소를 써요. (농도가 높은 것은 위험해요)','고글을 쓰고, 피부에 닿으면 바로 물로 씻어요.','입에 넣거나 얼굴을 가까이 대지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=-qWCEK46eWQ&t=5', ch:'[0:05부터] 국립광주과학관 · 과학실험쇼 - 코끼리 치약실험' }
+},
+{
+  id:'secret', t:'레몬즙 비밀 편지', cat:'chem', lv:8, time:'20분',
+  line:'불에 살짝 구우면 글씨가 나타나요',
+  art:{img:'images/s14-secret-letter.jpg'},
+  mat:['레몬즙 or 우유','면봉','흰 종이','양초 (어른만)','성냥 (어른만)','물그릇'],
+  steps:[
+    '면봉에 레몬즙을 묻혀요.',
+    '종이에 비밀 글씨를 써요.',
+    '글씨가 완전히 마를 때까지 기다려요.',
+    '어른이 양초에 불을 켜요.',
+    '윤우는 팔 길이만큼 떨어져요.',
+    '어른이 종이를 불 위 5cm에서 천천히 움직여요.',
+    '갈색으로 나타나는 글씨를 찾아 읽어요.',
+    '누가 쓴 편지인지 맞혀보는 놀이를 해요.'
+  ],
+  why:'레몬즙 속 당분이 열을 받으면 타서 갈색이 돼요. 종이는 그보다 더 뜨거워야 타기 때문에 순서를 알면 안전하게 마술을 부릴 수 있어요.',
+  safe:['불은 반드시 어른이 다뤄요. 아이는 손을 뒤로!','옆에 물그릇을 준비해요.','종이가 검게 변하면 바로 들어 올려요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=aHV_ENL1deA&t=5', ch:'[0:05부터] 국립대구과학관 Scientry · 우리만 아는 비밀편지 만들기' }
+},
+
+/* ---------- 색깔·물 ---------- */
+{
+  id:'sugar', t:'무지개 설탕물 탑', cat:'color', lv:8, time:'20분',
+  line:'색깔 층이 차곡차곡 쌓이는 유리컵',
+  art:{img:'images/s2-rainbow-sugar.jpg'},
+  mat:['컵 5개','따뜻한 물','설탕','색소 5가지','숟가락','키 큰 투명 유리컵'],
+  steps:[
+    '컵 다섯 개에 같은 양의 따뜻한 물을 넣어요.',
+    '컵마다 다른 색소를 넣어요.',
+    '설탕을 0, 1, 2, 3, 4큰술로 다르게 넣어요.',
+    '설탕이 다 녹을 때까지 저어요.',
+    '설탕이 가장 많은 컵부터 큰 유리컵에 천천히 부어요.',
+    '그다음 컵도 조심히 부어요.',
+    '층이 생기는지 옆에서 관찰해요.'
+  ],
+  why:'설탕이 많을수록 물이 무거워져요(밀도가 커요). 무거운 물은 아래로, 가벼운 물은 위로 가서 예쁜 무지개 층이 생겨요.',
+  safe:['뜨거운 물은 어른이 부어요.','천천히 부어야 섞이지 않아요.','마시지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=H6acP1xGlgU&t=18', ch:'[0:18부터] 국립어린이과학관 · 무지개탑 만들기│키즈과학콘텐츠│방콕! 과학실험' }
+},
+{
+  id:'walking', t:'걸어가는 무지개 물', cat:'color', lv:6, time:'15분 + 하루',
+  line:'종이타월을 타고 물이 스스로 걸어가요',
+  art:{img:'images/s3-walking-water.jpg'},
+  mat:['투명컵 6개','종이타월','빨강 색소','노랑 색소','파랑 색소','물'],
+  steps:[
+    '컵 세 개에 물과 색소를 넣어요.',
+    '컵 사이사이에 빈 컵을 놓아요.',
+    '종이타월을 길게 접어요.',
+    '접은 종이타월로 컵과 컵을 잇는 다리를 만들어요.',
+    '물이 종이타월을 타고 올라가는지 바로 관찰해요.',
+    '하루 동안 그대로 두고 기다려요.',
+    '다음 날 빈 컵에 물이 고였는지 확인해요.',
+    '빨강과 파랑이 만나 무슨 색이 되었는지 이야기해요.'
+  ],
+  why:'종이타월 속 아주 가는 틈을 따라 물이 스스로 올라가요(모세관 현상). 식물이 뿌리에서 물을 마시는 방법과 같아요.',
+  safe:['컵마다 물을 반만 넣어 넘치지 않게 해요.','기다리는 시간이 필요해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=w62K_t6uclg&t=10', ch:'[0:10부터] 국립어린이과학관 · [어린이의 질문 10] 기름과 물은 왜 섞이지 않나요?' }
+},
+{
+  id:'chroma', t:'색깔이 퍼지는 꽃', cat:'color', lv:6, time:'15분',
+  line:'검은 잉크 속에 숨은 무지개 찾기',
+  art:{img:'images/s15-chroma-flower.jpg'},
+  mat:['커피필터 or 키친타월','검정 사인펜','갈색 사인펜','물','컵','가위'],
+  steps:[
+    '필터 가운데에 검정 사인펜으로 동그라미를 진하게 그려요.',
+    '컵에 물을 조금만 부어요.',
+    '필터 아래 끝만 살짝 물에 담가요.',
+    '잉크에는 물이 닿지 않게 해요.',
+    '색이 스르르 올라가며 나뉘는 걸 관찰해요.',
+    '완전히 말려요.',
+    '꽃모양으로 오려요.'
+  ],
+  why:'검정 잉크는 여러 색이 섞여 있어요. 물이 올라갈 때 색마다 속도가 달라서 색이 나뉘어 보여요(크로마토그래피).',
+  safe:['물이 잉크 선까지 차지 않게 해요.','잉크를 입에 대지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=FysA0a8gsiA&t=27', ch:'[0:27부터] 국립중앙과학관 · [함께해요 과학실험] 색소를 분리해요! 크로마토그래피' }
+},
+{
+  id:'milk', t:'우유 위 마법 그림', cat:'color', lv:4, time:'10분',
+  line:'면봉 하나로 색이 사방으로 퍼져요',
+  art:{img:'images/s4-milk-marble.jpg'},
+  mat:['우유 (넓은 접시에)','색소 3~4가지','면봉','주방세제'],
+  steps:[
+    '접시에 우유를 얕게 부어요.',
+    '색소를 여러 곳에 한 방울씩 떨어뜨려요.',
+    '면봉 끝에 주방세제를 아주 살짝 묻혀요.',
+    '색소 가운데를 콕 찍어요.',
+    '색이 사방으로 확 퍼지는 모습을 관찰해요.',
+    '새 면봉으로 다른 색도 찍어요.'
+  ],
+  why:'세제가 우유 표면의 기름막을 깨뜨리면, 그 자리로 색이 밀려가며 퍼져요. 표면장력이 사라지는 순간이에요.',
+  safe:['우유와 색소는 먹지 않아요.','흘려도 괜찮은 자리에서 해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=1mb720E8m_o&t=5', ch:'[0:05부터] 국립대구과학관 Scientry · 알록달록 우유 마블링' }
+},
+{
+  id:'floatdraw', t:'물에 뜨는 그림', cat:'color', lv:5, time:'10분',
+  line:'그린 그림이 물 위로 살아나요',
+  art:{img:'images/s16-floating-drawing.jpg'},
+  mat:['유성매직 (흰보드마카)','유리접시 or 흰 도자기 접시','물','빨대'],
+  steps:[
+    '접시 위에 사람이나 물고기를 그려요.',
+    '선은 꼭 이어지게 그려요.',
+    '10초쯤 말려요.',
+    '접시 옆에서 물을 아주 천천히 부어요.',
+    '그림이 떠오르는지 살펴봐요.',
+    '빨대로 불어 그림을 움직여요.',
+    '여러 개를 그려 물 위에서 만나게 해요.'
+  ],
+  why:'유성매직 잉크는 물을 싫어하고 물보다 가벼워요. 물이 아래에서 밀어 올리면 그림만 쏙 떨어져 둥둥 떠요.',
+  safe:['매직은 뚜껑을 바로 닫아요.','옷에 묻으면 잘 지워지지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=UUlkn7DONeQ&t=10', ch:'[0:10부터] 국립어린이과학관 · 물에서 움직이는 그림│Fun! Fun! 과학실험' }
+},
+{
+  id:'carnation', t:'카네이션 꽃 물들이기', cat:'color', lv:7, time:'15분 + 하루',
+  line:'꽃잎이 하루 만에 색옷을 입어요',
+  art:{img:'images/s17-carnation-dye.jpg'},
+  mat:['흰 카네이션 or 흰 꽃','컵','색소','물','가위'],
+  steps:[
+    '컵에 물과 색소를 섞어요.',
+    '어른이 꽃 줄기 끝을 비스듬히 잘라줘요.',
+    '꽃을 색물에 꽂아요.',
+    '한 시간마다 꽃잎 색을 사진으로 남겨요.',
+    '다음 날 꽃잎이 어떻게 변했는지 확인해요.',
+    '줄기를 갈라 색이 든 물길을 찾아봐요.'
+  ],
+  why:'줄기 안의 가는 물관을 따라 색물이 꽃잎까지 올라가요. 물관은 꽃의 빨대 같은 길이에요.',
+  safe:['가위는 어른이 사용해요.','색이 든 꽃을 만진 뒤에는 손을 씻어요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=a8FLK05PjWc&t=370', ch:'[6:10부터] KBS 키즈 · 팡팡 과학 마법사 - 반반 꽃 만들기 (2022)' }
+},
+
+/* ---------- 자석·힘 ---------- */
+{
+  id:'magnetfish', t:'자석 낚시 놀이', cat:'force', lv:4, time:'15분',
+  line:'철 클립 물고기만 낚여요',
+  art:{img:'images/s5-magnet-fish.jpg'},
+  mat:['막대자석 or 냉장고 자석','실','젓가락','종이 물고기','클립','큰 그릇'],
+  steps:[
+    '종이로 물고기를 여러 마리 오려요.',
+    '물고기마다 클립을 끼워요.',
+    '젓가락에 실을 묶어요.',
+    '실 끝에 자석을 매달아 낚싯대를 만들어요.',
+    '그릇에 물고기를 담아요.',
+    '낚싯대로 물고기를 낚아요.',
+    '클립이 없는 물고기도 넣어요.',
+    '낚이는지 비교해 봐요.'
+  ],
+  why:'자석은 철로 만든 클립만 끌어당겨요. 종이·나무·플라스틱은 아무리 가까이 대도 붙지 않아요.',
+  safe:['작은 자석은 절대 입에 넣지 않아요.','자석끼리 세게 붙을 때 손가락을 다치지 않게 해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=tVYjp2O7x4E&t=10', ch:'[0:10부터] 국립부산과학관 · [온라인 전시해설] 낚자~! 자석물고기 낚시 [전지적 유아시점]' }
+},
+{
+  id:'static', t:'풍선 정전기 눈보라', cat:'force', lv:4, time:'10분',
+  line:'머리에 문지른 풍선이 종이를 끌어당겨요',
+  art:{img:'images/s9-static-balloon.jpg'},
+  mat:['풍선','얇은 휴지','가위','머리카락'],
+  steps:[
+    '휴지를 아주 작게 오려 접시에 담아요.',
+    '풍선을 불어요.',
+    '풍선을 머리카락에 20번쯤 문질러요.',
+    '휴지 위로 가까이 대요.',
+    '휴지가 풍선으로 날아가는 걸 봐요.',
+    '손으로 풍선을 만져요.',
+    '휴지가 떨어지는 것도 관찰해요.'
+  ],
+  why:'풍선에 전기가 모이면 가벼운 종이를 끌어당겨요. 손으로 만지면 전기가 빠져나가서 종이가 뚝 떨어져요.',
+  safe:['터진 풍선 조각을 입에 넣지 않아요.','머리카락을 세게 당기지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=ih5NyATfNDg', ch:'국립대구과학관 Scientry · 찌릿찌릿 풍선 정전기' }
+},
+{
+  id:'magnetcar', t:'자석으로 미는 자동차', cat:'force', lv:5, time:'15분',
+  line:'손대지 않아도 차가 밀려가요',
+  art:{img:'images/s18-magnet-car.jpg'},
+  mat:['장난감 자동차','막대자석 2개','테이프'],
+  steps:[
+    '자동차 뒤에 자석을 테이프로 붙여요.',
+    '다른 자석을 차 뒤에서 가까이 대요.',
+    '같은 극이면 밀리는 걸 확인해요.',
+    '다른 극이면 붙는 걸 확인해요.',
+    '한쪽 자석을 뒤집어서 다시 해 봐요.',
+    '어느 방향이 더 멀리 가는지 재어 봐요.'
+  ],
+  why:'자석은 같은 극끼리 밀어내고 다른 극끼리 당겨요. 만지지 않아도 힘이 공기를 건너 차에 전해져요.',
+  safe:['자석을 입에 넣지 않아요.','자석 두 개가 튀어 붙을 때 손을 조심해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=qM4vuXXFnrI&t=15', ch:'[0:15부터] 국립광주과학관 · [사이버 과학관] 사이언스 톡 - 자석으로 움직이는 물체를 멈출 수 있을까' }
+},
+{
+  id:'whatsticks', t:'무엇이 자석에 붙을까?', cat:'force', lv:4, time:'10분',
+  line:'붙는 것과 안 붙는 것 나누기 놀이',
+  art:{img:'images/s19-what-sticks.jpg'},
+  mat:['막대자석','숟가락','동전','클립','나무젓가락','고무지우개','플라스틱 장난감','쟁반 2개'],
+  steps:[
+    '집에서 물건을 8개쯤 모아요.',
+    '물건을 하나씩 자석에 대 봐요.',
+    '붙는 것과 안 붙는 것을 두 쟁반에 나눠요.',
+    '왜 그럴지 윤우 생각을 먼저 말해 봐요.',
+    '은박지도 시험해 봐요.',
+    '알루미늄 캔도 시험해 봐요.'
+  ],
+  why:'철이나 니켈이 든 금속만 자석에 붙어요. 알루미늄(은박지, 캔)과 플라스틱, 나무는 붙지 않아요.',
+  safe:['못이나 바늘처럼 뾰족한 것은 빼요.','자석은 하나씩만 사용해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=UdawcYT8rio&t=5', ch:'[0:05부터] 국립중앙과학관 · [3분실험실] 시리얼이 자석에 붙는다고!?' }
+},
+{
+  id:'cuprocket', t:'고무줄 종이컵 로켓', cat:'force', lv:6, time:'15분',
+  line:'꾹 눌렀다 놓으면 로켓이 슝!',
+  art:{img:'images/s20-cup-rocket.jpg'},
+  mat:['종이컵 3개','고무줄 2개','이쑤시개','색종이','테이프'],
+  steps:[
+    '종이컵 두 개를 겹쳐요. (어른이)',
+    '입구 쪽에 네 곳 구멍을 뚫어요. (어른이)',
+    '고무줄을 X자로 걸어요.',
+    '색종이로 로켓 날개를 만들어요.',
+    '색종이로 뾰족한 머리를 만들어요.',
+    '날개와 머리를 붙여요.',
+    '마지막 컵 위에 로켓을 올려요.',
+    '꾹 눌렀다 손을 놓아요.',
+    '고무줄을 더 늘려 높이를 비교해요.'
+  ],
+  why:'고무줄이 늘어났다가 줄어들 때 힘이 생겨요. 그 힘이 로켓을 위로 밀어 올려요.',
+  safe:['이쑤시개 뾰족한 끝은 테이프로 감싸요.','사람을 향해 쏘지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=zokqlq5o9vY&t=5', ch:'[0:05부터] 국립대구과학관 Scientry · 날아라 종이컵~!' }
+},
+{
+  id:'rubbercar', t:'고무줄 힘 자동차', cat:'force', lv:8, time:'25분',
+  line:'내가 만든 차가 스스로 달려요',
+  art:{img:'images/s21-rubber-car.jpg'},
+  mat:['작은 종이상자','병뚜껑 4개','이쑤시개 2개','고무줄','테이프','가위'],
+  steps:[
+    '상자 양옆에 축이 들어갈 구멍 4개를 뚫어요. (어른이)',
+    '병뚜껑 가운데에 구멍을 뚫어요.',
+    '바퀴 4개를 만들어요.',
+    '이쑤시개를 축으로 끼워요.',
+    '바퀴를 축에 달아요.',
+    '뒷축에 고무줄을 걸어 감아요.',
+    '차를 뒤로 당겨 감았다가 놓아요.',
+    '바닥을 바꿔 가며 비교해요.',
+    '얼마나 멀리 가는지 재어 봐요.'
+  ],
+  why:'고무줄에 힘을 모아두었다가(에너지) 놓으면 바퀴를 돌리는 힘으로 바뀌어요. 감은 만큼 더 멀리 달려요.',
+  safe:['가위와 송곳은 어른이 사용해요.','고무줄을 사람에게 쏘지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=hiMQ29l84z8&t=25', ch:'[0:25부터] 국립중앙과학관 아카이브 Archive · 2022 가을 온앤오프 사이언스데이 - A-23 고무줄 동력 자동차 만들기' }
+},
+
+/* ---------- 공기·기압 ---------- */
+{
+  id:'balloonrocket', t:'풍선 로켓', cat:'air', lv:6, time:'15분',
+  line:'의자 사이 실을 타고 풍선이 날아가요',
+  art:{img:'images/s6-balloon-rocket.jpg'},
+  mat:['풍선','빨대','긴 실','테이프','의자 2개'],
+  steps:[
+    '의자 두 개 사이에 실을 팽팽하게 묶어요.',
+    '빨대에 실을 통과시켜요.',
+    '풍선을 불어요.',
+    '입구를 꼬아 잠가요.',
+    '풍선을 빨대에 테이프로 붙여요.',
+    '하나, 둘, 셋! 하고 손을 놓아요.',
+    '풍선을 더 크게 불어요.',
+    '날아간 거리를 비교해요.'
+  ],
+  why:'풍선에서 공기가 뒤로 나가면 그 힘만큼 풍선이 앞으로 밀려요. 로켓이 하늘로 가는 방법과 같아요.',
+  safe:['실이 손을 베지 않게 해요.','사람 얼굴 쪽으로 날리지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=3FBXpWVBxfs&t=8', ch:'[0:08부터] 국립부산과학관 · [과학전시해설] 달을 향해 풍선 로켓 발사~! | 작용 반작용' }
+},
+{
+  id:'aircannon', t:'종이컵 공기 대포', cat:'air', lv:6, time:'15분',
+  line:'보이지 않는 공기로 과녁 맞히기',
+  art:{img:'images/s22-air-cannon.jpg'},
+  mat:['종이컵','풍선','테이프','솜공 or 종이뭉치','가위'],
+  steps:[
+    '종이컵 바닥 가운데에 작은 구멍을 뚫어요. (어른이)',
+    '풍선 목을 잘라요.',
+    '풍선을 컵 입구에 씌워요.',
+    '테이프로 팽팽하게 고정해요.',
+    '구멍 반대쪽에 솜공을 놓아요.',
+    '풍선을 당겼다 놓아 공기를 쏘아요.',
+    '멀리 있는 과녁을 맞히는 놀이를 해요.'
+  ],
+  why:'풍선이 공기를 세게 밀면 컵 구멍에서 보이지 않는 공기 덩어리가 나가요. 공기도 힘을 가질 수 있어요.',
+  safe:['잘라낸 풍선 조각을 입에 넣지 않아요.','사람 얼굴을 향해 쏘지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=smXG2UxUmK0&t=5', ch:'[0:05부터] 국립대구과학관 Scientry · 집에서도 만들기 쉬운 공기대포! | 사이언스 라이브 쇼 EP.02' }
+},
+{
+  id:'pingpong', t:'탁구공 공중부양', cat:'air', lv:5, time:'10분',
+  line:'빠른 공기 옆에 공이 둥둥 떠요',
+  art:{img:'images/s23-pingpong-float.jpg'},
+  mat:['탁구공','구부러지는 빨대','헤어드라이어 (선택, 어른과 함께)'],
+  steps:[
+    '빨대를 구부려 한쪽 끝이 위를 보게 해요.',
+    '빨대 끝 위에 탁구공을 살짝 올려요.',
+    '빨대 반대쪽으로 세게 불어요.',
+    '공이 허공에 떠 있는지 봐요.',
+    '빨대를 살짝 기울여 봐요.',
+    '공이 따라오는지 관찰해요.'
+  ],
+  why:'빠르게 흐르는 공기 옆은 압력이 낮아져요. 공은 압력이 낮은 쪽으로 끌려가서 공기 기둥 가운데에 머물러요.',
+  safe:['빨대는 불기만 하고 빨지 않아요.','헤어드라이어를 쓸 때는 뜨거운 바람을 피해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=m1CZJn1h090&t=10', ch:'[0:10부터] [공식]부산과학체험관 · 아하! 과학시연 - 공중부양 탁구공 마술로 알아보는 베르누이법칙' }
+},
+{
+  id:'bottle', t:'병 속 풍선 마술', cat:'air', lv:7, time:'15분',
+  line:'불어도 안 커지던 풍선이!',
+  art:{img:'images/s24-bottle-balloon.jpg'},
+  mat:['페트병','풍선','송곳 (어른)','테이프'],
+  steps:[
+    '병 속에 풍선을 넣어요.',
+    '풍선 입구를 병 입구에 씌워요.',
+    '숨을 크게 불어 봐요.',
+    '풍선이 안 커지는 걸 확인해요.',
+    '어른이 병 아래쪽에 작은 구멍을 뚫어요.',
+    '다시 불면 풍선이 커지는 걸 봐요.',
+    '구멍을 손가락으로 막아 봐요.',
+    '구멍에 입을 대고 공기를 빼내요.',
+    '풍선이 혼자 부푸는지 봐요.'
+  ],
+  why:'병 안의 공기가 자리를 다 차지해서 풍선이 커질 공간이 없어요. 구멍으로 공기가 빠져나가야 그 자리에 풍선이 커질 수 있어요.',
+  safe:['송곳과 칼은 어른만 사용해요.','병 입구가 깨지지 않게 조심해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=GA-IqdmKpyQ', ch:'EBS 키즈 · 키득키득 실험실 - 빈 병 안의 풍선을 불 수 있을까?! #001' }
+},
+{
+  id:'sodaballoon', t:'풍선을 부풀리는 가루', cat:'air', lv:5, time:'10분',
+  line:'만지지 않아도 풍선이 스스로 부풀어요',
+  art:{img:'images/s25-soda-balloon.jpg'},
+  mat:['페트병','식초 반 컵','베이킹소다 2큰술','풍선','깔때기 or 종이'],
+  steps:[
+    '병에 식초를 부어요.',
+    '풍선 안에 베이킹소다를 넣어요. (종이 깔때기로)',
+    '풍선 입구를 병 입구에 씌워요.',
+    '풍선을 들었다가 놓아요.',
+    '가루가 병에 떨어져요.',
+    '풍선이 스스로 부풀어 오르는 걸 관찰해요.',
+    '부푼 풍선을 살짝 만져 봐요.'
+  ],
+  why:'베이킹소다와 식초가 만나 만든 기체가 풍선 속으로 들어가요. 기체는 보이지 않지만 공간을 차지하기 때문에 풍선이 부풀어요.',
+  safe:['흘리면 미끄러우니 쟁반 위에서 해요.','풍선을 입에 넣지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=rBqwXOrKsbg&t=500', ch:'[8:20부터] EBS 키즈 · 두근두근 방방 - 풍선이 저절로 불어져요 #001' }
+},
+{
+  id:'siphon', t:'빨대로 물 옮기기', cat:'air', lv:7, time:'10분',
+  line:'빨대 한 개로 컵 사이로 물이 따라와요',
+  art:{img:'images/s26-straw-siphon.jpg'},
+  mat:['구부러지는 빨대','물 든 컵','빈 컵','색소 (선택)'],
+  steps:[
+    '물 든 컵 옆에 빈 컵을 나란히 놓아요.',
+    '빨대를 물에 담가요.',
+    '빨대 위쪽 끝을 손가락으로 막아요.',
+    '손가락을 막은 채로 빨대를 들어 옮겨요.',
+    '빈 컵 위에서 손가락을 떼요.',
+    '물이 따라오는지 봐요.',
+    '컵이 찰 때까지 여러 번 옮겨요.',
+    '색물로 하면 더 잘 보여요.'
+  ],
+  why:'손가락으로 빨대 위를 막으면 공기가 못 들어와 물이 쏟아지지 않아요. 공기가 물을 붙잡고 있는 거예요.',
+  safe:['빨대는 빨지 않고 손가락으로 막는 방법만 해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=enj0xJy-WPY', ch:'EBS Learning · 과학실험 사이펀 - Scifun 25회, 물에뜨고 싶은 사이펀의 꿈 #004' }
+},
+
+/* ---------- 얼음·자연 ---------- */
+{
+  id:'icefish', t:'소금으로 얼음 낚시', cat:'nature', lv:5, time:'10분',
+  line:'실이 얼음에 딱 붙어요',
+  art:{img:'images/s7-ice-salt.jpg'},
+  mat:['얼음 몇 개','소금','실 (20cm)','접시'],
+  steps:[
+    '접시에 얼음을 올려요.',
+    '얼음 위에 실을 가로로 올려요.',
+    '실 위에 소금을 뿌려요.',
+    '하나, 둘, 셋… 열까지 세며 기다려요.',
+    '실 끝을 천천히 들어 올려요.',
+    '얼음이 실에 붙어 따라 오는지 봐요.'
+  ],
+  why:'소금이 얼음 표면을 잠깐 녹였다가 다시 얼려요. 그때 실이 얼음 속에 함께 얼어붙어요.',
+  safe:['소금 뿌린 얼음은 먹지 않아요.','물기가 흐르지 않게 수건을 준비해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=qrN6v-1xGKc&t=8', ch:'[0:08부터] 국립부산과학관 · 얼음은 왜 녹을까?!' }
+},
+{
+  id:'saltsugar', t:'소금과 설탕, 누가 빨라?', cat:'nature', lv:7, time:'15분',
+  line:'얼음을 더 빨리 녹이는 가루 찾기',
+  art:{img:'images/s27-salt-sugar-ice.jpg'},
+  mat:['얼음 3개','소금','설탕','접시 3개','타이머'],
+  steps:[
+    '접시 세 개에 얼음을 하나씩 올려요.',
+    '첫째 접시에는 소금을 뿌려요.',
+    '둘째 접시에는 설탕을 뿌려요.',
+    '셋째 접시에는 아무것도 안 뿌려요.',
+    '타이머를 켜고 1분마다 관찰해요.',
+    '누가 먼저 녹아 물이 되는지 세어 봐요.',
+    '결과를 그림일기에 그려요.'
+  ],
+  why:'소금은 물에 녹을 때 알갱이가 둘로 나뉘어 얼음을 더 빠르게 녹여요. 설탕은 덩어리 하나라서 조금 느려요.',
+  safe:['실험에 쓴 소금물·설탕물은 먹지 않고 버려요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=jtOo8edjOL8', ch:'국립대구과학관 Scientry · 소금물을 찾아라!!!' }
+},
+{
+  id:'icetreasure', t:'얼음 속 보물 발굴', cat:'nature', lv:4, time:'15분',
+  line:'얼음 속에 갇힌 보물을 꺼내요',
+  art:{img:'images/s28-ice-treasure.jpg'},
+  mat:['작은 장난감','구슬','물','용기 (전날 얼려두기)','따뜻한 물','숟가락','소금 (선택)'],
+  steps:[
+    '전날 장난감을 물에 넣어 얼려 둬요.',
+    '그릇에 얼음을 꺼내 놓아요.',
+    '숟가락으로 톡톡 두드려 봐요.',
+    '따뜻한 물을 조금씩 부어요.',
+    '어디서 빨리 녹는지 관찰해요.',
+    '소금을 뿌려 봐요.',
+    '더 빨리 녹는지 비교해요.'
+  ],
+  why:'얼음은 주변의 열을 빼앗으면서 녹아요. 따뜻한 물과 소금은 녹는 속도를 빠르게 해줘요.',
+  safe:['망치 대신 숟가락만 써요.','손이 차가우면 수건으로 감싸요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=nvhWEalTs8w&t=10', ch:'[0:10부터] 국립어린이과학관 · 과냉각│Science Experiment (과냉각·눈꽃·인공눈)' }
+},
+{
+  id:'bean', t:'콩 싹 틔우기', cat:'nature', lv:4, time:'10분 + 며칠',
+  line:'매일 자라는 우리 콩 관찰일기',
+  art:{img:'images/s8-bean-jar.jpg'},
+  mat:['마른 강낭콩','마른 검정콩','투명 컵','화장솜 or 키친타월','물','그림일기장'],
+  steps:[
+    '컵에 화장솜을 넣어요.',
+    '화장솜을 촉촉하게 적셔요.',
+    '콩 3알을 화장솜 위에 올려요.',
+    '햇빛이 은은한 창가에 둬요.',
+    '매일 물을 조금씩 줘요.',
+    '매일 그림일기를 그려요.',
+    '2~3일 뒤 갈라지는 콩을 관찰해요.',
+    '싹이 나온 길이를 자로 재서 기록해요.'
+  ],
+  why:'콩은 물을 먹고 몸속에 저장해둔 양분을 꺼내 싹을 틔워요. 뿌리가 먼저 나오는지, 잎이 언제 나오는지 관찰해요.',
+  safe:['물에 푹 잠기면 썩어요. 촉촉하게만!','콩은 먹지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=7H8A5PVPm5Q&t=43', ch:'[0:43부터] 국립중앙과학관 · [함께해요 과학실험] 콩나물은 처음이라,,,' }
+},
+{
+  id:'celery', t:'셀러리 무지개 물길', cat:'nature', lv:6, time:'15분 + 하루',
+  line:'줄기 속 물길이 색으로 보여요',
+  art:{img:'images/s29-celery-rainbow.jpg'},
+  mat:['셀러리 (잎이 있는 것)','색소','컵','물','칼 (어른)'],
+  steps:[
+    '컵에 물과 색소를 진하게 섞어요.',
+    '어른이 셀러리 끝을 비스듬히 잘라줘요.',
+    '셀러리를 색물에 꽂아요.',
+    '한 시간마다 잎 색이 변하는지 봐요.',
+    '다음 날 색이 어디까지 올라갔는지 확인해요.',
+    '줄기를 세로로 갈라요.',
+    '색이 든 물관을 찾아요.'
+  ],
+  why:'식물 줄기 안의 가는 물관이 물을 위로 끌어올려요. 물관은 물이 다니는 빨대 같은 길이에요.',
+  safe:['칼은 어른만 사용해요.','색물이 옷에 묻으면 잘 지워지지 않아요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=0nIebbj65vI&t=162', ch:'[2:42부터] 국립중앙과학관 · [함께해요 과학실험] 바쁘다 바빠, 식물의 하루! (증산작용 실험)' }
+},
+{
+  id:'leaf', t:'나뭇잎 속 숨은 색깔', cat:'nature', lv:8, time:'25분',
+  line:'초록잎에 노란색이 숨어 있었어요',
+  art:{img:'images/s30-leaf-pigment.jpg'},
+  mat:['초록 잎','노랑 잎','빨간 잎','소독용 알코올 (어른)','커피필터','투명컵','뜨거운 물 그릇','숟가락'],
+  steps:[
+    '잎을 아주 잘게 찢어 컵에 담아요.',
+    '어른이 알코올을 잎이 잠길 만큼 부어요.',
+    '컵을 뜨거운 물 그릇에 담가요.',
+    '20분 기다려요.',
+    '커피필터를 길게 잘라요.',
+    '필터 끝을 색물에 살짝 담가요.',
+    '20분 뒤 필터에 생긴 색 띠를 관찰해요.',
+    '잎마다 다른 색이 나오는지 비교해요.'
+  ],
+  why:'잎에는 초록색(엽록소) 말고도 노랑·주황 색소가 숨어 있어요. 색소마다 종이를 타고 올라가는 속도가 달라서 띠로 나뉘어요.',
+  safe:['알코올은 절대 마시거나 냄새를 맡지 않아요.','붓기는 어른이, 창문을 열고 해요.'],
+  yt:{ u:'https://www.youtube.com/watch?v=Bj6j7zF8b9Q&t=5', ch:'[0:05부터] EBSi · 잎의 색소 분리하기 l Real 과학 실험' }
+},
+{
+  id:'toothpasteboat', t:'치약으로 움직이는 배', cat:'color', lv:5, time:'10분',
+  line:'스티로폼 배 뒤에 치약을 톡! 물 위를 스르르~',
+  art:{img:'images/s31-toothpaste-boat.jpg'},
+  mat:['스티로폼 접시 or 얇은 스티로폼 조각','치약','물','넓은 대야 or 접시','유성매직 (배 꾸미기)'],
+  steps:[
+    '스티로폼을 작은 세모 모양 배로 오려요.',
+    '유성매직으로 배를 멋지게 꾸며요.',
+    '넓은 접시나 대야에 물을 찰랑찰랑하게 담아요.',
+    '배의 뾰족한 뒤쪽 끝에 치약을 콩알만큼 톡 묻혀요.',
+    '물 위에 배를 살며시 띄워요.',
+    '배가 움직이는지 지켜봐요.',
+    '배가 멈추면 새 물로 갈아요.',
+    '한 번 더 출발시켜 봐요.'
+  ],
+  why:'물 표면에는 서로 꼭 잡아당기는 힘(표면장력)이 있어요. 배 뒤에 묻힌 치약의 계면활성제가 뒤쪽 물의 힘을 약하게 만들면, 앞쪽 물이 배를 당기면서 배가 쑥 앞으로 나아가요.',
+  safe:['치약은 먹지 않고, 실험 뒤에는 손을 깨끗이 씻어요.','물은 새 물로 바꿔야 배가 다시 잘 움직여요.'],
+  ig:true, isNew:true,
+  yt:{ u:'https://www.instagram.com/p/DX102JiTpVn/', ch:'@daeune84 · 치약 하나로 배가 움직인다고요?' }
+},
+{
+  id:'pufferfish', t:'화난 복어', cat:'chem', lv:5, time:'15분',
+  line:'식초 비닐을 톡! 복어 풍선이 화낸 것처럼 빵빵해져요',
+  art:{img:'images/s32-pufferfish.jpg'},
+  mat:['풍선','식초','베이킹소다','작은 비닐','깔때기','가위','눈알 스티커','유성매직'],
+  steps:[
+    '작은 비닐에 식초를 조금 담아요.',
+    '비닐 입구를 단단히 묶고, 남는 끝부분을 가위로 깔끔하게 잘라요.',
+    '식초가 담긴 비닐을 풍선 안에 조심스럽게 넣어요.',
+    '깔때기를 이용해 풍선 안에 베이킹소다를 2~3숟가락 채워요.',
+    '풍선 입구를 공기가 새지 않게 꽉 묶어요.',
+    '움직이는 눈알 스티커를 붙이고 유성매직으로 찡그린 눈썹과 무늬를 그려 복어 얼굴을 만들어요.',
+    '풍선 안의 식초 비닐을 손으로 톡 눌러 터뜨려요.',
+    '복어 풍선이 점점 빵빵하게 부풀어 오르는지 지켜봐요!'
+  ],
+  why:'산성인 식초와 염기성인 베이킹소다가 만나면 이산화탄소 기체가 생겨요. 비닐이 터지면서 두 재료가 섞이면 기체가 풍선을 안쪽에서 밀어내 복어가 화난 것처럼 빵빵해져요.',
+  safe:['가위로 비닐 끝을 자를 때는 어른이 도와줘요.','풍선이 너무 크게 부풀면 터질 수 있으니 조심해서 관찰해요.'],
+  ig:true, isNew:true,
+  yt:{ u:'https://www.instagram.com/p/DggMlTivT9E/', ch:'@jihyemom_official · 화난 복어 풍선 만들기' }
+}
+];
+const ART_L = {
+  lemon:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#FFF4D9"/><circle cx="60" cy="64" r="40" fill="#FFE9A8"/><path d="M22 64a38 24 0 0 0 76 0z" fill="#FFD34E"/><ellipse cx="60" cy="64" rx="38" ry="13" fill="#FFF8D6"/><g stroke="#FFC93C" stroke-width="2" fill="none"><path d="M60 64V80"/><path d="M60 64 44 76"/><path d="M60 64 76 76"/></g><circle cx="60" cy="64" r="5" fill="#FFC93C"/><g fill="#FFFFFF"><circle cx="38" cy="32" r="4"/><circle cx="50" cy="24" r="3"/><circle cx="64" cy="30" r="5"/><circle cx="80" cy="22" r="3"/><circle cx="90" cy="34" r="4"/></g></svg>`,
+  mentos:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#E8F1FF"/><rect x="44" y="56" width="32" height="52" rx="8" fill="#A9744F"/><rect x="52" y="44" width="16" height="14" rx="4" fill="#A9744F"/><rect x="44" y="70" width="32" height="8" fill="#E8553B"/><ellipse cx="60" cy="96" rx="16" ry="8" fill="#C99B6B" opacity=".5"/><g fill="#FFFFFF"><circle cx="60" cy="37" r="7"/><circle cx="50" cy="28" r="6"/><circle cx="70" cy="26" r="7"/><circle cx="60" cy="14" r="5"/><circle cx="78" cy="38" r="5"/><circle cx="42" cy="40" r="5"/><circle cx="86" cy="24" r="4"/><circle cx="34" cy="22" r="4"/></g><g fill="#BFD8FF"><circle cx="26" cy="98" r="4"/><circle cx="96" cy="88" r="5"/><circle cx="20" cy="80" r="3"/></g></svg>`,
+  toothpaste:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#FFEDE7"/><rect x="48" y="62" width="24" height="46" rx="7" fill="#7FB2E5"/><rect x="55" y="52" width="10" height="12" rx="3" fill="#7FB2E5"/><g fill="#FFFFFF" stroke="#F3CDC2" stroke-width="1.5"><ellipse cx="60" cy="48" rx="25" ry="15"/><ellipse cx="42" cy="58" rx="15" ry="12"/><ellipse cx="79" cy="56" rx="14" ry="11"/><ellipse cx="60" cy="34" rx="16" ry="10"/><ellipse cx="88" cy="46" rx="9" ry="8"/><ellipse cx="32" cy="45" rx="9" ry="8"/></g><circle cx="56" cy="40" r="3" fill="#E8553B"/><circle cx="70" cy="50" r="3" fill="#4C6EF5"/><circle cx="46" cy="54" r="3" fill="#FFC93C"/><circle cx="64" cy="32" r="2.5" fill="#7C5CFF"/></svg>`,
+  letter:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#F6F1E6"/><g transform="rotate(-6 60 60)"><rect x="18" y="34" width="72" height="52" rx="5" fill="#FFFDF7" stroke="#E3D7C3" stroke-width="1.5"/><g stroke="#C08552" stroke-width="3" stroke-linecap="round"><path d="M30 50h26"/><path d="M30 60h38"/><path d="M30 70h18"/></g></g><rect x="86" y="72" width="16" height="28" rx="4" fill="#F1E3CC"/><path d="M94 62c5 4 5 8 0 10-5-2-5-6 0-10z" fill="#FFB01F"/><path d="M94 64c3 3 3 6 0 7-3-1-3-4 0-7z" fill="#FFE08A"/></svg>`,
+  chroma:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#EDE7FF"/><circle cx="60" cy="46" r="31" fill="#FFFDF7"/><g fill="none" stroke-width="5"><circle cx="60" cy="46" r="23" stroke="#9B7BFF"/><circle cx="60" cy="46" r="15" stroke="#FF7BA9"/><circle cx="60" cy="46" r="7" stroke="#FFC93C"/></g><rect x="40" y="82" width="40" height="28" rx="6" fill="#DCEBFF"/><rect x="40" y="82" width="40" height="12" rx="6" fill="#7FB2FF"/></svg>`,
+  floating:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#E6F4FF"/><ellipse cx="60" cy="76" rx="44" ry="18" fill="#D3E9FF"/><ellipse cx="60" cy="72" rx="35" ry="12" fill="#A9D4FF"/><g stroke="#4C6EF5" stroke-width="3.5" stroke-linecap="round" fill="none"><circle cx="60" cy="48" r="6" fill="#4C6EF5" stroke="none"/><path d="M60 55v10"/><path d="M52 59l8 4 8-4"/><path d="M60 65l-6 8"/><path d="M60 65l6 8"/></g><g fill="#FFFFFF" opacity=".8"><circle cx="26" cy="92" r="3"/><circle cx="94" cy="90" r="3"/></g></svg>`,
+  carnation:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#FFEFF4"/><path d="M60 62v28" stroke="#4E9F3D" stroke-width="4"/><path d="M60 82c-9 1-13-6-13-6s9-1 13 6z" fill="#6BBF58"/><g><circle cx="50" cy="44" r="11" fill="#FF8FB0"/><circle cx="64" cy="40" r="11" fill="#FF8FB0"/><circle cx="58" cy="54" r="11" fill="#FF8FB0"/><circle cx="44" cy="52" r="8" fill="#FFB3C9"/><circle cx="72" cy="52" r="10" fill="#FFE3EC"/><circle cx="80" cy="43" r="8" fill="#FFE3EC"/></g><rect x="44" y="88" width="32" height="24" rx="6" fill="#CFE8FF"/><rect x="44" y="88" width="32" height="9" rx="4" fill="#FF9EC0"/></svg>`,
+  magnet:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#FFF6DE"/><rect x="16" y="44" width="52" height="20" rx="5" fill="#E8553B"/><rect x="68" y="44" width="14" height="20" rx="5" fill="#4C6EF5"/><path d="M96 38a11 11 0 1 1 0 22" fill="none" stroke="#9AA0A6" stroke-width="4"/><circle cx="100" cy="84" r="9" fill="#D8B25A"/><circle cx="100" cy="84" r="5" fill="#EFD08A"/><rect x="28" y="82" width="44" height="8" rx="4" fill="#C99B6B" transform="rotate(-8 50 86)"/><g stroke="#D68A00" stroke-width="3" stroke-linecap="round"><path d="M22 34l6-6"/><path d="M30 38l7-7"/></g></svg>`,
+  magnetcar:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#FFF6DE"/><rect x="24" y="60" width="54" height="18" rx="7" fill="#E8553B"/><rect x="38" y="46" width="26" height="16" rx="6" fill="#F58B79"/><circle cx="38" cy="82" r="8" fill="#3B3330"/><circle cx="66" cy="82" r="8" fill="#3B3330"/><circle cx="38" cy="82" r="3" fill="#FFF6DE"/><circle cx="66" cy="82" r="3" fill="#FFF6DE"/><rect x="88" y="58" width="8" height="22" rx="3" fill="#4C6EF5"/><rect x="88" y="46" width="8" height="12" rx="3" fill="#E8553B"/><g stroke="#D68A00" stroke-width="3" stroke-linecap="round" fill="none"><path d="M20 70l7-5"/><path d="M20 78l7 5"/></g></svg>`,
+  cuprocket:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#EAF7FF"/><path d="M40 48h40l-6 40H46z" fill="#FFFFFF" stroke="#CFE0EA" stroke-width="2"/><path d="M46 48 60 24 74 48z" fill="#FFC93C"/><path d="M40 48 30 66l12 4z" fill="#E8553B"/><path d="M80 48l10 18-12 4z" fill="#E8553B"/><g stroke="#7C5CFF" stroke-width="2.5"><path d="M44 58 76 74"/><path d="M76 58 44 74"/></g><g stroke="#1E9BD7" stroke-width="3" stroke-linecap="round"><path d="M54 94v6"/><path d="M60 92v9"/><path d="M66 94v6"/></g></svg>`,
+  rubbercar:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#F2F0FF"/><rect x="26" y="52" width="66" height="24" rx="5" fill="#FFC93C"/><rect x="40" y="40" width="30" height="14" rx="4" fill="#FFE08A"/><circle cx="42" cy="84" r="10" fill="#4C6EF5"/><circle cx="76" cy="84" r="10" fill="#4C6EF5"/><circle cx="42" cy="84" r="4" fill="#C9D3FF"/><circle cx="76" cy="84" r="4" fill="#C9D3FF"/><path d="M28 74c-8 0-12 6-6 10" stroke="#E8553B" stroke-width="2.5" fill="none"/><g stroke="#7C5CFF" stroke-width="2.5" stroke-linecap="round"><path d="M96 60h8"/><path d="M98 72h9"/><path d="M96 84h8"/></g></svg>`,
+  aircannon:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#E9F6FF"/><path d="M34 52h44l-7 38H41z" fill="#FFFFFF" stroke="#CFE0EA" stroke-width="2"/><ellipse cx="56" cy="52" rx="22" ry="7" fill="#FF8FB0"/><circle cx="56" cy="90" r="3" fill="#CFE0EA"/><g fill="#BFE3FF"><circle cx="86" cy="40" r="4"/><circle cx="96" cy="48" r="5"/><circle cx="104" cy="36" r="3"/></g><circle cx="100" cy="72" r="7" fill="#FFC93C"/><g stroke="#1E9BD7" stroke-width="2" stroke-dasharray="3 3" fill="none"><path d="M62 88c12 6 22 0 30-8"/></g></svg>`,
+  pingpong:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#E9F6FF"/><path d="M40 104V66q0-12 12-12h2" fill="none" stroke="#7FB2FF" stroke-width="8" stroke-linecap="round"/><circle cx="66" cy="36" r="12" fill="#FFFFFF" stroke="#DDE6EC" stroke-width="2"/><g stroke="#63C4F0" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M54 44c-2 10 0 18 4 24"/><path d="M78 44c2 10 0 18-4 24"/></g><g fill="#BFE3FF"><circle cx="92" cy="24" r="3"/><circle cx="100" cy="34" r="4"/></g></svg>`,
+  bottle:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#E6F4FF"/><path d="M46 50h28v42a10 10 0 0 1-10 10H56a10 10 0 0 1-10-10z" fill="#C9E7FA" stroke="#8FC5E5" stroke-width="2"/><rect x="52" y="40" width="16" height="12" rx="4" fill="#C9E7FA" stroke="#8FC5E5" stroke-width="2"/><ellipse cx="60" cy="74" rx="9" ry="13" fill="#FF8FB0"/><circle cx="60" cy="94" r="3" fill="#8FC5E5"/><g stroke="#1E9BD7" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M84 86h12"/><path d="M92 80l6 6-6 6"/></g></svg>`,
+  sodaballoon:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#EFFAF2"/><rect x="46" y="58" width="28" height="46" rx="7" fill="#CFEFD9" stroke="#8FD3A8" stroke-width="2"/><rect x="54" y="48" width="12" height="12" rx="3" fill="#CFEFD9" stroke="#8FD3A8" stroke-width="2"/><ellipse cx="60" cy="34" rx="18" ry="15" fill="#FF8FB0"/><ellipse cx="54" cy="30" rx="5" ry="4" fill="#FFC0D4"/><g fill="#FFFFFF" opacity=".9"><circle cx="54" cy="78" r="3"/><circle cx="64" cy="84" r="2.5"/><circle cx="58" cy="92" r="3"/></g></svg>`,
+  siphon:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#EAF4FF"/><path d="M16 62h34l-4 40H20z" fill="#DCEBFF" stroke="#A9CDF2" stroke-width="2"/><path d="M18 76h30l-3 26H21z" fill="#7FB2FF"/><path d="M70 62h34l-4 40H74z" fill="#DCEBFF" stroke="#A9CDF2" stroke-width="2"/><path d="M52 34q18-12 36 0" fill="none" stroke="#FF8FB0" stroke-width="6" stroke-linecap="round"/><path d="M30 40h22" stroke="#FF8FB0" stroke-width="6" stroke-linecap="round"/><path d="M52 40v26" stroke="#FF8FB0" stroke-width="6" stroke-linecap="round"/><g fill="#7FB2FF"><circle cx="52" cy="72" r="3"/><circle cx="52" cy="80" r="2.5"/></g></svg>`,
+  saltsugar:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#EAF7FF"/><g><rect x="14" y="58" width="28" height="28" rx="6" fill="#DDF1FF" stroke="#B6E0F8" stroke-width="2"/><g fill="#FFFFFF"><circle cx="22" cy="66" r="2"/><circle cx="30" cy="72" r="2"/><circle cx="36" cy="64" r="2"/><circle cx="24" cy="78" r="2"/></g></g><g><rect x="48" y="58" width="28" height="28" rx="6" fill="#DDF1FF" stroke="#B6E0F8" stroke-width="2"/><g fill="#E2B872"><circle cx="56" cy="66" r="2"/><circle cx="64" cy="72" r="2"/><circle cx="70" cy="64" r="2"/></g></g><g><rect x="82" y="58" width="28" height="28" rx="6" fill="#DDF1FF" stroke="#B6E0F8" stroke-width="2"/></g><rect x="34" y="24" width="18" height="24" rx="4" fill="#FFFFFF" stroke="#C9DDEA" stroke-width="2"/><circle cx="43" cy="22" r="4" fill="#C9DDEA"/><circle cx="40" cy="32" r="1.6" fill="#9FB8C8"/><circle cx="46" cy="38" r="1.6" fill="#9FB8C8"/><rect x="66" y="28" width="16" height="16" rx="4" fill="#F6E6C8" stroke="#DEC69B" stroke-width="2"/><g stroke="#2FA37C" stroke-width="3" stroke-linecap="round"><path d="M60 96h20"/><path d="M80 92v8"/></g></svg>`,
+  icetreasure:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#E4F4FF"/><rect x="24" y="44" width="68" height="50" rx="10" fill="#D6EFFF" stroke="#AEDCF6" stroke-width="2"/><path d="M60 54l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFC93C"/><g fill="#FFFFFF" opacity=".75"><rect x="28" y="48" width="10" height="10" rx="3"/><rect x="80" y="80" width="8" height="8" rx="2"/></g><g fill="#63C4F0"><path d="M100 52c4 6 6 8 6 11a6 6 0 0 1-12 0c0-3 2-5 6-11z"/><path d="M16 76c3 5 5 6 5 9a5 5 0 0 1-10 0c0-3 2-4 5-9z"/></g></svg>`,
+  celery:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#EFF8EC"/><rect x="36" y="76" width="48" height="28" rx="6" fill="#E4F0FF" stroke="#B9D7F0" stroke-width="2"/><rect x="36" y="86" width="48" height="18" rx="6" fill="#FF9EC0"/><g fill="#9AD98B"><rect x="46" y="34" width="9" height="46" rx="4"/><rect x="58" y="24" width="9" height="56" rx="4"/><rect x="70" y="36" width="9" height="44" rx="4"/></g><g fill="#6BBF58"><ellipse cx="48" cy="30" rx="8" ry="6"/><ellipse cx="62" cy="20" rx="9" ry="6"/><ellipse cx="74" cy="32" rx="8" ry="6"/></g><g stroke="#FF6B9E" stroke-width="2" fill="none"><path d="M50 80V50"/><path d="M62 80V40"/><path d="M74 80V52"/></g></svg>`,
+  leaf:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" fill="#F1F7EC"/><path d="M18 78C18 44 44 22 76 20c4 34-16 62-58 58z" fill="#6BBF58"/><path d="M18 78C40 60 58 40 76 20" fill="none" stroke="#4E9F3D" stroke-width="2"/><g stroke="#4E9F3D" stroke-width="1.6" opacity=".8"><path d="M34 66l14 4"/><path d="M40 56l14 2"/><path d="M48 46l12 2"/><path d="M56 36l10 2"/></g><g><rect x="86" y="42" width="16" height="50" rx="2" fill="#FFFFFF" stroke="#DCE7D5" stroke-width="1.5"/><rect x="87" y="46" width="14" height="7" fill="#FFC93C"/><rect x="87" y="56" width="14" height="7" fill="#F2A03D"/><rect x="87" y="66" width="14" height="7" fill="#6BBF58"/><rect x="87" y="76" width="14" height="7" fill="#4E9F3D"/></g></svg>`
+};
+
+/* ── 윤우의 미술놀이 ── */
+const CATS_A = {
+  paper: { name:'종이접기',     emoji:'📄', color:'#C1304A', tint:'#FFE1E6' },
+  cut:   { name:'오리기·붙이기', emoji:'✂️', color:'#2A9D68', tint:'#E2F7EC' },
+  paint: { name:'그리기·물감',   emoji:'🎨', color:'#1E8CC4', tint:'#E3F4FC' },
+  make:  { name:'만들기',       emoji:'🧸', color:'#D68A00', tint:'#FFF3D6' }
+};
+const NEW_IDS_A = ['rocket','bat'];
+
+const ART_A = {
+  decal:`<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="240" height="240" fill="#FFF6E3"/><rect x="52" y="48" width="136" height="144" rx="6" fill="#FFFDF8" stroke="#EADFCF" stroke-width="2"/><g><ellipse cx="104" cy="82" rx="18" ry="13" fill="#FF8FA3"/><ellipse cx="136" cy="82" rx="18" ry="13" fill="#FF8FA3"/><ellipse cx="100" cy="112" rx="21" ry="16" fill="#FFC46B"/><ellipse cx="140" cy="112" rx="21" ry="16" fill="#FFC46B"/><ellipse cx="106" cy="144" rx="17" ry="12" fill="#7FC8F8"/><ellipse cx="134" cy="144" rx="17" ry="12" fill="#7FC8F8"/><ellipse cx="111" cy="166" rx="11" ry="8" fill="#A890F0"/><ellipse cx="129" cy="166" rx="11" ry="8" fill="#A890F0"/></g><ellipse cx="120" cy="128" rx="6" ry="30" fill="#4A4A55"/><circle cx="120" cy="94" r="8" fill="#4A4A55"/><path d="M116,86 C110,74 102,70 94,68" fill="none" stroke="#4A4A55" stroke-width="2.4" stroke-linecap="round"/><path d="M124,86 C130,74 138,70 146,68" fill="none" stroke="#4A4A55" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  octo:`<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="240" height="240" fill="#EAF7FE"/><path d="M82,62 L92,150 Q92,160 102,160 L138,160 Q148,160 148,150 L158,62 Z" fill="#8FD3F4" stroke="#4FA8CE" stroke-width="2.4"/><g fill="none" stroke="#E2849A" stroke-width="7" stroke-linecap="round"><path d="M100,156 C86,176 102,190 88,200"/><path d="M112,156 C98,180 116,192 104,204"/><path d="M124,156 C110,180 128,190 116,204"/><path d="M136,156 C150,176 136,190 150,198"/></g><g fill="none" stroke="#DFA455" stroke-width="7" stroke-linecap="round"><path d="M90,156 C74,172 80,186 66,190"/><path d="M146,156 C162,172 156,184 170,188"/></g><circle cx="106" cy="92" r="12" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1.6"/><circle cx="134" cy="92" r="12" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1.6"/><circle cx="107" cy="94" r="4.8" fill="#1B1B20"/><circle cx="135" cy="94" r="4.8" fill="#1B1B20"/><path d="M110,120 Q120,130 130,120" fill="none" stroke="#1B1B20" stroke-width="3.4" stroke-linecap="round"/></svg>`
+};
+const FIG = {
+  s1: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="72" y="26" width="96" height="96" rx="3" fill="#3F3F4A" stroke="#26262E" stroke-width="1.6"/>
+  <line x1="72" y1="122" x2="168" y2="26" stroke="#FF9EAC" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M84,38 C102,54 116,72 130,90" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  s2: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="69,76 131,76 100,44" fill="none" stroke="#E9C6CC" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <polygon points="69,76 131,76 192,140 8,140" fill="#3F3F4A" stroke="#26262E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="69,76 131,76 100,108" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="64" y1="76" x2="136" y2="76" stroke="#FF9EAC" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <path d="M112,50 C122,66 120,86 108,100" fill="none" stroke="#FF9EAC" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ahl)"/>
+</svg>`,
+  s3: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="69,76 131,76 192,140 8,140" fill="#7C7C8A" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="69,76 131,76 100,108" fill="none" stroke="#B9B9C4" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="52,140 104,140 86,54" fill="#3F3F4A" stroke="#26262E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="136,140 188,140 154,54" fill="#3F3F4A" stroke="#26262E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M28,130 C18,110 20,92 30,78" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+  <path d="M212,130 C222,110 220,92 210,78" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  s4: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="44,140 104,140 86,54" fill="none" stroke="#E9C6CC" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <polygon points="76,26 54,122 112,122" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="94,20 70,122 128,122" fill="#3F3F4A" stroke="#26262E" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="58" y="122" width="128" height="24" rx="3" fill="#5A5A69" stroke="#26262E" stroke-width="1.4"/>
+  <polygon points="104,122 142,122 123,146" fill="#6E6E7E" stroke="#26262E" stroke-width="1.1" stroke-linejoin="round"/>
+  <line x1="120" y1="12" x2="120" y2="156" stroke="#FF9EAC" stroke-width="2" stroke-dasharray="7 5" opacity=".9"/>
+  <path d="M62,86 C78,68 96,62 108,72" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  s5: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="106,54 80,44 6,86 54,96 58,110 102,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="134,54 160,44 234,86 186,96 182,110 138,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="106,50 134,50 138,100 120,128 102,100" fill="#3F3F4A" stroke="#26262E" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M96,70 C72,76 52,86 40,100" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+  <path d="M144,70 C168,76 188,86 200,100" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  s6: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="106,54 80,44 6,86 54,96 58,110 102,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="134,54 160,44 234,86 186,96 182,110 138,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><line x1="82" y1="47" x2="34" y2="90" stroke="#FF9EAC" stroke-width="1.8" stroke-dasharray="6 4"/><line x1="158" y1="47" x2="206" y2="90" stroke="#FF9EAC" stroke-width="1.8" stroke-dasharray="6 4"/><polygon points="106,50 134,50 138,100 120,128 102,100" fill="#3F3F4A" stroke="#26262E" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M64,116 C54,110 44,102 38,92" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+  <path d="M176,116 C186,110 196,102 202,92" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  s7: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="106,54 80,44 6,86 54,96 58,110 102,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="134,54 160,44 234,86 186,96 182,110 138,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="106,50 134,50 138,100 120,128 102,100" fill="#3F3F4A" stroke="#26262E" stroke-width="1.6" stroke-linejoin="round"/><circle cx="110" cy="68" r="7" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1"/><circle cx="130" cy="68" r="7" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1"/><circle cx="111" cy="69" r="2.9" fill="#1B1B20"/><circle cx="131" cy="69" r="2.9" fill="#1B1B20"/>
+  <path d="M172,24 C178,34 182,44 184,56" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  s8: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M120,172 C120,156 119,146 118,126" stroke="#F4CDC4" stroke-width="21" stroke-linecap="round" fill="none"/>
+  <path d="M120,172 C120,156 119,146 118,126" stroke="#E7B0A4" stroke-width="21" stroke-linecap="round" fill="none" opacity=".22"/>
+  <polygon points="106,54 80,44 6,86 54,96 58,110 102,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="134,54 160,44 234,86 186,96 182,110 138,102" fill="#5A5A69" stroke="#26262E" stroke-width="1.4" stroke-linejoin="round"/><polygon points="106,50 134,50 138,100 120,128 102,100" fill="#3F3F4A" stroke="#26262E" stroke-width="1.6" stroke-linejoin="round"/><circle cx="110" cy="68" r="7" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1"/><circle cx="130" cy="68" r="7" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1"/><circle cx="111" cy="69" r="2.9" fill="#1B1B20"/><circle cx="131" cy="69" r="2.9" fill="#1B1B20"/>
+  <path d="M90,150 C90,140 92,132 94,124" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  a1: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="30" width="100" height="110" rx="3" fill="#FFFDF8" stroke="#D9CFC7" stroke-width="1.8"/>
+  <line x1="120" y1="30" x2="120" y2="140" stroke="#FF9EAC" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M164,44 C176,66 176,104 164,126" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+  <path d="M76,44 C64,66 64,104 76,126" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  a2: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="60" y="30" width="100" height="110" rx="3" fill="#FFFDF8" stroke="#D9CFC7" stroke-width="1.8"/>
+  <line x1="110" y1="30" x2="110" y2="140" stroke="#D9CFC7" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <circle cx="92" cy="58" r="11" fill="#FF8FA3"/><circle cx="112" cy="74" r="13" fill="#FFC46B"/><circle cx="88" cy="92" r="12" fill="#7FC8F8"/><circle cx="108" cy="110" r="11" fill="#A890F0"/><circle cx="94" cy="126" r="9" fill="#7ED7A8"/>
+  <path d="M176,58 C186,66 190,76 190,84" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  a3: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="70" y="34" width="80" height="102" rx="3" fill="#FFFDF8" stroke="#D9CFC7" stroke-width="1.8"/>
+  <rect x="74" y="38" width="72" height="94" rx="2" fill="none" stroke="#D9CFC7" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M104,20 L104,44" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M100,40 L104,48 L108,40" fill="#E2374E"/>
+  <path d="M136,20 L136,44" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M132,40 L136,48 L140,40" fill="#E2374E"/>
+  <path d="M86,150 C80,144 80,138 86,132" fill="none" stroke="#E2374E" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" opacity="0"/>
+</svg>`,
+  a4: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="60" y="30" width="120" height="110" rx="3" fill="#FFFDF8" stroke="#D9CFC7" stroke-width="1.8"/>
+  <line x1="120" y1="30" x2="120" y2="140" stroke="#F0E6DE" stroke-width="1.2"/>
+  <g>
+    <ellipse cx="100" cy="60" rx="15" ry="11" fill="#FF8FA3"/><ellipse cx="140" cy="60" rx="15" ry="11" fill="#FF8FA3"/>
+    <ellipse cx="96" cy="84" rx="17" ry="13" fill="#FFC46B"/><ellipse cx="144" cy="84" rx="17" ry="13" fill="#FFC46B"/>
+    <ellipse cx="102" cy="110" rx="14" ry="10" fill="#7FC8F8"/><ellipse cx="138" cy="110" rx="14" ry="10" fill="#7FC8F8"/>
+    <ellipse cx="106" cy="128" rx="10" ry="7" fill="#A890F0"/><ellipse cx="134" cy="128" rx="10" ry="7" fill="#A890F0"/>
+  </g>
+  <path d="M60,26 C52,18 44,16 36,18" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)" opacity=".0"/>
+</svg>`,
+  a5: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="60" y="30" width="120" height="110" rx="3" fill="#FFFDF8" stroke="#D9CFC7" stroke-width="1.8"/>
+  <g opacity=".9">
+    <ellipse cx="100" cy="60" rx="15" ry="11" fill="#FF8FA3"/><ellipse cx="140" cy="60" rx="15" ry="11" fill="#FF8FA3"/>
+    <ellipse cx="96" cy="84" rx="17" ry="13" fill="#FFC46B"/><ellipse cx="144" cy="84" rx="17" ry="13" fill="#FFC46B"/>
+    <ellipse cx="102" cy="110" rx="14" ry="10" fill="#7FC8F8"/><ellipse cx="138" cy="110" rx="14" ry="10" fill="#7FC8F8"/>
+  </g>
+  <ellipse cx="120" cy="94" rx="5" ry="24" fill="#4A4A55"/>
+  <circle cx="120" cy="66" r="6" fill="#4A4A55"/>
+  <path d="M117,60 C112,50 106,46 100,44" fill="none" stroke="#4A4A55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M123,60 C128,50 134,46 140,44" fill="none" stroke="#4A4A55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M158,40 C168,46 172,54 172,62" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  b1: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="46" y="40" width="100" height="16" rx="3" fill="#FFB3C0"/>
+  <rect x="46" y="62" width="100" height="16" rx="3" fill="#FFC46B"/>
+  <rect x="46" y="84" width="100" height="16" rx="3" fill="#A890F0"/>
+  <g stroke="#8C7F86" stroke-width="1.6" stroke-dasharray="4 4">
+    <line x1="58" y1="40" x2="58" y2="100"/><line x1="72" y1="40" x2="72" y2="100"/>
+    <line x1="86" y1="40" x2="86" y2="100"/><line x1="100" y1="40" x2="100" y2="100"/>
+    <line x1="114" y1="40" x2="114" y2="100"/><line x1="128" y1="40" x2="128" y2="100"/>
+  </g>
+  <path d="M168,50 C178,62 180,76 176,90" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+  <g transform="translate(150,116) rotate(-20)">
+    <circle cx="0" cy="-6" r="5" fill="none" stroke="#E2374E" stroke-width="2"/>
+    <circle cx="10" cy="-6" r="5" fill="none" stroke="#E2374E" stroke-width="2"/>
+    <path d="M-4,0 L12,0" stroke="#E2374E" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>`,
+  b2: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M92,52 L100,120 Q100,128 108,128 L132,128 Q140,128 140,120 L148,52 Z" fill="#8FD3F4" stroke="#4FA8CE" stroke-width="1.8"/>
+  <g fill="#FFB3C0" stroke="#E2849A" stroke-width="1.2">
+    <path d="M104,124 L96,158 L110,158 L112,124 Z"/>
+    <path d="M112,124 L110,160 L124,160 L120,124 Z"/>
+    <path d="M120,124 L124,158 L138,158 L128,124 Z"/>
+    <path d="M128,124 L138,154 L150,150 L136,122 Z"/>
+  </g>
+  <g fill="#FFC46B" stroke="#DFA455" stroke-width="1.2">
+    <path d="M96,124 L82,152 L96,156 L104,124 Z"/>
+    <path d="M88,122 L70,144 L82,152 L98,124 Z"/>
+  </g>
+  <path d="M170,120 C180,126 184,134 182,142" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  b3: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M92,52 L100,120 Q100,128 108,128 L132,128 Q140,128 140,120 L148,52 Z" fill="#8FD3F4" stroke="#4FA8CE" stroke-width="1.8"/>
+  <g fill="none" stroke="#E2849A" stroke-width="5" stroke-linecap="round">
+    <path d="M104,124 C96,140 104,150 96,156"/>
+    <path d="M114,124 C106,142 116,152 108,160"/>
+    <path d="M124,124 C116,142 126,150 118,158"/>
+  </g>
+  <g fill="none" stroke="#DFA455" stroke-width="5" stroke-linecap="round">
+    <path d="M94,124 C82,138 86,148 74,150"/>
+    <path d="M134,124 C146,138 142,146 152,148"/>
+  </g>
+  <path d="M176,128 C184,132 188,138 188,144" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  b4: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M92,52 L100,120 Q100,128 108,128 L132,128 Q140,128 140,120 L148,52 Z" fill="#8FD3F4" stroke="#4FA8CE" stroke-width="1.8"/>
+  <g fill="none" stroke="#E2849A" stroke-width="5" stroke-linecap="round">
+    <path d="M104,124 C96,140 104,150 96,156"/>
+    <path d="M114,124 C106,142 116,152 108,160"/>
+    <path d="M124,124 C116,142 126,150 118,158"/>
+  </g>
+  <g fill="none" stroke="#DFA455" stroke-width="5" stroke-linecap="round">
+    <path d="M94,124 C82,138 86,148 74,150"/>
+    <path d="M134,124 C146,138 142,146 152,148"/>
+  </g>
+  <circle cx="108" cy="76" r="9" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1.2"/>
+  <circle cx="132" cy="76" r="9" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1.2"/>
+  <circle cx="109" cy="78" r="3.6" fill="#1B1B20"/><circle cx="133" cy="78" r="3.6" fill="#1B1B20"/>
+  <path d="M112,98 Q120,106 128,98" fill="none" stroke="#1B1B20" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M164,44 C170,52 172,60 170,68" fill="none" stroke="#E2374E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  b5: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <path d="M92,52 L100,120 Q100,128 108,128 L132,128 Q140,128 140,120 L148,52 Z" fill="#8FD3F4" stroke="#4FA8CE" stroke-width="1.8"/>
+  <g fill="none" stroke="#E2849A" stroke-width="5" stroke-linecap="round">
+    <path d="M104,124 C92,136 104,146 92,150"/>
+    <path d="M114,124 C102,140 116,150 104,156"/>
+    <path d="M124,124 C112,140 126,148 114,156"/>
+    <path d="M134,124 C146,136 138,146 150,148"/>
+  </g>
+  <circle cx="108" cy="76" r="9" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1.2"/>
+  <circle cx="132" cy="76" r="9" fill="#FFFFFF" stroke="#D9D9DF" stroke-width="1.2"/>
+  <circle cx="109" cy="78" r="3.6" fill="#1B1B20"/><circle cx="133" cy="78" r="3.6" fill="#1B1B20"/>
+  <path d="M112,98 Q120,106 128,98" fill="none" stroke="#1B1B20" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M120,168 C120,160 120,154 120,148" stroke="#F4CDC4" stroke-width="16" stroke-linecap="round" fill="none" opacity=".9"/>
+  <g stroke="#E2374E" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M64,86 C56,84 50,88 46,94"/>
+    <path d="M176,86 C184,84 190,88 194,94"/>
+  </g>
+</svg>`,
+  r1: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="75" y="30" width="90" height="90" rx="2" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.5"/>
+  <line x1="75" y1="30" x2="165" y2="120" stroke="#FFC9B6" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="75" y1="120" x2="165" y2="30" stroke="#FFC9B6" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <path d="M88,42 C106,58 120,74 134,92" fill="none" stroke="#E2374E" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  r2: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="100,40 8,136 192,136" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="100" y1="40" x2="100" y2="136" stroke="#FFC9B6" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <path d="M26,128 C24,110 32,94 46,84" fill="none" stroke="#E2374E" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  r3: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="8,136 100,136 100,74" fill="none" stroke="#F3C9BE" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <polygon points="100,40 8,136 192,136" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="100,72 58,136 100,136" fill="#FF8467" stroke="#B93A22" stroke-width="1.3" stroke-linejoin="round"/>
+  <line x1="58" y1="136" x2="100" y2="72" stroke="#FFC9B6" stroke-width="1.6" stroke-dasharray="6 4" opacity=".9"/>
+  <path d="M30,132 C22,116 26,98 40,86" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)" opacity=".0"/>
+</svg>`,
+  r4: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="140,136 100,136 100,74" fill="none" stroke="#F3C9BE" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <polygon points="100,40 8,136 192,136" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="100,72 58,136 100,136" fill="#FF8467" stroke="#B93A22" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="100,72 142,136 100,136" fill="#FF8467" stroke="#B93A22" stroke-width="1.3" stroke-linejoin="round"/>
+  <line x1="100" y1="66" x2="100" y2="140" stroke="#FFC9B6" stroke-width="1.6" stroke-dasharray="6 4" opacity=".85"/>
+  <path d="M182,120 C190,106 188,90 176,80" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  r5: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <polygon points="100,44 96,132 104,132" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="96,92 46,128 92,128" fill="#FF8467" stroke="#B93A22" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="104,92 154,128 108,128" fill="#FF8467" stroke="#B93A22" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M40,86 C32,96 32,110 40,120" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+  <path d="M160,86 C168,96 168,110 160,120" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+</svg>`,
+  r6: `<svg viewBox="0 0 240 170" width="240" height="170" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect x="94" y="60" width="12" height="104" rx="6" fill="#FFD9A8" stroke="#DFA455" stroke-width="1.4"/>
+  <polygon points="100,20 88,96 112,96" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="100,62 84,112 100,112" fill="#FF8467" stroke="#B93A22" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="100,62 116,112 100,112" fill="#FF8467" stroke="#B93A22" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="100,96 90,128 110,128" fill="#EE5A3C" stroke="#B93A22" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M60,150 C56,138 58,126 64,116" fill="none" stroke="#E2374E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/>
+  <g stroke="#9BC8E0" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M64,160 C58,156 54,152 52,148"/>
+    <path d="M74,162 C68,158 64,154 62,150"/>
+  </g>
+</svg>`,
+};
+const WORKS = [
+{
+  id:'bat', t:'박쥐 종이접기', cat:'paper', lv:5, time:'5분',
+  line:'검은 색종이 한 장이면 손가락에 매달려 파닥파닥!',
+  art:{img:'images/a1-bat-origami.jpg'},
+  mat:['정사각형 검은 색종이 1장','움직이는 눈알 스티커 2개','풀','양면테이프'],
+  steps:[
+    {t:'정사각형 검은 색종이를 대각선으로 반 접어 세모를 만들어요.', f:'s1'},
+    {t:'위쪽 뾰족한 끝을 아래로 접어 내려 긴 띠를 만들어요.', f:'s2'},
+    {t:'띠의 왼쪽 끝과 오른쪽 끝을 비스듬히 접어 위로 세워요.', f:'s3'},
+    {t:'가운데 선을 따라 반으로 접으면 날개 두 개가 나란히 서요.', f:'s4'},
+    {t:'날개를 양옆으로 활짝 펼쳐요.', f:'s5'},
+    {t:'날개마다 주름을 잡아 진짜 박쥐 날개처럼 만들어요.', f:'s6'},
+    {t:'몸통 가운데에 눈알 스티커 두 개를 붙여요.', f:'s7'},
+    {t:'몸통 아래 틈에 손가락을 끼우고 까딱까딱 흔들어 봐요.', f:'s8'}
+  ],
+  safe:[
+    '색종이 모서리에 손이 베이지 않게 살살 다뤄요.',
+    '눈알 스티커는 입에 넣지 않아요.',
+    '손가락에 끼울 때 종이가 아파요, 하면 살짝만 끼워요.'
+  ],
+  why:'박쥐는 밤에 날아다니면서 아주 높은 소리(초음파)를 내어 길을 찾아요. 종이를 접어 만든 주름이 날개를 탄탄하게 만들어 줘서, 손가락을 움직이면 날개가 진짜 박쥐처럼 파닥파닥 흔들려요.',
+  ig:true, isNew:true,
+  igUrl:'https://www.instagram.com/p/DgTmXuHB88K/',
+  igCh:'@lua.mom.note · 손가락에 매달려 파닥파닥 박쥐 종이접기'
+},
+{
+  id:'rocket', t:'빨대 로켓', cat:'paper', lv:5, time:'10분',
+  line:'빨대에 대고 후~ 불면 로켓이 슝! 날아가요',
+  art:{img:'images/a2-rocket.jpg'},
+  mat:['정사각형 색종이 1장','빨대 1개','(있으면) 테이프'],
+  steps:[
+    {t:'색종이를 대각선으로 반 접었다 펴서 접는 선을 만들어요.', f:'r1'},
+    {t:'색종이를 반으로 접어 세모를 만들어요.', f:'r2'},
+    {t:'세모의 왼쪽 끝을 가운데 선에 맞춰 접어요.', f:'r3'},
+    {t:'오른쪽 끝도 똑같이 접어 로켓 몸통을 만들어요.', f:'r4'},
+    {t:'아래쪽 두 겹을 양옆으로 펼쳐 날개를 만들어요.', f:'r5'},
+    {t:'빨대를 몸통 뒤에 꽂고 후~ 불면 로켓이 슝 날아가요!', f:'r6'}
+  ],
+  safe:[
+    '빨대를 삼키지 않게 조심해요.',
+    '빨대 끝이 날카로우면 어른이 잘라 다듬어 줘요.',
+    '친구나 동생 얼굴 쪽으로는 절대 쏘지 않아요.',
+    '로켓을 주우러 갈 때 주변을 잘 살펴요.'
+  ],
+  why:'빨대로 공기를 세게 불면 그 공기가 로켓 몸통 안을 밀어내요. 로켓은 가볍고 날개가 있어서 공기 저항을 받으며 곧장 앞으로 슝 날아가요. 진짜 로켓도 아래로 가스를 뿜어 위로 올라간대요.',
+  ig:true, isNew:true,
+  igUrl:'https://www.instagram.com/p/DgbIIbxTKKY/',
+  igCh:'인스타그램 릴스 · 빨대를 후~ 불면 종이 로켓이 슝'
+},
+{
+  id:'decal', t:'데칼코마니 나비', cat:'paint', lv:5, time:'15분',
+  line:'접었다 펴면 좌우가 똑같은 무늬가 짠!',
+  art:{svg:'decal'},
+  mat:['도화지 1장','물감 3~4색','붓','면봉','물그릇','사인펜'],
+  steps:[
+    {t:'도화지를 반으로 접었다 펴서 가운데 선을 만들어요.', f:'a1'},
+    {t:'가운데 선 한쪽에만 물감을 콕콕 찍어요.', f:'a2'},
+    {t:'다시 반으로 접어 손바닥으로 꾹꾹 눌러요.', f:'a3'},
+    {t:'천천히 펼치면 좌우가 똑같은 무늬가 돼요.', f:'a4'},
+    {t:'다 마르면 가운데에 나비 몸통과 더듬이를 그려요.', f:'a5'}
+  ],
+  safe:[
+    '물감은 먹지 않아요. 먹으면 배가 아파요.',
+    '옷에 묻지 않게 앞치마를 입고 해요.',
+    '손에 묻은 물감은 물과 비누로 깨끗이 씻어요.',
+    '물감이 완전히 마른 뒤에 손으로 만져요.'
+  ],
+  why:'종이를 접면 안쪽에 있던 물감이 반대쪽 종이에 그대로 묻어요. 그래서 가운데 선을 기준으로 왼쪽과 오른쪽이 똑같은 무늬가 생겨요. 나비 날개도 이렇게 좌우가 똑같이 생겼어요.'
+},
+{
+  id:'octo', t:'종이컵 문어', cat:'make', lv:4, time:'10분',
+  line:'종이컵 하나로 꿈틀꿈틀 문어가 태어나요',
+  art:{svg:'octo'},
+  mat:['종이컵 1개','색종이 2~3장','풀','가위 (어른이)','움직이는 눈알 스티커 2개','사인펜'],
+  steps:[
+    {t:'색종이를 길게 잘라 다리 8개를 만들어요. (가위는 어른이!)', f:'b1'},
+    {t:'종이컵 아래쪽에 다리를 하나씩 붙여요.', f:'b2'},
+    {t:'다리 끝을 손가락으로 살짝 말아 올려요.', f:'b3'},
+    {t:'눈 스티커를 붙이고 웃는 입을 그려요.', f:'b4'},
+    {t:'종이컵을 손가락에 끼우고 문어처럼 꿈틀꿈틀 움직여요.', f:'b5'}
+  ],
+  safe:[
+    '가위는 어른이 사용해요.',
+    '풀은 먹지 않아요.',
+    '종이컵 가장자리가 날카로우면 손으로 만지지 않아요.'
+  ],
+  why:'문어는 다리가 여덟 개예요. 다리를 말아 올리면 물속에서 헤엄치는 문어처럼 보여요. 종이컵 속에 손가락을 넣고 움직이면 문어가 살아 움직이는 것 같아요.'
+}
+];
+
+/* ---------------- tabs / config ---------------- */
+const TABS = {
+  lab:{
+    key:'lab', items:EXPS, cats:CATS_L, newIds:NEW_IDS,
+    name:'윤우의 실험실', emoji:'🧪', sub:'오늘은 어떤 실험을 골라볼까?',
+    ph:'실험 이름이나 재료로 찾기 (예: 식초)',
+    emptyMsg:'조건에 맞는 실험이 없어요.<br>검색어를 지우거나 다른 연령을 눌러보세요.',
+    footNote:'실험은 모두 어른과 함께, 안전 규칙을 지켜서 해요 💛',
+    statsWord:'실험', cartWord:'담은 실험', doneWord:'완료 도장', diceWord:'실험',
+    stamp:'완료!', sheetTitle:'실험 설명서',
+    whyTitle:'🧠 보호자가 읽어주는 과학 원리',
+    safeTitle:'⚠️ 실험 전에 지켜야 할 안전약속!',
+    stepsTitle:'👩‍👦 이렇게 해요', stepClass:'simple',
+    cartBtn:'🧺 오늘 실험 담기', cartBtnOn:'🧺 담겨 있어요',
+    doneBtn:'✓ 완료 도장', doneBtnOn:'✓ 완료했어요',
+    doneToast:'🏅 실험 완료! 도장 쾅!', undoT:'도장을 뺐어요',
+    hintYt:'아래 빨간 버튼을 누르면 유튜브 앱에서 영상을 볼 수 있어요.',
+    hintIg:'아래 버튼을 누르면 인스타그램에서 릴스 영상을 볼 수 있어요.',
+    hintNone:'영상이 없는 실험이에요. 사진을 보고 천천히 따라 해 보세요.'
+  },
+  art:{
+    key:'art', items:WORKS, cats:CATS_A, newIds:NEW_IDS_A,
+    name:'윤우의 미술놀이', emoji:'🎨', sub:'오늘은 무엇을 만들어 볼까?',
+    ph:'작품 이름이나 준비물로 찾기 (예: 색종이)',
+    emptyMsg:'조건에 맞는 작품이 없어요.<br>검색어를 지우거나 다른 카테고리를 눌러보세요.',
+    footNote:'미술놀이는 모두 어른과 함께, 안전 약속을 지켜서 해요 💛',
+    statsWord:'작품', cartWord:'담은 만들기', doneWord:'완성 도장', diceWord:'만들기',
+    stamp:'완성!', sheetTitle:'만들기 설명서',
+    whyTitle:'🧠 보호자가 읽어주는 미술 이야기',
+    safeTitle:'⚠️ 만들기 전에 지켜야 할 안전약속!',
+    stepsTitle:'👩‍👦 이렇게 만들어요', stepClass:'cards',
+    cartBtn:'🧺 오늘 만들기 담기', cartBtnOn:'🧺 담겨 있어요',
+    doneBtn:'✓ 완료 도장', doneBtnOn:'✓ 완성했어요',
+    doneToast:'🏅 완성! 도장 쾅!', undoT:'도장을 뺐어요',
+    hintYt:'아래 빨간 버튼을 누르면 유튜브 앱에서 영상을 볼 수 있어요.',
+    hintIg:'아래 버튼을 누르면 인스타그램에서 원본 릴스를 볼 수 있어요.',
+    hintNone:'그림을 보고 천천히 따라 해 보세요.'
+  }
+};
+const THEME = {
+  lab:{ bg:'#FFF9DF', bgBlur:'rgba(255,249,223,.94)', muted:'#7E756B', line:'#EFE4BE',
+    brand:'#FF7E67', brandSoft:'#FFE9E4', brandLine:'#F6C0CB',
+    shadow:'0 4px 16px rgba(140,115,40,.08)', artBg:'#FFF9EF',
+    chipOnBg:'#A8E6C1', chipOnInk:'#165233', chipOnLine:'#83D4A4',
+    toastBg:'#A8E6C1', toastInk:'#165233', toastBorder:'1px solid #83D4A4' },
+  art:{ bg:'#FFF1F3', bgBlur:'rgba(255,241,243,.94)', muted:'#8A7378', line:'#F7DCE1',
+    brand:'#E8455F', brandSoft:'#FFE1E6', brandLine:'#F6C0CB',
+    shadow:'0 4px 16px rgba(190,90,110,.10)', artBg:'#FFF6F7',
+    chipOnBg:'#FFE1E6', chipOnInk:'#C1304A', chipOnLine:'#F6C0CB',
+    toastBg:'#E8455F', toastInk:'#FFFFFF', toastBorder:'1px solid #E8455F' }
+};
+
+/* NEW 섹션 FIFO 큐 — 새 항목은 맨 앞에 들어오고, 5개를 넘으면 가장 오래된 것부터 빠져요 */
+const NEW_LIMIT = 5;
+function syncNewFlags(){
+  EXPS.forEach(e=>{ e.isNew = NEW_IDS.indexOf(e.id) >= 0; });
+  WORKS.forEach(w=>{ w.isNew = NEW_IDS_A.indexOf(w.id) >= 0; });
+}
+function pushNew(id){
+  const lab = EXPS.some(e=>e.id===id);
+  const ids = lab ? NEW_IDS : NEW_IDS_A;
+  const i = ids.indexOf(id);
+  if (i >= 0) ids.splice(i,1);
+  ids.unshift(id);
+  while (ids.length > NEW_LIMIT) ids.pop();   // FIFO: 가장 오래된 항목 제거
+  syncNewFlags();
+}
+EXPS.forEach(e=>{ e.tab='lab'; });
+WORKS.forEach(w=>{ w.tab='art'; });
+const ALL = EXPS.concat(WORKS);
+const ART_IDS = new Set(WORKS.map(w=>w.id));
+
+/* ---------------- accounts ---------------- */
+const AUTH = { ACCTS:'yunu_accounts', CUR:'yunu_current', draftId:'', draftPin:'', err:'' };
+function rawGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function rawSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function rawDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function accounts(){ try{ return JSON.parse(rawGet(AUTH.ACCTS)||'{}') || {}; }catch(e){ return {}; } }
+function saveAccounts(o){ rawSet(AUTH.ACCTS, JSON.stringify(o)); }
+function salt(){ return Math.random().toString(36).slice(2,10); }
+function hashPin(pin, s){
+  // 기기 안에서 기록을 나누기 위한 간단한 해시 (서버·비밀번호 보관용이 아님)
+  let h1=0x811c9dc5, h2=0x9e3779b9;
+  const txt=s+':'+pin+':'+s+':'+pin;
+  for(let r=0;r<4;r++){
+    for(let i=0;i<txt.length;i++){
+      const c=txt.charCodeAt(i);
+      h1=(h1^c)>>>0; h1=(h1*16777619)>>>0;
+      h2=(h2+c*(i+11))>>>0; h2=((h2<<5)^(h2>>>3))>>>0;
+    }
+    h1=((h1^h2)>>>0);
+  }
+  return ('00000000'+h1.toString(16)).slice(-8)+('00000000'+h2.toString(16)).slice(-8);
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------------- state ---------------- */
+const PRE = id => ART_IDS.has(id) ? 'art' : 'exp';
+const SK = {
+  cart:id=>PRE(id)+'_cart_'+id,
+  done:id=>PRE(id)+'_done_'+id,
+  prep:(id,i)=>PRE(id)+'_prep_'+id+'_'+i,
+  step:(id,i)=>PRE(id)+'_step_'+id+'_'+i
+};
+/* 계정별 저장: 로그인하면 u_<아이디>_ 접두어가 붙고, 비로그인은 기존 exp_/art_ 키 그대로 */
+function nsKey(k){ return (acct ? 'u_'+acct+'_' : '') + k; }
+const LS = {
+  get(k){ try{ return localStorage.getItem(nsKey(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(nsKey(k),v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(nsKey(k)); }catch(e){} }
+};
+let acct = null;
+(function restoreAccount(){
+  try{
+    const cur = rawGet(AUTH.CUR);
+    if(cur){ const list = accounts(); if(list[cur]) acct = cur; }
+  }catch(e){}
+})();
+const S = {
+  tab:'lab', cart:new Set(), done:new Set(), prep:new Set(), step:new Set(),
+  f:{ lab:{cat:'all', lv:0, q:''}, art:{cat:'all', lv:0, q:''} },
+  open:null, cur:null
+};
+function readSaved(){
+  S.cart.clear(); S.done.clear(); S.prep.clear(); S.step.clear();
+  ALL.forEach(it=>{
+    if (LS.get(SK.cart(it.id))==='1') S.cart.add(it.id);
+    if (LS.get(SK.done(it.id))==='1') S.done.add(it.id);
+    it.mat.forEach((m,i)=>{ if (LS.get(SK.prep(it.id,i))==='1') S.prep.add(it.id+'_'+i); });
+    it.steps.forEach((s,i)=>{ if (LS.get(SK.step(it.id,i))==='1') S.step.add(it.id+'_'+i); });
+  });
+}
+readSaved();
+syncNewFlags();
+
+const $ = s=>document.querySelector(s);
+const byId = id=>ALL.find(it=>it.id===id);
+const T = () => TABS[S.tab];
+const artOf = it => it.art && it.art.img ? '<img src="'+it.art.img+'" alt="'+it.t+'" loading="lazy">'
+  : ((it.tab==='art' ? ART_A : ART_L)[it.art.svg]||'');
+const stepText = s => (typeof s==='string') ? s : (s.t||'');
+const stepFig  = s => (typeof s==='object' && s && s.f) ? s.f : '';
+
+let toastTimer=null;
+function toast(msg){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1700);
+}
+
+/* ---------------- tabs ---------------- */
+function setTab(tab, save){
+  if(!TABS[tab]) tab='lab';
+  S.tab=tab;
+  if(save!==false){ try{ sessionStorage.setItem('yunu_tab', tab); }catch(e){} }
+  const t=TABS[tab], th=THEME[tab], r=document.documentElement.style;
+  r.setProperty('--bg',th.bg); r.setProperty('--bg-blur',th.bgBlur);
+  r.setProperty('--muted',th.muted); r.setProperty('--line',th.line);
+  r.setProperty('--brand',th.brand); r.setProperty('--brand-soft',th.brandSoft);
+  r.setProperty('--brand-line',th.brandLine); r.setProperty('--shadow',th.shadow);
+  r.setProperty('--art-bg',th.artBg);
+  r.setProperty('--chip-on-bg',th.chipOnBg); r.setProperty('--chip-on-ink',th.chipOnInk);
+  r.setProperty('--chip-on-line',th.chipOnLine);
+  r.setProperty('--toast-bg',th.toastBg); r.setProperty('--toast-ink',th.toastInk);
+  r.setProperty('--toast-border',th.toastBorder);
+  document.body.setAttribute('data-tab', tab);
+  $('#brandMark').textContent=t.emoji;
+  $('#brandTitle').textContent=t.name;
+  $('#brandSub').textContent=t.sub;
+  const q=$('#q');
+  q.placeholder=t.ph; q.value=S.f[tab].q;
+  $('#footNote').innerHTML=t.footNote;
+  $('#empty').innerHTML='<span class="big">🔎</span>'+t.emptyMsg;
+  document.querySelectorAll('[data-tab-btn]').forEach(b=>{
+    const on=b.getAttribute('data-tab-btn')===tab;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  renderChips(); renderGrid();
+  window.scrollTo(0,0);
+}
+
+/* ---------------- filters / grid ---------------- */
+function visible(){
+  const t=T(), f=S.f[S.tab], q=f.q.trim().toLowerCase();
+  const list=t.items.filter(it=>{
+    if (f.cat==='new'){ if (!it.isNew) return false; }
+    else if (f.cat!=='all' && it.cat!==f.cat) return false;
+    if (f.lv && it.lv!==f.lv) return false;
+    if (!q) return true;
+    const hay=(it.t+' '+it.line+' '+t.cats[it.cat].name+' '+it.mat.join(' ')+' '+LV[it.lv]).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if (f.cat==='new') list.sort((a,b)=>t.newIds.indexOf(a.id)-t.newIds.indexOf(b.id));
+  return list;
+}
+function renderChips(){
+  const t=T(), f=S.f[S.tab];
+  const cats=[['all','전체 보기','🛒'],['new','NEW','✨']].concat(Object.keys(t.cats).map(k=>[k,t.cats[k].name,t.cats[k].emoji]));
+  $('#catChips').innerHTML = cats.map(c=>
+    '<button class="chip'+(f.cat===c[0]?' on':'')+'" data-cat="'+c[0]+'">'+c[2]+' '+c[1]+'</button>'
+  ).join('');
+  $('#lvChips').innerHTML = ['0','4','5','6','7','8'].map(l=>
+    '<button class="lv-chip'+(String(f.lv)===l?' on':'')+'" data-lv="'+l+'">'+(l==='0'?'연령 전체':LV[+l])+'</button>'
+  ).join('');
+}
+function matLabel(m){
+  return m.replace(/\s*\([^)]*\)/g,'').replace(/\s+(?:반\s*컵|한\s*컵|반컵|한컵|한\s*펌프|한펌프|몇\s*개|\d+(?:~|\-)?\d*\s*(?:큰술|작은술|펌프|개|가지|알|색|ml|mL|L|g|kg|cm|mm|컵|장|방울|조각|마리|봉지|팩))$/,'').trim();
+}
+function cardMatsHTML(it){
+  return '<div class="card-mats">'+it.mat.map((m,i)=>{
+    const ok=S.prep.has(it.id+'_'+i);
+    const label=matLabel(m);
+    return '<span class="cm'+(ok?' ok':'')+'">'+(ok?'✓ ':'')+label+'</span>';
+  }).join('')+'</div>';
+}
+function cardHTML(it){
+  const t=TABS[it.tab], c=t.cats[it.cat];
+  const inCart=S.cart.has(it.id), isDone=S.done.has(it.id);
+  return '<div class="card" data-card="'+it.id+'" data-open="'+it.id+'" role="button" tabindex="0" aria-label="'+it.t+' 설명 보기">'
+    + '<div class="art">'+artOf(it)
+    + '<span class="badge b'+it.lv+'">'+LV[it.lv]+'</span>'
+    + '<span class="cat-tag">'+c.emoji+'</span>'
+    + (it.isNew?'<span class="new-tag">NEW</span>':'')
+    + (isDone?'<span class="stamp"><i>'+t.stamp+'</i></span>':'')
+    + '</div>'
+    + '<div class="body">'
+    + '<div class="meta"><span class="t">⏱ '+it.time+'</span></div>'
+    + '<h3>'+it.t+'</h3>'
+    + '<p class="line">'+it.line+'</p>'
+    + cardMatsHTML(it)
+    + '<span class="add'+(inCart?' on':'')+'" data-add="'+it.id+'">'+(inCart?'담김 ✓':'+ 담기')+'</span>'
+    + '</div></div>';
+}
+function statsHTML(list){
+  const t=T(), f=S.f[S.tab];
+  const doneN=t.items.filter(it=>S.done.has(it.id)).length;
+  return t.statsWord+' <b>'+list.length+'</b>개 <span class="dot">·</span> '+t.cartWord+' <b>'+S.cart.size
+    +'</b> <span class="dot">·</span> '+t.doneWord+' <b>'+doneN+'</b>/'+t.items.length;
+}
+function renderGrid(){
+  const t=T(), list=visible();
+  $('#grid').innerHTML=list.map(cardHTML).join('');
+  $('#empty').hidden = list.length>0;
+  $('#grid').hidden = list.length===0;
+  if(!list.length){
+    $('#empty').innerHTML = (S.tab==='art' && S.f.art.cat==='cut')
+      ? '<span class="big">🔎</span>이 카테고리 작품은 아직 준비 중이에요.<br>곧 새 작품을 올려줄게요!'
+      : '<span class="big">🔎</span>'+t.emptyMsg;
+  }
+  $('#stats').innerHTML=statsHTML(list);
+  updateDock();
+}
+function updateDock(){ $('#cartN').textContent=S.cart.size; }
+function syncCard(id){
+  const card=document.querySelector('[data-card="'+id+'"]');
+  if(!card) return;
+  const it=byId(id); if(!it) return;
+  const inCart=S.cart.has(id), isDone=S.done.has(id);
+  const add=card.querySelector('[data-add]');
+  if(add){ add.classList.toggle('on',inCart); add.textContent=inCart?'담김 ✓':'+ 담기'; }
+  const art=card.querySelector('.art');
+  const old=art.querySelector('.stamp');
+  if(isDone && !old){ const s=document.createElement('span'); s.className='stamp'; s.innerHTML='<i>'+TABS[it.tab].stamp+'</i>'; art.appendChild(s); }
+  if(!isDone && old){ old.remove(); }
+  const matsEl=card.querySelector('.card-mats');
+  if(matsEl) matsEl.outerHTML=cardMatsHTML(it);
+}
+
+/* ---------------- detail ---------------- */
+function openDetail(id){
+  const it=byId(id); if(!it) return;
+  const t=TABS[it.tab], c=t.cats[it.cat];
+  S.open='detail'; S.cur=id;
+  document.getElementById('cartSheet').classList.remove('open');
+  document.getElementById('cartSheet').setAttribute('aria-hidden','true');
+  document.body.style.overflow='hidden';
+  $('#detailTop').textContent=t.sheetTitle;
+  let h='';
+  h+='<div class="dt-art">'+artOf(it)+'</div>';
+  h+='<div class="dt-wrap">';
+  h+='<div class="dt-kicker"><span class="pill lv'+it.lv+'">'+LV[it.lv]+'</span>'
+    +'<span class="pill">⏱ '+it.time+'</span>'
+    +'<span class="pill" style="background:'+c.tint+';border-color:transparent;color:'+c.color+'">'+c.emoji+' '+c.name+'</span></div>';
+  h+='<h2 class="dt-title">'+it.t+'</h2>';
+  h+='<p class="dt-line">'+it.line+'</p>';
+  h+='<div class="sect"><h4>🧺 준비물 <span class="n">'+it.mat.length+'</span></h4><ul class="mat">';
+  it.mat.forEach((m,i)=>{
+    const on=S.prep.has(it.id+'_'+i);
+    h+='<li><label class="'+(on?'checked':'')+'"><input type="checkbox" data-prep="'+it.id+'" data-i="'+i+'"'+(on?' checked':'')+'>'
+      +'<span>'+m+'</span></label></li>';
+  });
+  h+='</ul></div>';
+  h+='<div class="sect"><div class="safe"><b>'+t.safeTitle+'</b><ul>'+(it.safe||[]).map(s=>'<li>'+s+'</li>').join('')+'</ul></div></div>';
+  h+='<div class="sect"><h4>'+t.stepsTitle+' <span class="n">'+it.steps.length+'단계</span></h4><ol class="steps '+t.stepClass+'">';
+  it.steps.forEach((s,i)=>{
+    const on=S.step.has(it.id+'_'+i);
+    const txt=stepText(s), fig=stepFig(s);
+    if(t.stepClass==='cards'){
+      h+='<li class="'+(on?'done':'')+'">'
+        + '<div class="step-head">'
+        + '<input type="checkbox" class="stepcb" data-step="'+it.id+'" data-i="'+i+'"'+(on?' checked':'')+' aria-label="'+(i+1)+'단계 완료">'
+        + '<span class="stepnum">'+(i+1)+'</span>'
+        + '<span class="steptxt">'+txt+'</span>'
+        + '</div>'
+        + (fig && FIG[fig] ? '<div class="stepfig">'+FIG[fig]+'</div>' : '')
+        + '</li>';
+    }else{
+      h+='<li class="'+(on?'done':'')+'">'
+        + '<input type="checkbox" class="stepcb" data-step="'+it.id+'" data-i="'+i+'"'+(on?' checked':'')+' aria-label="'+(i+1)+'단계 완료">'
+        + '<span class="stepnum">'+(i+1)+'</span><span class="steptxt">'+txt+'</span></li>';
+    }
+  });
+  h+='</ol></div>';
+  h+='<div class="sect"><div class="why"><b>'+t.whyTitle+'</b>'+it.why+'</div></div>';
+  h+='<p class="dt-line" style="margin-top:16px;font-size:12px">'+(it.igUrl?t.hintIg:(it.tab==='lab'?t.hintYt:t.hintNone))+'</p>';
+  h+='</div>';
+  $('#detailBody').innerHTML=h;
+  document.querySelectorAll('[data-yt-id]').forEach(a=>{ a.hidden=(a.getAttribute('data-yt-id')!==it.id); });
+  const ig=$('#igBtn');
+  if(it.igUrl){ ig.hidden=false; ig.querySelector('small').textContent=it.igCh||''; } else { ig.hidden=true; }
+  syncFoot(it);
+  $('#detail').classList.add('open');
+  $('#detail').setAttribute('aria-hidden','false');
+  $('#detailBody').scrollTop=0;
+}
+function syncFoot(it){
+  const t=TABS[it.tab];
+  const inCart=S.cart.has(it.id), isDone=S.done.has(it.id);
+  const fc=$('#footCart'), fd=$('#footDone');
+  fc.classList.toggle('on',inCart); fc.textContent=inCart?t.cartBtnOn:t.cartBtn;
+  fd.classList.toggle('on',isDone); fd.textContent=isDone?t.doneBtnOn:t.doneBtn;
+}
+function closeSheet(which){
+  const el=document.getElementById(which);
+  el.classList.remove('open'); el.setAttribute('aria-hidden','true');
+  if(!document.querySelector('.sheet.open')){
+    S.open=null; document.body.style.overflow=''; updateDock();
+  }
+}
+function openSheet(which){
+  S.open=which;
+  document.body.style.overflow='hidden';
+  const el=document.getElementById(which);
+  el.classList.add('open'); el.setAttribute('aria-hidden','false');
+}
+
+/* ---------------- accounts UI ---------------- */
+function updateAuthUI(){
+  const b=$('#authBtn'); if(!b) return;
+  b.classList.toggle('on', !!acct);
+  b.setAttribute('aria-label', acct ? ('로그인됨: '+acct+' · 계정 관리') : '로그인');
+  b.title = acct ? ('로그인됨 · '+acct) : '로그인/계정';
+}
+function loadState(){
+  readSaved();
+  renderGrid(); updateDock(); updateAuthUI();
+  if(document.getElementById('cartSheet').classList.contains('open')) renderCart();
+  if(S.open==='detail' && S.cur) syncFoot(byId(S.cur));
+}
+function authMsg(m){ AUTH.err=m; const e=$('#authErr'); if(e) e.textContent=m; }
+function bindAuthInputs(){
+  const i=$('#authId'), p=$('#authPin');
+  if(i) i.addEventListener('input', ()=>{ AUTH.draftId=i.value; });
+  if(p) p.addEventListener('input', ()=>{
+    const v=p.value.replace(/\D/g,'').slice(0,4);
+    if(v!==p.value) p.value=v;
+    AUTH.draftPin=v;
+  });
+}
+function renderAuth(){
+  const body=$('#authBody'); if(!body) return;
+  $('#authTop').textContent = acct ? '🔐 내 계정' : '🔐 로그인';
+  if(acct){
+    const others=Object.keys(accounts()).filter(k=>k!==acct);
+    body.innerHTML='<div class="auth-wrap">'
+      + '<div class="auth-me"><h3>'+esc(acct)+'</h3>'
+      + '<p>이 계정의 장바구니·완료 도장·준비물 체크가 따로 저장되고 있어요.</p></div>'
+      + '<div class="auth-btns">'
+      + '<button class="btn solid auth-go" data-auth="switch">다른 계정으로</button>'
+      + '<button class="btn ghost auth-go" data-auth="logout">로그아웃</button>'
+      + '</div>'
+      + '<p class="auth-note">로그아웃하면 비로그인 때 쓰던 기록으로 돌아가요. 지금 기록은 이 계정에 그대로 남아 있어요.</p>'
+      + (others.length? '<div class="auth-list"><h4>이 기기의 다른 계정</h4>'
+          + others.map(k=>'<button class="auth-chip" data-auth="pick" data-acct="'+esc(k)+'"><span>'+esc(k)+'</span><span class="sw">PIN 입력</span></button>').join('')
+          + '</div>' : '')
+      + '</div>';
+    return;
+  }
+  const list=Object.keys(accounts());
+  body.innerHTML='<div class="auth-wrap">'
+    + '<div class="auth-hero"><span class="big">🔐</span><h3>계정마다 놀이 기록을 따로</h3>'
+    + '<p>아이디와 4자리 PIN만 있으면<br>장바구니·완료 도장·준비물 체크가 계정별로 저장돼요.</p></div>'
+    + '<label class="auth-f"><span>아이디</span><input id="authId" type="text" autocomplete="username" maxlength="16" placeholder="예: eunseo" value="'+esc(AUTH.draftId)+'"></label>'
+    + '<label class="auth-f"><span>4자리 PIN</span><input id="authPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••" value="'+esc(AUTH.draftPin)+'"></label>'
+    + '<div class="auth-err" id="authErr">'+esc(AUTH.err)+'</div>'
+    + '<button class="btn solid auth-go" data-auth="login">로그인</button>'
+    + '<button class="btn ghost auth-go" data-auth="new">처음이에요 · 새 계정 만들기</button>'
+    + '<p class="auth-note">처음 쓰는 아이디로 로그인하면 그 자리에서 계정이 만들어져요. PIN은 이 기기에서 기록을 나누기 위한 것이고, 계정 정보는 이 기기의 저장소에만 들어가요.</p>'
+    + '<p class="auth-note">이 브라우저(기기)에 자동 저장돼요. 다른 기기에서는 기록이 공유되지 않아요.</p>'
+    + (list.length? '<div class="auth-list"><h4>이 기기의 계정</h4>'
+        + list.map(k=>'<button class="auth-chip" data-auth="pick" data-acct="'+esc(k)+'"><span>'+esc(k)+'</span><span class="sw">PIN 입력</span></button>').join('')
+        + '</div>' : '')
+    + '</div>';
+  bindAuthInputs();
+}
+function openAuth(){
+  AUTH.err=''; AUTH.draftPin='';
+  if(acct) AUTH.draftId='';
+  renderAuth();
+  openSheet('authSheet');
+  setTimeout(()=>{ const el=$('#authId') || $('#authPin'); if(el && el.focus) el.focus(); }, 120);
+}
+function loginAs(id, msg){
+  acct=id; rawSet(AUTH.CUR, id);
+  AUTH.err=''; AUTH.draftId=''; AUTH.draftPin='';
+  if(document.getElementById('authSheet').classList.contains('open')) closeSheet('authSheet');
+  loadState();
+  toast(msg);
+}
+function logoutNow(){
+  acct=null; rawDel(AUTH.CUR);
+  AUTH.err=''; AUTH.draftId=''; AUTH.draftPin='';
+  if(document.getElementById('authSheet').classList.contains('open')) closeSheet('authSheet');
+  loadState();
+  toast('로그아웃했어요. 비로그인 기록으로 돌아왔어요.');
+}
+function validId(id){ return /^[0-9A-Za-z가-힣._-]{2,16}$/.test(id); }
+function doAuth(mode){
+  const idEl=$('#authId'), pinEl=$('#authPin');
+  const id=((idEl && idEl.value) || AUTH.draftId || '').trim();
+  const pin=((pinEl && pinEl.value) || AUTH.draftPin || '').trim();
+  AUTH.draftId=id; AUTH.draftPin=pin;
+  if(!validId(id)) return authMsg('아이디는 한글·영문·숫자 2~16자로 적어 주세요.');
+  if(!/^\d{4}$/.test(pin)) return authMsg('PIN은 숫자 4자리예요.');
+  const accts=accounts();
+  if(mode==='new' && accts[id]) return authMsg('이미 있는 아이디예요. 아래 로그인을 눌러 주세요.');
+  if(accts[id]){
+    if(accts[id].pin!==hashPin(pin, accts[id].salt)) return authMsg('PIN이 달라요. 다시 확인해 주세요.');
+    loginAs(id, '다시 만났네요! '+id+' 계정으로 로그인했어요');
+    return;
+  }
+  if(mode==='new' || mode==='login'){
+    const s=salt();
+    accts[id]={ pin:hashPin(pin,s), salt:s, created:Date.now() };
+    saveAccounts(accts);
+    loginAs(id, '처음이라 '+id+' 계정을 만들었어요. 기록이 따로 저장돼요');
+  }
+}
+
+/* ---------------- cart ---------------- */
+function renderCart(){
+  const items=Array.from(S.cart).map(byId).filter(Boolean);
+  if(!items.length){
+    const h='<div class="cart-wrap"><p class="empty" style="padding-top:40px"><span class="big">🧺</span>아직 담은 게 없어요.<br>마음에 드는 것에 <b>+ 담기</b> 해보세요.<br></p>'
+      +'<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
+      +'<button class="btn ghost" style="max-width:210px" data-open="volcano">🌋 화산 실험 보기</button>'
+      +'<button class="btn ghost" style="max-width:210px" data-open="bat">🦇 박쥐 종이접기 보기</button></div></div>';
+    returnShopLinks();
+    $('#cartBody').innerHTML=h;
+    return;
+  }
+  const uniq={};
+  items.forEach(it=>it.mat.forEach(m=>{ uniq[m]=(uniq[m]||0)+1; }));
+  const keys=Object.keys(uniq);
+  let h='<div class="cart-wrap">';
+  h+='<div class="cart-sum"><h4>🛒 한 번에 살 준비물 ('+keys.length+'가지)</h4><div class="tags">'
+    + keys.map(k=>'<span class="tag">'+k+(uniq[k]>1?' ×'+uniq[k]:'')+'</span>').join('')
+    + '</div></div>';
+  h+='<div style="margin-top:6px">';
+  items.forEach(it=>{
+    const tt=TABS[it.tab], c=tt.cats[it.cat];
+    h+='<div class="cart-item"><div class="thumb">'+artOf(it)+'</div>'
+      +'<div class="info"><h3>'+it.t+'</h3><p>'+(it.tab==='art'?'🎨 미술놀이':'🧪 실험')+' · '+c.emoji+' '+c.name+' · '+LV[it.lv]+' · ⏱ '+it.time+'</p></div>'
+      +'<button class="rm" data-rm="'+it.id+'" aria-label="'+it.t+' 빼기">✕</button></div>';
+  });
+  h+='</div>';
+  h+='<div class="cart-group"><h4>✅ 준비물 체크리스트</h4>';
+  items.forEach(it=>{
+    const c=TABS[it.tab].cats[it.cat];
+    h+='<div style="margin-top:10px"><div style="font-size:12.5px;font-weight:800;margin-bottom:6px">'+c.emoji+' '+it.t+'</div><ul class="mat">';
+    it.mat.forEach((m,i)=>{
+      const on=S.prep.has(it.id+'_'+i);
+      h+='<li class="matrow'+(on?' checked':'')+'"><label class="'+(on?'checked':'')+'"><input type="checkbox" data-prep="'+it.id+'" data-i="'+i+'"'+(on?' checked':'')+'><span>'+m+'</span></label>'+shopBtnsHTML(it.id,i,m)+'</li>';
+    });
+    h+='</ul></div>';
+  });
+  h+='</div>';
+  let cpRows=[];
+  try{ const raw=LS.get('exp_coupang_links'); if(raw) cpRows=JSON.parse(raw); }catch(err){}
+  if(Array.isArray(cpRows) && cpRows.length){
+    h+='<div class="coupang-box"><h4>🚀 쿠팡 로켓배송 최저가 · 내 수익 링크</h4>';
+    cpRows.forEach(r=>{
+      h+='<div class="coupang-row"><div class="c-info"><div class="c-name">'+(r.item||'')+'</div>'
+        +'<div class="c-meta">'+(r.title?r.title+' · ':'')+'<b>'+(r.price||'')+'</b>'+(r.rocket?' · 🚀로켓배송':'')+'</div></div>'
+        +(r.url?'<a class="c-go" href="'+r.url+'">사러가기 ↗</a>':'')+'</div>';
+    });
+    h+='</div>';
+  }
+  h+='<div style="height:20px"></div></div>';
+  returnShopLinks();
+  $('#cartBody').innerHTML=h;
+  mountShopLinks();
+}
+function openCart(){
+  S.open='cart';
+  document.body.style.overflow='hidden';
+  renderCart();
+  $('#cartSheet').classList.add('open');
+  $('#cartSheet').setAttribute('aria-hidden','false');
+  $('#cartBody').scrollTop=0;
+}
+
+/* ---------------- actions ---------------- */
+document.addEventListener('click', function(ev){
+  const tb=ev.target.closest('[data-tab-btn]');
+  if(tb){ setTab(tb.getAttribute('data-tab-btn')); return; }
+  if(ev.target.closest('#authBtn')){ openAuth(); return; }
+  if(ev.target.closest('#cartBtn')){ openCart(); return; }
+  if(ev.target.closest('#diceBtn')){ rollDice(); return; }
+  const ab=ev.target.closest('[data-auth]');
+  if(ab){
+    const act=ab.getAttribute('data-auth');
+    if(act==='login'||act==='new'){ doAuth(act); }
+    else if(act==='logout'){ logoutNow(); }
+    else if(act==='switch'){ AUTH.err=''; AUTH.draftId=''; AUTH.draftPin=''; renderAuth(); $('#authTop').textContent='🔐 다른 계정으로 로그인'; const i=$('#authId'); if(i && i.focus) i.focus(); }
+    else if(act==='pick'){ AUTH.draftId=ab.getAttribute('data-acct')||''; AUTH.draftPin=''; AUTH.err=''; renderAuth(); $('#authTop').textContent='🔐 '+(AUTH.draftId||'')+' 로그인'; const p=$('#authPin'); if(p && p.focus) p.focus(); }
+    return;
+  }
+  const t=ev.target.closest('[data-close],[data-open],[data-add],[data-rm],[data-cat],[data-lv]');
+  if(!t) return;
+  if(t.hasAttribute('data-close')){ closeSheet(t.getAttribute('data-close')); return; }
+  if(t.hasAttribute('data-add')){
+    ev.preventDefault(); ev.stopPropagation();
+    toggleCart(t.getAttribute('data-add'));
+    return;
+  }
+  if(t.hasAttribute('data-rm')){
+    const id=t.getAttribute('data-rm');
+    S.cart.delete(id); LS.del(SK.cart(id));
+    syncCard(id); renderGrid(); renderCart(); updateDock();
+    toast('바구니에서 뺐어요');
+    return;
+  }
+  if(t.hasAttribute('data-cat')){
+    S.f[S.tab].cat=t.getAttribute('data-cat'); renderChips(); renderGrid(); return;
+  }
+  if(t.hasAttribute('data-lv')){
+    S.f[S.tab].lv=+t.getAttribute('data-lv'); renderChips(); renderGrid(); return;
+  }
+  if(t.hasAttribute('data-open')){
+    ev.preventDefault();
+    openDetail(t.getAttribute('data-open'));
+  }
+});
+function toggleCart(id){
+  if(S.cart.has(id)){
+    S.cart.delete(id); LS.del(SK.cart(id));
+    toast('바구니에서 뺐어요');
+  }else{
+    S.cart.add(id); LS.set(SK.cart(id),'1');
+    toast('🧺 바구니에 담았어요!');
+  }
+  syncCard(id); updateDock();
+  if(S.open==='detail') syncFoot(byId(id));
+  $('#stats').innerHTML=statsHTML(visible());
+}
+document.addEventListener('change', function(ev){
+  const cb=ev.target.closest('input[data-prep]');
+  const sb=ev.target.closest('input[data-step]');
+  if(sb){
+    const id=sb.getAttribute('data-step'), i=+sb.getAttribute('data-i');
+    const key=id+'_'+i;
+    if(sb.checked){ S.step.add(key); LS.set(SK.step(id,i),'1'); }
+    else { S.step.delete(key); LS.del(SK.step(id,i)); }
+    const li=sb.closest('li');
+    if(li) li.classList.toggle('done', sb.checked);
+    return;
+  }
+  if(!cb) return;
+  const id=cb.getAttribute('data-prep'), i=+cb.getAttribute('data-i');
+  const key=id+'_'+i;
+  if(cb.checked){ S.prep.add(key); LS.set(SK.prep(id,i),'1'); }
+  else { S.prep.delete(key); LS.del(SK.prep(id,i)); }
+  const label=cb.closest('label');
+  if(label) label.classList.toggle('checked', cb.checked);
+  const row=cb.closest('li.matrow');
+  if(row) row.classList.toggle('checked', cb.checked);
+  syncCard(id);
+});
+$('#footCart').addEventListener('click',()=>{ if(S.cur) toggleCart(S.cur); });
+$('#footDone').addEventListener('click',()=>{
+  const it=byId(S.cur); if(!it) return;
+  const t=TABS[it.tab];
+  if(S.done.has(it.id)){ S.done.delete(it.id); LS.del(SK.done(it.id)); toast(t.undoT); }
+  else { S.done.add(it.id); LS.set(SK.done(it.id),'1'); toast(t.doneToast); }
+  syncCard(it.id); syncFoot(it); $('#stats').innerHTML=statsHTML(visible());
+});
+$('#q').addEventListener('input', ev=>{ S.f[S.tab].q=ev.target.value; renderGrid(); });
+document.addEventListener('keydown', ev=>{
+  if(ev.key==='Escape'){ const op=document.querySelector('.sheet.open'); if(op) closeSheet(op.id); return; }
+  if(ev.key==='Enter' && ev.target && (ev.target.id==='authId' || ev.target.id==='authPin')){
+    ev.preventDefault(); doAuth('login'); return;
+  }
+  if((ev.key==='Enter'||ev.key===' ') && ev.target && ev.target.hasAttribute && ev.target.hasAttribute('data-open')){
+    ev.preventDefault(); openDetail(ev.target.getAttribute('data-open'));
+  }
+});
+
+/* ---------------- parental gate ---------------- */
+let gateAns=0, gateId='';
+function openGate(id){
+  const a=6+Math.floor(Math.random()*4); // 6~9
+  const b=4+Math.floor(Math.random()*6); // 4~9
+  gateAns=a*b; gateId=id;
+  $('#gateQ').textContent=a+' × '+b+' = ?';
+  $('#gateIn').value='';
+  $('#gateErr').textContent='';
+  $('#gateBtns').hidden=false;
+  $('#gateIn').disabled=false;
+  document.querySelectorAll('#gateGoWrap a').forEach(a=>{ a.hidden=true; });
+  $('#gateIgHint').hidden=true;
+  $('#gateGoWrap').hidden=true;
+  $('#gateBg').hidden=false;
+  setTimeout(()=>$('#gateIn').focus(), 80);
+}
+function closeGate(){ $('#gateBg').hidden=true; }
+function checkGate(){
+  const val=parseInt($('#gateIn').value,10);
+  if(val===gateAns){
+    $('#gateErr').textContent='';
+    $('#gateIn').disabled=true;
+    $('#gateBtns').hidden=true;
+    const go=document.querySelector('#gateGoWrap a[data-gate-id="'+gateId+'"]');
+    if(go){ go.hidden=false; $('#gateIgHint').hidden=!go.classList.contains('ig'); $('#gateGoWrap').hidden=false; }
+  }else{
+    $('#gateErr').textContent='정답이 아니에요. 다시 풀어주세요!';
+    $('#gateIn').value='';
+    $('#gateIn').focus();
+  }
+}
+document.querySelectorAll('button.yt[data-yt-id]').forEach(btn=>{
+  btn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    openGate(btn.getAttribute('data-yt-id'));
+  });
+});
+$('#igBtn').addEventListener('click', function(ev){
+  ev.preventDefault();
+  const it=byId(S.cur);
+  openGate((it && it.igUrl) ? it.id : 'bat');
+});
+$('#gateCancel').addEventListener('click', closeGate);
+$('#gateOk').addEventListener('click', checkGate);
+$('#gateIn').addEventListener('keydown', ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); checkGate(); } });
+$('#gateBg').addEventListener('click', ev=>{ if(ev.target.id==='gateBg') closeGate(); });
+document.querySelectorAll('#gateGoWrap a').forEach(a=>{
+  a.addEventListener('click', ()=>{ setTimeout(closeGate, 200); });
+});
+
+/* ---------------- shop links ---------------- */
+const SHOP = {
+  "가위": { q:"어린이가위", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" },
+  "강낭콩": { q:"강낭콩", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1021943" },
+  "검은 색종이": { q:"검은색종이", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57618" },
+  "고무줄": { q:"고무줄", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=50282" },
+  "과산화수소": { q:"과산화수소", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048089" },
+  "눈알 스티커": { q:"움직이는눈알스티커", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=B202609158624" },
+  "도화지": { q:"도화지", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1039717" },
+  "드라이이스트": { q:"드라이이스트" },
+  "레몬": { q:"레몬" },
+  "레몬즙": { q:"레몬즙", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=965923434" },
+  "막대자석": { q:"막대자석", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=87849" },
+  "멘토스": { q:"멘토스", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=104306595" },
+  "면봉": { q:"면봉", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072896" },
+  "물감": { q:"어린이물감", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1025261" },
+  "미니카 장난감": { q:"미니카 장난감", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048692" },
+  "발포비타민": { q:"발포비타민" },
+  "베이킹소다": { q:"베이킹소다", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1021918" },
+  "붓": { q:"붓", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1029883" },
+  "빨대": { q:"빨대", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1073911" },
+  "사이다 500ml": { q:"사이다 500ml", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=105619201" },
+  "사인펜": { q:"사인펜", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=23226" },
+  "색종이": { q:"색종이", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=57617" },
+  "생화 카네이션": { q:"생화 카네이션" },
+  "셀러리": { q:"셀러리" },
+  "소독용 알코올": { q:"소독용 알코올", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048092" },
+  "수성 사인펜": { q:"수성 사인펜", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1036943" },
+  "스티로폼 접시": { q:"스티로폼 접시" },
+  "식용색소": { q:"식용색소" },
+  "식초": { q:"식초", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=104520221" },
+  "어린이 실험 고글": { q:"어린이 실험 고글", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1033264" },
+  "유성매직": { q:"유성매직", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1000626" },
+  "종이컵": { q:"종이컵", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072679" },
+  "주방세제": { q:"주방세제", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1038029" },
+  "커피필터": { q:"커피필터", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1001974" },
+  "탁구공": { q:"탁구공", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048118" },
+  "투명 일회용 컵": { q:"투명 일회용 컵", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1066984" },
+  "티라이트 초": { q:"티라이트 초", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1002829" },
+  "풀": { q:"어린이풀", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1059721" },
+  "풍선": { q:"풍선", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1072423" },
+  "화이트보드마카": { q:"화이트보드마카", ds:"https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1064299" }
+};
+const MAT_RULES = [["눈알","눈알 스티커"], ["스티커","눈알 스티커"], ["색종이","색종이"], ["도화지","도화지"], ["물감","물감"], ["붓","붓"], ["면봉","면봉"], ["종이컵","종이컵"], ["풀","풀"], ["가위","가위"], ["사인펜","사인펜"], ["빨대","빨대"], ["베이킹소다","베이킹소다"], ["식초","식초"], ["레몬즙","레몬즙"], ["레몬","레몬"], ["색소","식용색소"], ["멘토스","멘토스"], ["사이다","사이다 500ml"], ["발포 비타민","발포비타민"], ["과산화수소","과산화수소"], ["드라이 이스트","드라이이스트"], ["고글","어린이 실험 고글"], ["보드마카","화이트보드마카"], ["유성매직","유성매직"], ["카네이션","생화 카네이션"], ["막대자석","막대자석"], ["풍선","풍선"], ["고무줄","고무줄"], ["탁구공","탁구공"], ["커피필터","커피필터"], ["사인펜","수성 사인펜"], ["스티로폼","스티로폼 접시"], ["셀러리","셀러리"], ["강낭콩","강낭콩"], ["소독용 알코올","소독용 알코올"], ["투명컵","투명 일회용 컵"], ["투명 컵","투명 일회용 컵"], ["양초","티라이트 초"], ["장난감 자동차","미니카 장난감"], ["주방세제","주방세제"]];
+function normMat(m){
+  const s=m.trim();
+  if(s.indexOf('검은')>=0 && s.indexOf('색종이')>=0) return '검은 색종이';
+  for(let i=0;i<MAT_RULES.length;i++){
+    if(s.indexOf(MAT_RULES[i][0])>=0) return MAT_RULES[i][1];
+  }
+  return null;
+}
+/* 정적 링크가 실제로 들어간 준비물 줄만 버튼 자리를 만든다 (DOM 이동으로 1-tap 열림 보장) */
+const SHOP_SLOTS = ["aircannon_0", "aircannon_1", "aircannon_4", "balloonrocket_0", "balloonrocket_1", "bat_0", "bat_1", "bat_2", "bean_0", "bean_2", "bottle_1", "carnation_0", "carnation_2", "carnation_4", "celery_0", "celery_1", "chroma_0", "chroma_1", "chroma_2", "chroma_5", "cuprocket_0", "cuprocket_1", "cuprocket_3", "decal_0", "decal_1", "decal_2", "decal_3", "decal_5", "floatdraw_0", "floatdraw_3", "lava_3", "lava_4", "leaf_3", "leaf_4", "leaf_5", "lemon_0", "lemon_1", "lemon_4", "magnetcar_0", "magnetcar_1", "magnetfish_0", "mentos_0", "mentos_1", "mentos_2", "milk_1", "milk_2", "milk_3", "octo_0", "octo_1", "octo_2", "octo_3", "octo_4", "octo_5", "pingpong_0", "pingpong_1", "pufferfish_0", "pufferfish_1", "pufferfish_2", "pufferfish_5", "pufferfish_6", "pufferfish_7", "rocket_0", "rocket_1", "rubbercar_3", "rubbercar_5", "secret_0", "secret_1", "secret_3", "siphon_0", "siphon_3", "sodaballoon_1", "sodaballoon_2", "sodaballoon_3", "static_0", "static_2", "sugar_3", "toothpaste_1", "toothpaste_2", "toothpaste_4", "toothpaste_5", "toothpaste_7", "toothpasteboat_0", "toothpasteboat_4", "volcano_0", "volcano_1", "volcano_2", "volcano_3", "walking_0", "walking_2", "walking_3", "walking_4", "whatsticks_0"].reduce((o,k)=>{ o[k]=1; return o; },{});
+function shopBtnsHTML(id, i, m){
+  if(!SHOP_SLOTS[id+'_'+i]) return '';
+  return '<span class="mbtns" data-shop-slot="'+id+'_'+i+'"></span>';
+}
+function returnShopLinks(){
+  const pool=document.getElementById('shopLinkPool');
+  const body=document.getElementById('cartBody');
+  if(!pool || !body) return;
+  body.querySelectorAll('a[data-shop-cp], a[data-shop-ds]').forEach(a=>pool.appendChild(a));
+}
+function mountShopLinks(){
+  const pool=document.getElementById('shopLinkPool');
+  const body=document.getElementById('cartBody');
+  if(!pool || !body) return;
+  body.querySelectorAll('[data-shop-slot]').forEach(slot=>{
+    const key=slot.getAttribute('data-shop-slot');
+    const cp=pool.querySelector('a[data-shop-cp="'+key+'"]');
+    const ds=pool.querySelector('a[data-shop-ds="'+key+'"]');
+    if(cp) slot.appendChild(cp);
+    if(ds) slot.appendChild(ds);
+    else {
+      const sp=document.createElement('span');
+      sp.className='mb-empty';
+      sp.setAttribute('aria-hidden','true');
+      slot.appendChild(sp);
+    }
+  });
+}
+
+/* ---------------- random dice ---------------- */
+let diceBusy=false;
+function rollDice(){
+  if(diceBusy) return;
+  const t=T(), f=S.f[S.tab];
+  // 원하는 카테고리 안에서만 뽑되, 결과가 비면 그 탭 전체에서 뽑아요
+  const pool=visible(); const src=pool.length?pool:t.items;
+  const pick=src[Math.floor(Math.random()*src.length)];
+  if(!pick) return;
+  diceBusy=true;
+  const btn=document.getElementById('diceBtn');
+  btn.classList.remove('rolling'); void btn.offsetWidth; btn.classList.add('rolling');
+  const reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){
+    btn.classList.remove('rolling');
+    diceBusy=false;
+    openDetail(pick.id);
+    toast('🎲 오늘의 '+t.diceWord+': '+pick.t);
+  }, reduce?0:530);
+}
+
+/* ---------------- edge swipe back ---------------- */
+(function(){
+  var EDGE=44, THRESH=65, sx=0, sy=0, active=false, el=null;
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length!==1) return;
+    var t=e.touches[0];
+    if(t.clientX>EDGE) return;
+    var open=document.querySelector('.sheet.open');
+    if(!open) return;
+    el=open; sx=t.clientX; sy=t.clientY; active=true;
+    el.style.transition='none';
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!active||!el) return;
+    var t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(dx<=0) return;
+    if(dx>4 && dx>Math.abs(dy)){
+      el.style.transform='translateX('+dx+'px)';
+      if(e.cancelable) e.preventDefault();
+      active='drag';
+    }
+  }, {passive:false});
+  function finish(e){
+    if(!active||!el) return;
+    var t=(e.changedTouches&&e.changedTouches[0])||null;
+    var dx=t?t.clientX-sx:0, dy=t?t.clientY-sy:0;
+    var node=el, dragging=(active==='drag');
+    el=null; active=false;
+    node.style.transition='';
+    if(dragging && dx>=THRESH && dx>Math.abs(dy)*1.4){
+      node.style.transform='';
+      closeSheet(node.id);
+    }else{
+      node.style.transform='translateX(0)';
+      setTimeout(function(){ node.style.transform=''; }, 320);
+    }
+  }
+  document.addEventListener('touchend', finish, {passive:true});
+  document.addEventListener('touchcancel', finish, {passive:true});
+})();
+
+/* ---------------- init ---------------- */
+(function init(){
+  let tab='lab';
+  try{ const s=sessionStorage.getItem('yunu_tab'); if(s==='art'||s==='lab') tab=s; }catch(e){}
+  updateAuthUI();
+  setTab(tab, false);
+})();
+</script>
+</body>
+</html>
