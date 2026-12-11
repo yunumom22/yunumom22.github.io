@@ -271,6 +271,7 @@
   .cart-group{margin-top:14px}
   .cart-group h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 7px;display:flex;gap:6px;align-items:center}
   .cart-group h4 span{font-size:10.5px;color:var(--muted);font-family:Pretendard,sans-serif;font-weight:700}
+  .cart-note{font-size:10.5px;line-height:1.55;color:var(--muted);margin:12px 2px 0}
   .shop-actions{display:flex;gap:8px;max-width:720px;margin:0 auto}
   .shop-actions[hidden]{display:none}
   .btn-cp,.btn-ds{
@@ -2289,6 +2290,7 @@ function renderCart(){
     });
     h+='</ul></div>';
   });
+  h+='<p class="cart-note">이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>';
   h+='</div>';
   let cpRows=[];
   try{ const raw=LS.get('exp_coupang_links'); if(raw) cpRows=JSON.parse(raw); }catch(err){}
