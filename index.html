@@ -423,10 +423,10 @@
   .auth-btn{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:14px;background:var(--card);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
   .auth-btn svg{display:block;flex-shrink:0}
-  .auth-btn .adot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;
-    background:var(--brand);border:1.5px solid var(--card);display:none}
-  .auth-btn.on{border-color:var(--brand-line)}
-  .auth-btn.on .adot{display:block}
+  /* 자물쇠 아이콘: 로그아웃=테두리만, 로그인=검정으로 꽉 찬 몸통(열쇠구멍만 흰색) */
+  .auth-btn .ic-on{display:none}
+  .auth-btn.on .ic-off{display:none}
+  .auth-btn.on .ic-on{display:block}
   .auth-wrap{max-width:480px;margin:0 auto;padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
   .auth-hero{text-align:center;margin:2px 0 16px}
   .auth-hero .big{font-size:40px;display:block;margin-bottom:6px;line-height:1}
@@ -589,8 +589,8 @@
       </div>
     </div>
     <button class="auth-btn" id="authBtn" aria-label="로그인" title="로그인">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.6" width="15" height="9.8" rx="2.6"/><path d="M8 10.6V7.9a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.4" fill="#111111" stroke="none"/><path d="M12 16.4v1.7"/></svg>
-      <span class="adot" aria-hidden="true"></span>
+      <svg class="ic-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.6" width="15" height="9.8" rx="2.6"/><path d="M8 10.6V7.9a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.4" fill="#111111" stroke="none"/><path d="M12 16.4v1.7"/></svg>
+      <svg class="ic-on" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10.6V7.9a4 4 0 0 1 8 0v2.7" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/><rect x="4.5" y="10.6" width="15" height="9.8" rx="2.6" fill="#111111"/><circle cx="12" cy="15.2" r="1.4" fill="#FFFFFF"/><path d="M12 16.4v1.7" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/></svg>
     </button>
     <button class="cart-btn" id="cartBtn" aria-label="준비물 바구니 열기">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.75-1.4L21 7H6"/></svg><span class="n" id="cartN">0</span>
