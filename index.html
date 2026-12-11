@@ -53,11 +53,11 @@
     background:var(--card); border:1px solid var(--line); color:var(--ink);
     box-shadow:0 6px 16px rgba(140,115,40,.16);
     font-size:9px; font-weight:800; letter-spacing:.8px; line-height:1;
-    opacity:0; transform:translateY(10px) scale(.92); pointer-events:none;
-    transition:opacity .22s ease, transform .22s ease;
+    opacity:0; visibility:hidden; transform:translateY(10px) scale(.92); pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease, visibility .22s;
     -webkit-tap-highlight-color:transparent;
   }
-  .to-top.show{opacity:1; transform:none; pointer-events:auto}
+  .to-top.show{opacity:1; visibility:visible; transform:none; pointer-events:auto}
   .to-top:active{transform:scale(.96)}
   .to-top svg{display:block;flex-shrink:0}
   .bar-in{max-width:1000px;margin:0 auto;padding:10px 14px 0;display:flex;align-items:center;gap:10px}
