@@ -2326,9 +2326,49 @@ const ART_IDS = new Set(WORKS.map(w=>w.id));
 
 /* ---------------- accounts ---------------- */
 const AUTH = { ACCTS:'yunu_accounts', CUR:'yunu_current', draftId:'', draftPin:'', err:'' };
-function rawGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function rawSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-function rawDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+/* 로그인 상태(AUTH.CUR)·계정 목록(AUTH.ACCTS)은 localStorage와 쿠키에 같이 적어 둬요.
+   저장소가 비워지거나(사생활 보호 모드·용량 초과·브라우저 정리) 한쪽이 사라져도
+   나머지 한쪽에서 다시 살려 내서, 내가 로그아웃을 누르기 전에는 로그인이 풀리지 않아요. */
+const CK_MAXAGE = 60*60*24*365; // 1년
+function isAuthKey(k){ return k===AUTH.CUR || k===AUTH.ACCTS; }
+function cookieGet(k){
+  try{
+    const parts = (document.cookie||'').split(';');
+    const name = encodeURIComponent(k)+'=';
+    for(let i=0;i<parts.length;i++){
+      const p = parts[i].replace(/^\s+/,'');
+      if(p.indexOf(name)===0) return decodeURIComponent(p.slice(name.length));
+    }
+  }catch(e){}
+  return null;
+}
+function cookieSet(k,v){
+  try{ document.cookie = encodeURIComponent(k)+'='+encodeURIComponent(v)+'; max-age='+CK_MAXAGE+'; path=/; SameSite=Lax'; }catch(e){}
+}
+function cookieDel(k){
+  try{ document.cookie = encodeURIComponent(k)+'=; max-age=0; path=/; SameSite=Lax'; }catch(e){}
+}
+function rawGet(k){
+  let v=null;
+  try{ v = localStorage.getItem(k); }catch(e){ v=null; }
+  if(v!==null && v!=='') return v;
+  if(isAuthKey(k)){
+    const c = cookieGet(k);
+    if(c!==null && c!==''){
+      try{ localStorage.setItem(k,c); }catch(e){}   // 쿠키에서 살린 값을 저장소에도 다시 적어 둠
+      return c;
+    }
+  }
+  return v;
+}
+function rawSet(k,v){
+  try{ localStorage.setItem(k,v); }catch(e){}
+  if(isAuthKey(k)) cookieSet(k,v);
+}
+function rawDel(k){
+  try{ localStorage.removeItem(k); }catch(e){}
+  if(isAuthKey(k)) cookieDel(k);
+}
 function accounts(){ try{ return JSON.parse(rawGet(AUTH.ACCTS)||'{}') || {}; }catch(e){ return {}; } }
 function saveAccounts(o){ rawSet(AUTH.ACCTS, JSON.stringify(o)); }
 function salt(){ return Math.random().toString(36).slice(2,10); }
@@ -2368,7 +2408,16 @@ let acct = null;
 (function restoreAccount(){
   try{
     const cur = rawGet(AUTH.CUR);
-    if(cur){ const list = accounts(); if(list[cur]) acct = cur; }
+    if(cur){
+      const list = accounts();
+      if(!list[cur]){
+        /* 계정 목록이 유실돼도 로그인은 그대로 유지. 최소한의 계정 자리만 되살리고,
+           PIN은 다음 로그인 때 이 기기에서 다시 정한다. */
+        list[cur] = { pin:'', salt:salt(), created:Date.now(), recovered:true };
+        saveAccounts(list);
+      }
+      acct = cur;
+    }
   }catch(e){}
 })();
 const S = {
@@ -2818,6 +2867,14 @@ function doAuth(mode){
   const accts=accounts();
   if(mode==='new' && accts[id]) return authMsg('이미 있는 아이디예요. 아래 로그인을 눌러 주세요.');
   if(accts[id]){
+    if(!accts[id].pin){
+      /* 계정 목록을 되살리며 만든 자리 — 이 기기에서 PIN을 처음 정하는 셈이라 그대로 받아 줘요 */
+      if(!accts[id].salt) accts[id].salt = salt();
+      accts[id].pin = hashPin(pin, accts[id].salt);
+      saveAccounts(accts);
+      loginAs(id, '다시 만났네요! '+id+' 계정으로 로그인했어요');
+      return;
+    }
     if(accts[id].pin!==hashPin(pin, accts[id].salt)) return authMsg('PIN이 달라요. 다시 확인해 주세요.');
     loginAs(id, '다시 만났네요! '+id+' 계정으로 로그인했어요');
     return;
