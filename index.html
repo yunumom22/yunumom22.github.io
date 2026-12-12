@@ -188,6 +188,8 @@
   }
   .close{width:34px;height:34px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;
     display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .home-btn{justify-self:start;padding:0}
+  .home-btn svg{display:block}
   .sheet-top-t{font-family:Jua,sans-serif;font-size:16px;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sheet-top .spacer{width:34px;flex:0 0 auto}
   /* 상세 시트 상단: 제목은 가운데, 오른쪽에 장바구니 + 닫기 */
@@ -668,7 +670,7 @@
 <!-- detail sheet -->
 <div class="sheet" id="detail" aria-hidden="true" role="dialog" aria-label="설명서">
   <div class="sheet-top">
-    <div class="spacer"></div>
+    <button type="button" class="close home-btn" data-home aria-label="홈으로"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#111111" d="M3,20.5 L3,11.2 Q3,9.8 4.1,8.9 L10.7,3.6 Q12,2.6 13.3,3.6 L19.9,8.9 Q21,9.8 21,11.2 L21,20.5 L14.5,20.5 L14.5,14.8 A2.5,2.5 0 0 0 9.5,14.8 L9.5,20.5 Z"/></svg></button>
     <div class="sheet-top-t" id="detailTop">설명서</div>
     <div class="sheet-top-actions">
       <button type="button" class="sheet-cart" id="detailCartBtn" aria-label="준비물 바구니 열기">
@@ -725,7 +727,7 @@
 <!-- cart sheet -->
 <div class="sheet" id="cartSheet" aria-hidden="true" role="dialog" aria-label="준비물 바구니">
   <div class="sheet-top">
-    <div class="spacer"></div>
+    <button type="button" class="close home-btn" data-home aria-label="홈으로"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#111111" d="M3,20.5 L3,11.2 Q3,9.8 4.1,8.9 L10.7,3.6 Q12,2.6 13.3,3.6 L19.9,8.9 Q21,9.8 21,11.2 L21,20.5 L14.5,20.5 L14.5,14.8 A2.5,2.5 0 0 0 9.5,14.8 L9.5,20.5 Z"/></svg></button>
     <div class="sheet-top-t">🧺 오늘의 준비물 바구니</div>
     <button class="close" data-close="cartSheet" aria-label="닫기">✕</button>
   </div>
@@ -2625,6 +2627,16 @@ function openSheet(which){
   const el=document.getElementById(which);
   el.classList.add('open'); el.setAttribute('aria-hidden','false');
 }
+/* 홈 아이콘: 어떤 시트·팝업이 열려 있어도 한 번에 메인 홈으로 */
+function goHome(){
+  document.querySelectorAll('.sheet.open').forEach(function(el){
+    el.classList.remove('open'); el.setAttribute('aria-hidden','true'); el.style.transform='';
+  });
+  const rb=$('#rateBg'); if(rb){ rb.hidden=true; }
+  const gb=$('#gateBg'); if(gb){ gb.hidden=true; }
+  rateId=null;
+  S.open=null; document.body.style.overflow=''; updateDock();
+}
 
 /* ---------------- 완료 별점 + 추천 ---------------- */
 let rateId=null;
@@ -2886,6 +2898,7 @@ function openCart(){
 
 /* ---------------- actions ---------------- */
 document.addEventListener('click', function(ev){
+  if(ev.target.closest('[data-home]')){ ev.preventDefault(); ev.stopPropagation(); goHome(); return; }
   const rt=ev.target.closest('[data-rate-pick],[data-rate-go],[data-rate-edit],[data-rate-x]');
   if(rt){
     ev.preventDefault(); ev.stopPropagation();
