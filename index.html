@@ -2725,7 +2725,7 @@ function renderAuth(){
   body.innerHTML='<div class="auth-wrap">'
     + '<div class="auth-hero"><span class="big">🔐</span><h3>계정마다 놀이 기록을 따로</h3>'
     + '<p>아이디와 4자리 PIN만 있으면<br>장바구니·완료 도장·준비물 체크가 계정별로 저장돼요.</p></div>'
-    + '<label class="auth-f"><span>아이디</span><input id="authId" type="text" autocomplete="username" maxlength="16" placeholder="예: eunseo" value="'+esc(AUTH.draftId)+'"></label>'
+    + '<label class="auth-f"><span>아이디</span><input id="authId" type="text" autocomplete="username" maxlength="16" placeholder="예: yunu" value="'+esc(AUTH.draftId)+'"></label>'
     + '<label class="auth-f"><span>4자리 PIN</span><input id="authPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••" value="'+esc(AUTH.draftPin)+'"></label>'
     + '<div class="auth-err" id="authErr">'+esc(AUTH.err)+'</div>'
     + '<button class="btn solid auth-go" data-auth="login">로그인</button>'
