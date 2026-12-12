@@ -2573,6 +2573,66 @@ const S = {
   f:{ lab:{cat:'all', lv:0, q:''}, art:{cat:'all', lv:0, q:''} },
   open:null, cur:null
 };
+/* ---------------- 준비물 중복 cross out ---------------- */
+/* 같은 준비물이면 다른 실험·놀이에서도 한 번에 취소선이 그어지도록 정규화 키를 만든다.
+   괄호 설명((선택)·(어른만)·(스마트폰 플래시))과 수량·단위(2큰술·반 컵·500ml)를 걷어내고
+   '빈 페트병 → 페트병', '작은 접시 → 접시'처럼 앞의 수식어도 뺀다.
+   색(빨강·파랑)이나 재질(양면테이프·투명테이프)처럼 서로 다른 물건을 가르는 말은 남긴다. */
+const MAT_QTY = '(?:\\d+(?:\\s*[~\\-]\\s*\\d+)?\\s*(?:큰술|작은술|스푼|컵|개|가지|색|알|장|방울|조각|마리|봉지|팩|ml|ML|mL|L|g|kg|cm|mm|%))'
+  + '|(?:(?:반|한|두|세)\\s*(?:컵|펌프|개|장|알|봉지|모금|숟가락|줄))'
+  + '|(?:(?:몇|여러)\\s*(?:개|가지))';
+const MAT_TAIL = new RegExp('\\s*(?:'+MAT_QTY+')\\s*$');
+const MAT_MODS = ['움직이는','두꺼운','얇은','마른','작은','넓은','짧은','키큰','큰','긴','빈'];
+function matKey(m){
+  let s = String(m||'').replace(/\([^)]*\)/g,' ');   /* (선택)·(어른만) 같은 괄호 설명은 뺀다 */
+  s = s.split(/\s+or\s+/)[0];                        /* 'A or B'는 앞의 대표 품목으로 본다 */
+  s = s.replace(/\s+/g,' ').trim();
+  for(let n=0;n<3;n++){ const t=s.replace(MAT_TAIL,''); if(t===s) break; s=t; }  /* 3% 반 컵처럼 수량이 겹쳐도 */
+  s = s.replace(/\s+/g,'');                          /* 띄어쓰기 차이는 같은 준비물로 본다 */
+  s = s.replace(/빨간|빨강/g,'빨강').replace(/노란|노랑/g,'노랑').replace(/파란|파랑/g,'파랑')
+       .replace(/검은|검정/g,'검정').replace(/하얀/g,'흰').replace(/녹색/g,'초록');
+  s = s.replace(/식용색소/g,'색소').replace(/키친타[울올]/g,'종이타월').replace(/마카펜|마커/g,'매직');
+  for(let n=0;n<2;n++){
+    let cut=false;
+    MAT_MODS.forEach(w=>{ if(s.length>w.length && s.indexOf(w)===0){ s=s.slice(w.length); cut=true; } });
+    if(!cut) break;
+  }
+  return s;
+}
+let MAT_BY_KEY={}, MAT_KEY_OF={};
+function indexMats(){
+  MAT_BY_KEY={}; MAT_KEY_OF={};
+  ALL.forEach(it=>{
+    (it.mat||[]).forEach((m,i)=>{
+      const ref=it.id+'_'+i, k=matKey(m);
+      if(!k) return;
+      MAT_KEY_OF[ref]=k;
+      (MAT_BY_KEY[k]=MAT_BY_KEY[k]||[]).push({ id:it.id, i:i, ref:ref });
+    });
+  });
+}
+/* 같은 준비물 키를 가진 항목을 한꺼번에 체크/해제하고 저장한다 */
+function setPrepSync(id,i,on){
+  const ref=id+'_'+i, k=MAT_KEY_OF[ref];
+  const group=(k && MAT_BY_KEY[k]) || [{id:id,i:i,ref:ref}];
+  group.forEach(r=>{
+    if(on){ S.prep.add(r.ref); LS.set(SK.prep(r.id,r.i),'1'); }
+    else { S.prep.delete(r.ref); LS.del(SK.prep(r.id,r.i)); }
+  });
+  return group;
+}
+/* 지금 열려 있는 화면(상세·장바구니)의 체크박스와 뒤쪽 카드 목록을 바로 다시 그린다 */
+function refreshPrepUI(group){
+  document.querySelectorAll('input[data-prep]').forEach(cb=>{
+    const ref=cb.getAttribute('data-prep')+'_'+cb.getAttribute('data-i');
+    const on=S.prep.has(ref);
+    if(cb.checked!==on) cb.checked=on;
+    const label=cb.closest('label'); if(label) label.classList.toggle('checked',on);
+    const row=cb.closest('li.matrow'); if(row) row.classList.toggle('checked',on);
+  });
+  const ids={}; (group||[]).forEach(r=>{ ids[r.id]=1; });
+  Object.keys(ids).forEach(id=>syncCard(id));
+}
 function readSaved(){
   S.cart.clear(); S.done.clear(); S.prep.clear(); S.step.clear(); S.rate.clear();
   ALL.forEach(it=>{
@@ -2581,6 +2641,12 @@ function readSaved(){
     const rv=parseInt(LS.get(SK.rate(it.id))||'0',10); if(rv>=1 && rv<=3) S.rate.set(it.id,rv);
     it.mat.forEach((m,i)=>{ if (LS.get(SK.prep(it.id,i))==='1') S.prep.add(it.id+'_'+i); });
     it.steps.forEach((s,i)=>{ if (LS.get(SK.step(it.id,i))==='1') S.step.add(it.id+'_'+i); });
+  });
+  /* 예전에 체크해 둔 준비물이 있으면 같은 준비물(같은 키)도 함께 체크된 상태로 복원 */
+  indexMats();
+  Object.keys(MAT_BY_KEY).forEach(k=>{
+    const g=MAT_BY_KEY[k];
+    if(g.some(r=>S.prep.has(r.ref))) g.forEach(r=>{ S.prep.add(r.ref); });
   });
 }
 readSaved();
@@ -3183,14 +3249,9 @@ document.addEventListener('change', function(ev){
   }
   if(!cb) return;
   const id=cb.getAttribute('data-prep'), i=+cb.getAttribute('data-i');
-  const key=id+'_'+i;
-  if(cb.checked){ S.prep.add(key); LS.set(SK.prep(id,i),'1'); }
-  else { S.prep.delete(key); LS.del(SK.prep(id,i)); }
-  const label=cb.closest('label');
-  if(label) label.classList.toggle('checked', cb.checked);
-  const row=cb.closest('li.matrow');
-  if(row) row.classList.toggle('checked', cb.checked);
-  syncCard(id);
+  /* 같은 준비물이 다른 실험·놀이에도 있으면 같이 체크/해제한다 */
+  const group=setPrepSync(id,i,cb.checked);
+  refreshPrepUI(group);
 });
 /* 단계 줄의 번호·글자(카드형은 줄 전체)를 눌러도 체크되게 */
 document.addEventListener('click', function(ev){
