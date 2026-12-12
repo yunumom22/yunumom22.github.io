@@ -2417,6 +2417,9 @@ let acct = null;
         saveAccounts(list);
       }
       acct = cur;
+      /* 이 보완 전부터 로그인돼 있던 기기도 바로 쿠키를 갖도록, 지금 값을 양쪽에 한 번 더 적어 둠 */
+      rawSet(AUTH.CUR, cur);
+      saveAccounts(list);
     }
   }catch(e){}
 })();
