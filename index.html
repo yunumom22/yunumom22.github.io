@@ -224,7 +224,7 @@
   .mat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
   .mat li label{
     display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;padding:9px 11px;font-size:13.5px;cursor:pointer;
+    border-radius:12px;padding:9px 11px;font-size:13.5px;width:100%;cursor:pointer;
   }
   .mat input{width:19px;height:19px;accent-color:var(--brand);flex:0 0 auto;margin:0}
   .mat li label.checked{color:var(--muted);text-decoration:line-through;background:var(--bg)}
@@ -234,7 +234,7 @@
   }
   .mat li.matrow.checked{background:var(--bg)}
   .mat li.matrow label{
-    flex:1;min-width:0;background:transparent;border:none;border-radius:0;padding:2px 0;
+    flex:1;min-width:0;background:transparent;border:none;border-radius:0;padding:2px 0;cursor:pointer;
   }
   .mat li.matrow label.checked{background:transparent}
   .mbtns{display:grid;grid-template-columns:42px 48px;gap:4px;align-items:center;flex:0 0 auto}
@@ -438,7 +438,7 @@
   /* ---- step cards ---- */
   .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
   .steps>li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 11px 8px;
-    box-shadow:0 2px 8px rgba(0,0,0,.04);list-style:none}
+    box-shadow:0 2px 8px rgba(0,0,0,.04);list-style:none;cursor:pointer}
   .step-head{display:flex;gap:9px;align-items:flex-start}
   .stepnum{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
     font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px;
@@ -688,7 +688,7 @@
       <button type="button" class="yt" data-yt-id="secret" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>딜런의 방과후 과학 · [방과후 실험] 레몬즙 비밀 편지 실험 — 산화 + 열</small></span><span class="ext">↗</span></button>
       <button type="button" class="yt" data-yt-id="sugar" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:18부터] 국립어린이과학관 · 무지개탑 만들기│키즈과학콘텐츠│방콕! 과학실험</small></span><span class="ext">↗</span></button>
       <button type="button" class="yt" data-yt-id="walking" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>개비의 매직 하우스 · 물+종이+색소 = 마법의 걸어다니는 무지개 실험!</small></span><span class="ext">↗</span></button>
-      <button type="button" class="yt" data-yt-id="chroma" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:27부터] 국립중앙과학관 · [함께해요 과학실험] 색소를 분리해요! 크로마토그래피</small></span><span class="ext">↗</span></button>
+      <button type="button" class="yt" data-yt-id="chroma" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:54부터] Pueblo Science · DIY Chromatography Flowers (영어)</small></span><span class="ext">↗</span></button>
       <button type="button" class="yt" data-yt-id="milk" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:05부터] 국립대구과학관 Scientry · 알록달록 우유 마블링</small></span><span class="ext">↗</span></button>
       <button type="button" class="yt" data-yt-id="floatdraw" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:10부터] 국립어린이과학관 · 물에서 움직이는 그림│Fun! Fun! 과학실험</small></span><span class="ext">↗</span></button>
       <button type="button" class="yt" data-yt-id="carnation" hidden><span class="ico">▶</span><span class="tx"><b>유튜브 영상 보기</b><small>[0:24부터] 아빠의 방구석 실험실 · 하얀 꽃이 알록달록 물들까?! 물관과 모세관 현상</small></span><span class="ext">↗</span></button>
@@ -2968,6 +2968,16 @@ document.addEventListener('change', function(ev){
   const row=cb.closest('li.matrow');
   if(row) row.classList.toggle('checked', cb.checked);
   syncCard(id);
+});
+/* 단계 줄의 번호·글자(카드형은 줄 전체)를 눌러도 체크되게 */
+document.addEventListener('click', function(ev){
+  const el=ev.target;
+  if(!el || !el.closest) return;
+  if(el.closest('a,button,input,label,select,textarea')) return;
+  const li=el.closest('.steps>li');
+  if(!li) return;
+  const cb=li.querySelector('input.stepcb');
+  if(cb) cb.click();
 });
 $('#footCart').addEventListener('click',()=>{ if(S.cur) toggleCart(S.cur); });
 $('#footDone').addEventListener('click',()=>{
