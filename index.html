@@ -1043,6 +1043,8 @@
   <a class="mb ds" data-shop-ds="tradbow_7" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1040818" aria-label="종이컵 다이소에서 보기">다이소</a>
   <a class="mb cp" data-shop-cp="tradbow_8" href="https://www.coupang.com/np/search?q=%EC%96%B4%EB%A6%B0%EC%9D%B4%EA%B0%80%EC%9C%84&rocketAll=true" aria-label="가위 쿠팡에서 보기">쿠팡</a>
   <a class="mb ds" data-shop-ds="tradbow_8" href="https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1012265" aria-label="가위 다이소에서 보기">다이소</a>
+  <a class="mb cp" data-shop-cp="legocablecar_0" href="https://www.coupang.com/np/search?q=%EB%A0%88%EA%B3%A0%20%EB%93%80%ED%94%8C%EB%A1%9C&amp;rocketAll=true" aria-label="레고 블록(듀플로) 쿠팡에서 보기">쿠팡</a>
+  <a class="mb cp" data-shop-cp="legocablecar_1" href="https://www.coupang.com/np/search?q=%EC%9E%90%EC%84%9D%20%EB%B8%94%EB%A1%9D&amp;rocketAll=true" aria-label="자석 블록(맥포머스/매그넷) 쿠팡에서 보기">쿠팡</a>
 </div>
 <script>
 /* ---------------- data ---------------- */
@@ -1738,9 +1740,10 @@ const CATS_A = {
   cut:   { name:'오리기·붙이기', emoji:'✂️', color:'#2A9D68', tint:'#E2F7EC' },
   paint: { name:'그리기·물감',   emoji:'🎨', color:'#1E8CC4', tint:'#E3F4FC' },
   make:  { name:'만들기',       emoji:'🧸', color:'#D68A00', tint:'#FFF3D6' },
-  xmas:  { name:'크리스마스',   emoji:'🎄', color:'#1F8A4C', tint:'#E3F7EE' }
+  xmas:  { name:'크리스마스',   emoji:'🎄', color:'#1F8A4C', tint:'#E3F7EE' },
+  lego:  { name:'레고놀이',     emoji:'🧱', color:'#E05A47', tint:'#FDEEEB' }
 };
-const NEW_IDS_A = ['paperhouse','tissueflower','mushroom','rainbowproj','jumpsnake','clawcup'];
+const NEW_IDS_A = ['legocablecar','paperhouse','tissueflower','mushroom','rainbowproj','jumpsnake'];
 
 const ART_A = {
   decal:`<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="240" height="240" fill="#FFF6E3"/><rect x="52" y="48" width="136" height="144" rx="6" fill="#FFFDF8" stroke="#EADFCF" stroke-width="2"/><g><ellipse cx="104" cy="82" rx="18" ry="13" fill="#FF8FA3"/><ellipse cx="136" cy="82" rx="18" ry="13" fill="#FF8FA3"/><ellipse cx="100" cy="112" rx="21" ry="16" fill="#FFC46B"/><ellipse cx="140" cy="112" rx="21" ry="16" fill="#FFC46B"/><ellipse cx="106" cy="144" rx="17" ry="12" fill="#7FC8F8"/><ellipse cx="134" cy="144" rx="17" ry="12" fill="#7FC8F8"/><ellipse cx="111" cy="166" rx="11" ry="8" fill="#A890F0"/><ellipse cx="129" cy="166" rx="11" ry="8" fill="#A890F0"/></g><ellipse cx="120" cy="128" rx="6" ry="30" fill="#4A4A55"/><circle cx="120" cy="94" r="8" fill="#4A4A55"/><path d="M116,86 C110,74 102,70 94,68" fill="none" stroke="#4A4A55" stroke-width="2.4" stroke-linecap="round"/><path d="M124,86 C130,74 138,70 146,68" fill="none" stroke="#4A4A55" stroke-width="2.4" stroke-linecap="round"/></svg>`,
@@ -2384,6 +2387,25 @@ const WORKS = [
   ig:true, isNew:true,
   igUrl:'https://www.instagram.com/p/Dglm6V2hXqM/',
   igCh:'@intheend_home · 종이 한 장 입체 집 만들기'
+},
+{
+  id:'legocablecar', code:'art013', t:'레고 케이블카', cat:'lego', lv:5, time:'15분',
+  line:'레고와 자석 블록을 연결해 긴 레일을 타고 스르륵 내려가요!',
+  art:{img:'images/a11-lego-cablecar.gif'},
+  mat:['레고 블록(듀플로)','자석 블록(맥포머스/매그넷)','레고 인형'],
+  steps:[
+    '레고 블록을 길고 비스듬하게 쌓아 케이블카가 미끄러져 내려갈 긴 레일을 만들어요.',
+    '레고 블록으로 동물 인형이 탈 수 있는 작은 곤돌라(탑승칸)를 만들어요.',
+    '곤돌라 윗부분에 사각형 자석 블록을 끼워 레일에 걸칠 고리를 연결해요.',
+    '인형을 태우고 레일 맨 꼭대기에 걸친 뒤 손을 놓으면 스르륵 미끄러져 내려가요!'
+  ],
+  why:'경사진 레일 위에서 중력 때문에 곤돌라가 아래로 미끄러져 내려가요.',
+  safe:[
+    '블록이 무너지지 않도록 바닥 기둥을 튼튼하게 받쳐줘요.'
+  ],
+  ig:true, isNew:true,
+  igUrl:'https://www.instagram.com/p/Dgx4TJaNZsM/',
+  igCh:'@kleiner.funkenflug · 레고 케이블카'
 }
 ];
 
@@ -2802,7 +2824,11 @@ function visible(){
     const hay=(it.t+' '+it.line+' '+t.cats[it.cat].name+' '+it.mat.join(' ')+' '+LV[it.lv]).toLowerCase();
     return hay.indexOf(q)>=0;
   });
-  if (f.cat==='new') list.sort((a,b)=>t.newIds.indexOf(a.id)-t.newIds.indexOf(b.id));
+  if (f.cat==='new') {
+    list.sort((a,b)=>t.newIds.indexOf(a.id)-t.newIds.indexOf(b.id));
+  } else {
+    list.sort((a,b)=>t.items.indexOf(b)-t.items.indexOf(a));
+  }
   return list;
 }
 function renderChips(){
@@ -3500,7 +3526,7 @@ function normMat(m){
   return null;
 }
 /* 정적 링크가 실제로 들어간 준비물 줄만 버튼 자리를 만든다 (DOM 이동으로 1-tap 열림 보장) */
-const SHOP_SLOTS = ["aircannon_0", "aircannon_1", "aircannon_4", "balloonrocket_0", "balloonrocket_1", "bat_0", "bat_1", "bat_2", "bean_0", "bean_2", "bottle_1", "carnation_0", "carnation_2", "carnation_4", "celery_0", "celery_1", "chroma_0", "chroma_1", "chroma_2", "chroma_5", "clapsanta_0", "clapsanta_2", "clapsanta_3", "clapsanta_4", "clapsanta_5", "clawcup_0", "clawcup_1", "clawcup_4", "clawcup_5", "cuprocket_0", "cuprocket_1", "cuprocket_3", "decal_0", "decal_1", "decal_2", "decal_3", "decal_5", "floatdraw_0", "floatdraw_3", "jumpsnake_0", "jumpsnake_1", "jumpsnake_2", "lava_3", "lava_4", "leaf_3", "leaf_4", "leaf_5", "lemon_0", "lemon_1", "lemon_4", "magnetcar_0", "magnetcar_1", "magnetfish_0", "mentos_0", "mentos_1", "mentos_2", "milk_1", "milk_2", "milk_3", "mushroom_0", "mushroom_1", "mushroom_2", "mushroom_3", "mushroom_4", "octo_0", "octo_1", "octo_2", "octo_3", "octo_4", "octo_5", "paperhouse_0", "paperhouse_1", "paperhouse_2", "paperhouse_3", "pingpong_0", "pingpong_1", "pufferfish_0", "pufferfish_1", "pufferfish_2", "pufferfish_5", "pufferfish_6", "pufferfish_7", "rainbowfoam_2", "rainbowfoam_3", "rainbowfoam_5", "rainbowproj_0", "rainbowproj_1", "rainbowproj_2", "rocket_0", "rocket_1", "rubbercar_3", "rubbercar_5", "rudolphcup_0", "rudolphcup_1", "rudolphcup_3", "rudolphcup_4", "secret_0", "secret_1", "secret_3", "siphon_0", "siphon_3", "sodaballoon_1", "sodaballoon_2", "sodaballoon_3", "static_0", "static_2", "sugar_3", "tissueflower_0", "tissueflower_1", "tissueflower_3", "tissueflower_4", "toothpaste_1", "toothpaste_2", "toothpaste_4", "toothpaste_5", "toothpaste_7", "toothpasteboat_0", "toothpasteboat_4", "tradbow_0", "tradbow_1", "tradbow_2", "tradbow_3", "tradbow_4", "tradbow_5", "tradbow_6", "tradbow_7", "tradbow_8", "volcano_0", "volcano_1", "volcano_2", "volcano_3", "walking_0", "walking_2", "walking_3", "walking_4", "whatsticks_0"].reduce((o,k)=>{ o[k]=1; return o; },{});
+const SHOP_SLOTS = ["aircannon_0", "aircannon_1", "aircannon_4", "balloonrocket_0", "balloonrocket_1", "bat_0", "bat_1", "bat_2", "bean_0", "bean_2", "bottle_1", "carnation_0", "carnation_2", "carnation_4", "celery_0", "celery_1", "chroma_0", "chroma_1", "chroma_2", "chroma_5", "clapsanta_0", "clapsanta_2", "clapsanta_3", "clapsanta_4", "clapsanta_5", "clawcup_0", "clawcup_1", "clawcup_4", "clawcup_5", "cuprocket_0", "cuprocket_1", "cuprocket_3", "decal_0", "decal_1", "decal_2", "decal_3", "decal_5", "floatdraw_0", "floatdraw_3", "jumpsnake_0", "jumpsnake_1", "jumpsnake_2", "lava_3", "lava_4", "leaf_3", "leaf_4", "leaf_5", "legocablecar_0", "legocablecar_1", "lemon_0", "lemon_1", "lemon_4", "magnetcar_0", "magnetcar_1", "magnetfish_0", "mentos_0", "mentos_1", "mentos_2", "milk_1", "milk_2", "milk_3", "mushroom_0", "mushroom_1", "mushroom_2", "mushroom_3", "mushroom_4", "octo_0", "octo_1", "octo_2", "octo_3", "octo_4", "octo_5", "paperhouse_0", "paperhouse_1", "paperhouse_2", "paperhouse_3", "pingpong_0", "pingpong_1", "pufferfish_0", "pufferfish_1", "pufferfish_2", "pufferfish_5", "pufferfish_6", "pufferfish_7", "rainbowfoam_2", "rainbowfoam_3", "rainbowfoam_5", "rainbowproj_0", "rainbowproj_1", "rainbowproj_2", "rocket_0", "rocket_1", "rubbercar_3", "rubbercar_5", "rudolphcup_0", "rudolphcup_1", "rudolphcup_3", "rudolphcup_4", "secret_0", "secret_1", "secret_3", "siphon_0", "siphon_3", "sodaballoon_1", "sodaballoon_2", "sodaballoon_3", "static_0", "static_2", "sugar_3", "tissueflower_0", "tissueflower_1", "tissueflower_3", "tissueflower_4", "toothpaste_1", "toothpaste_2", "toothpaste_4", "toothpaste_5", "toothpaste_7", "toothpasteboat_0", "toothpasteboat_4", "tradbow_0", "tradbow_1", "tradbow_2", "tradbow_3", "tradbow_4", "tradbow_5", "tradbow_6", "tradbow_7", "tradbow_8", "volcano_0", "volcano_1", "volcano_2", "volcano_3", "walking_0", "walking_2", "walking_3", "walking_4", "whatsticks_0"].reduce((o,k)=>{ o[k]=1; return o; },{});
 function shopBtnsHTML(id, i, m){
   if(!SHOP_SLOTS[id+'_'+i]) return '';
   return '<span class="mbtns" data-shop-slot="'+id+'_'+i+'"></span>';
