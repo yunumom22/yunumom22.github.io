@@ -468,8 +468,11 @@
   .auth-wrap{max-width:480px;margin:0 auto;padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
   .auth-hero{text-align:center;margin:2px 0 16px}
   .auth-hero .big{font-size:40px;display:block;margin-bottom:6px;line-height:1}
-  .auth-hero h3{font-size:19px;line-height:1.3}
+  .auth-hero h3{font-size:21px;line-height:1.3}
   .auth-hero p{font-size:12.5px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+  .auth-saves{margin:4px 0 2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+  .auth-saves ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .auth-saves li{font-size:13px;font-weight:700;color:#3F4A45;line-height:1.35}
   .auth-f{display:block;margin-top:11px}
   .auth-f span{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
   .auth-f input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;
@@ -3044,12 +3047,12 @@ let syncTimer=null, syncBusy=false, syncAgain=false, syncState='idle', syncAt=0;
 function syncLabel(){
   if(!cloudOn()) return '';
   if(!acct) return '';
-  if(!cloudToken(acct)) return '☁️ 연동 준비 중 · 한 번 더 로그인하면 다른 기기와 이어져요.';
+  if(!cloudToken(acct)) return '☁️ 연동 준비 중 · 한 번 더 로그인하면 스마트폰·스마트패드와 이어져요.';
   if(syncState==='busy') return '☁️ 다른 기기로 저장하는 중…';
   if(syncState==='off') return '☁️ 지금은 연결이 안 돼요. 이 기기에 저장했고, 연결되면 올라가요.';
   if(syncState==='auth') return '☁️ 연동 열쇠가 만료됐어요. 로그아웃 후 다시 로그인해 주세요.';
-  if(syncAt) return '☁️ 다른 기기와 자동으로 맞춰지고 있어요.';
-  return '☁️ 다른 기기와 자동으로 맞춰지고 있어요.';
+  if(syncAt) return '☁️ 스마트폰·스마트패드와 자동으로 맞춰지고 있어요.';
+  return '☁️ 스마트폰·스마트패드와 자동으로 맞춰지고 있어요.';
 }
 function reloadLocalState(){ try{ loadState(); }catch(e){} }
 function scheduleCloudPush(delay){
@@ -3590,13 +3593,12 @@ function renderAuth(){
     const needLink = cloudOn() && !cloudToken(acct);
     body.innerHTML='<div class="auth-wrap">'
       + '<div class="auth-me"><h3>'+esc(acct)+'</h3>'
-      + '<p>이 계정의 장바구니·완료 도장·준비물 체크가 저장되고, 같은 아이디로 로그인한 다른 기기와 자동으로 맞춰져요.</p></div>'
+      + '<p>이 계정의 장바구니·완료 도장·준비물 체크가 저장되고, 스마트폰·스마트패드에서 같은 아이디로 로그인하면 자동으로 맞춰져요.</p></div>'
       + (syncLabel()? '<p class="auth-note" style="margin:-2px 0 10px">'+esc(syncLabel())+'</p>' : '')
-      + (needLink ? '<div class="auth-link"><p>☁️ 다른 기기와 이어지려면 PIN을 한 번만 더 넣어 주세요. 이 기기에 있던 기록은 그대로 합쳐져요.</p>'
+      + (needLink ? '<div class="auth-link"><p>☁️ 스마트폰·스마트패드에서도 이어 보려면 PIN을 한 번만 더 넣어 주세요. 이 기기에 있던 기록은 그대로 합쳐져요.</p>'
           + '<label class="auth-f"><span>4자리 PIN</span><input id="linkPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••"></label>'
           + '<div class="auth-err" id="authErr"></div>'
-          + '<button class="btn solid auth-go" data-auth="link">☁️ 다른 기기와 연동 켜기</button></div>' : '')
-      + '<div class="auth-btns">'
+          + '<button class="btn solid auth-go" data-auth="link">☁️ 다른 기기와 연동 켜기</button></div>' : '')      + '<div class="auth-btns">'
       + '<button class="btn solid auth-go" data-auth="switch">다른 계정으로</button>'
       + '<button class="btn ghost auth-go" data-auth="logout">로그아웃</button>'
       + '</div>'
@@ -3610,15 +3612,23 @@ function renderAuth(){
   }
   const list=Object.keys(accounts());
   body.innerHTML='<div class="auth-wrap">'
-    + '<div class="auth-hero"><span class="big">🔐</span><h3>계정마다 놀이 기록을 따로</h3>'
-    + '<p>아이디와 4자리 PIN만 있으면<br>장바구니·완료 도장·준비물 체크가 계정별로 저장돼요.</p></div>'
+    + '<div class="auth-hero"><span class="big">🔐</span><h3>내 아이의 놀이기록을 저장</h3>'
+    + '<p>아이디 하나에 이 기록이 차곡차곡 쌓여요</p></div>'
+    + '<div class="auth-saves"><ul>'
+    + '<li>✓ 완료한 놀이</li>'
+    + '<li>⭐ 완료한 놀이의 별점</li>'
+    + '<li>🧺 저장한 놀이 (장바구니)</li>'
+    + '<li>✅ 가지고 있는 준비물</li>'
+    + '<li>👣 진행 단계 체크</li>'
+    + '</ul></div>'
     + '<label class="auth-f"><span>아이디</span><input id="authId" type="text" autocomplete="username" maxlength="16" placeholder="예: yunu" value="'+esc(AUTH.draftId)+'"></label>'
     + '<label class="auth-f"><span>4자리 PIN</span><input id="authPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••" value="'+esc(AUTH.draftPin)+'"></label>'
     + '<div class="auth-err" id="authErr">'+esc(AUTH.err)+'</div>'
     + '<button class="btn solid auth-go" data-auth="login">로그인</button>'
     + '<button class="btn ghost auth-go" data-auth="new">처음이에요 · 새 계정 만들기</button>'
-    + '<p class="auth-note">처음 쓰는 아이디로 로그인하면 그 자리에서 계정이 만들어져요. PIN은 나만의 기록을 지키는 숫자 4자리예요.</p>'
-    + '<p class="auth-note">같은 아이디·PIN으로 아이패드·아이폰 어디서든 로그인하면 기록이 자동으로 이어져요. 인터넷이 없을 때는 이 기기에 저장됐다가 연결되면 올려요.</p>'
+    + '<p class="auth-note">처음 쓰는 아이디로 로그인하면 그 자리에서 계정이 만들어져요. PIN은 내 기록을 지키는 숫자 4자리예요.</p>'
+    + '<p class="auth-note"><b style="color:#2C6B47">개인정보를 모으려는 기능이 아니에요.</b> 이메일·전화번호 같은 개인정보 없이, 내가 정한 아이디와 4자리 PIN만으로 이용해요.</p>'
+    + '<p class="auth-note">스마트폰과 스마트패드에서 같은 아이디로 로그인하면 이어서 볼 수 있어요. 인터넷이 없을 때는 이 기기에 저장됐다가 연결되면 올려요.</p>'
     + (list.length? '<div class="auth-list"><h4>이 기기의 계정</h4>'
         + list.map(k=>'<button class="auth-chip" data-auth="pick" data-acct="'+esc(k)+'"><span>'+esc(k)+'</span><span class="sw">PIN 입력</span></button>').join('')
         + '</div>' : '')
@@ -3716,8 +3726,8 @@ async function cloudLogin(id, pin, mode, accts){
       closeSheet('authSheet');
     }
     loadState();
-    toast(mode==='link' ? '☁️ 이제 다른 기기와 자동으로 이어져요'
-         : (r.created ? ('처음이라 '+id+' 계정을 만들었어요. 이제 다른 기기에서도 이어져요')
+    toast(mode==='link' ? '☁️ 이제 스마트폰·스마트패드에서도 이어져요'
+         : (r.created ? ('처음이라 '+id+' 계정을 만들었어요. 이제 스마트폰·스마트패드에서도 이어져요')
                       : ('다시 만났네요! '+id+' 계정으로 로그인했어요')));
   }catch(e){
     /* 서버에 닿지 않아도 이 기기에 등록된 계정이면 로그인은 계속 (연결된 뒤 다시 로그인하면 연동돼요) */
