@@ -483,6 +483,9 @@
   .auth-me p{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.5}
   .auth-btns{display:flex;gap:8px;margin-top:12px}
   .auth-btns .auth-go{flex:1;width:auto;margin-top:0}
+  .auth-link{margin-top:14px;background:#F4FBF7;border:1.5px solid #A8E6C1;border-radius:16px;padding:12px 14px 14px}
+  .auth-link p{font-size:12.5px;color:#2C6B47;font-weight:700;margin:0;line-height:1.5}
+  .auth-link .auth-err{margin-top:2px}
   .auth-list{margin-top:18px}
   .auth-list h4{font-family:Jua,sans-serif;font-size:14px;margin:0 0 8px;color:var(--muted)}
   .auth-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
@@ -2937,6 +2940,152 @@ function hashPin(pin, s){
 }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
+/* ---------------- cloud sync (Supabase) ---------------- */
+/* 같은 아이디로 로그인하면 아이패드·아이폰이 같은 기록을 쓰도록 무료 Supabase에 저장해요.
+   · 이 기기의 기록은 항목(키)마다 마지막으로 바뀐 시각(t)과 함께 올라가고, 서버는 더 새로운 쪽을 남겨요.
+   · 아이디+PIN으로 로그인할 때 서버가 PIN을 확인하고(처음이면 그 자리에서 계정을 만들어 주고)
+     연동 열쇠(token)를 줘요. PIN은 이 기기에 남기지 않고, 이후 자동 저장은 그 열쇠로 해요.
+   · 인터넷이 끊기거나 서버가 느리면 이 기기 저장소로 그대로 쓰고, 다시 연결되면 자동으로 올라가요. */
+const CLOUD = {
+  url: '__SUPABASE_URL__',
+  key: '__SUPABASE_ANON_KEY__',
+  timeout: 9000
+};
+function cloudOn(){
+  return !!(CLOUD.url && CLOUD.key && CLOUD.url.indexOf('__SUPABASE')<0 && CLOUD.key.indexOf('__SUPABASE')<0);
+}
+const SYNC_META = '~sync';                    /* u_<아이디>_~sync: 항목별 마지막 변경 시각 */
+function cloudUrl(){ return CLOUD.url.replace(/\/+$/,'') + '/rest/v1/rpc/'; }
+function cloudHeaders(){ return {'Content-Type':'application/json','apikey':CLOUD.key,'Authorization':'Bearer '+CLOUD.key}; }
+async function cloudRpc(name, body, keepalive){
+  if(!cloudOn()) throw new Error('cloud-off');
+  const ctl = (window.AbortController && !keepalive) ? new AbortController() : null;
+  const timer = ctl ? setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, CLOUD.timeout) : null;
+  try{
+    const res = await fetch(cloudUrl()+name, {
+      method:'POST', headers:cloudHeaders(), cache:'no-store',
+      body: JSON.stringify(body),
+      signal: ctl ? ctl.signal : undefined,
+      keepalive: !!keepalive
+    });
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const js = await res.json();
+    if(!js || typeof js!=='object') throw new Error('bad-json');
+    return js;
+  } finally { if(timer) clearTimeout(timer); }
+}
+function syncMetaOf(id){
+  let m=null;
+  try{ m = JSON.parse(localStorage.getItem('u_'+id+'_'+SYNC_META)||'null'); }catch(e){}
+  if(!m || typeof m!=='object') m={};
+  if(!m.keys || typeof m.keys!=='object') m.keys={};
+  if(!m.dead || typeof m.dead!=='object') m.dead={};
+  return m;
+}
+function saveSyncMetaOf(id, m){ try{ localStorage.setItem('u_'+id+'_'+SYNC_META, JSON.stringify(m)); }catch(e){} }
+/* 이 기기에 있는 그 계정의 기록 전부 (키 → 값) */
+function localSnapshotOf(id){
+  const pre='u_'+id+'_', snap={};
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i); if(!k || k.indexOf(pre)!==0) continue;
+      const suf=k.slice(pre.length); if(!suf || suf.charAt(0)==='~') continue;
+      snap[suf]=localStorage.getItem(k);
+    }
+  }catch(e){}
+  return snap;
+}
+/* 올릴 묶음: 지금 값 + 지운 표시. 기존에 있던 기록(시각 없음)은 가장 오래된 시각(1)으로 올려
+   다른 기기가 이미 올려 둔 더 새로운 기록을 덮지 않게 해요. */
+function buildPatch(id, snap){
+  const m=syncMetaOf(id), patch={};
+  Object.keys(snap).forEach(function(k){ patch[k]={v:snap[k], t:(m.keys[k]||1)}; });
+  Object.keys(m.dead).forEach(function(k){ if(!(k in snap)) patch[k]={v:null, t:m.dead[k]}; });
+  return {patch:patch, meta:m};
+}
+/* 서버가 준 최종 상태를 이 기기에 그대로 반영 */
+function applyCloudData(id, data){
+  if(!data || typeof data!=='object') return false;
+  const m=syncMetaOf(id); let changed=false;
+  Object.keys(data).forEach(function(k){
+    const ent=data[k]||{}; const t=Number(ent.t)||0;
+    const v=(ent.v===undefined) ? null : ent.v;
+    const key='u_'+id+'_'+k;
+    const localT=Math.max(Number(m.keys[k])||0, Number(m.dead[k])||0);
+    if(localT>t) return;              /* 이 기기에서 그 사이에 더 새로 바뀐 항목은 그대로 두고, 다음 저장 때 올라가게 */
+    let cur=null; try{ cur=localStorage.getItem(key); }catch(e){}
+    if(v===null){
+      if(cur!==null){ try{ localStorage.removeItem(key); }catch(e){} changed=true; }
+      delete m.keys[k]; m.dead[k]=t;
+    }else{
+      const sv=String(v);
+      if(cur!==sv){ try{ localStorage.setItem(key,sv); }catch(e){} changed=true; }
+      m.keys[k]=t; delete m.dead[k];
+    }
+  });
+  saveSyncMetaOf(id, m);
+  return changed;
+}
+function stampLocal(k){
+  if(!acct) return;
+  const m=syncMetaOf(acct); m.keys[k]=Date.now(); delete m.dead[k]; saveSyncMetaOf(acct, m);
+}
+function stampDead(k){
+  if(!acct) return;
+  const m=syncMetaOf(acct); delete m.keys[k]; m.dead[k]=Date.now(); saveSyncMetaOf(acct, m);
+}
+function cloudToken(id){ const a=accounts()[id]; return (a && a.token) ? a.token : ''; }
+function setCloudToken(id, token){
+  const list=accounts();
+  if(!list[id]) list[id]={ created:Date.now() };
+  list[id].token=token||''; list[id].cloud=true; saveAccounts(list);
+}
+let syncTimer=null, syncBusy=false, syncAgain=false, syncState='idle', syncAt=0;
+function syncLabel(){
+  if(!cloudOn()) return '';
+  if(!acct) return '';
+  if(!cloudToken(acct)) return '☁️ 연동 준비 중 · 한 번 더 로그인하면 다른 기기와 이어져요.';
+  if(syncState==='busy') return '☁️ 다른 기기로 저장하는 중…';
+  if(syncState==='off') return '☁️ 지금은 연결이 안 돼요. 이 기기에 저장했고, 연결되면 올라가요.';
+  if(syncState==='auth') return '☁️ 연동 열쇠가 만료됐어요. 로그아웃 후 다시 로그인해 주세요.';
+  if(syncAt) return '☁️ 다른 기기와 자동으로 맞춰지고 있어요.';
+  return '☁️ 다른 기기와 자동으로 맞춰지고 있어요.';
+}
+function reloadLocalState(){ try{ loadState(); }catch(e){} }
+function scheduleCloudPush(delay){
+  if(!acct || !cloudOn() || !cloudToken(acct)) return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(function(){ syncTimer=null; pushCloud(false); }, (delay==null) ? 900 : delay);
+}
+async function pushCloud(keepalive){
+  if(!acct || !cloudOn()) return;
+  const id=acct, token=cloudToken(id);
+  if(!token) return;
+  if(syncBusy){ syncAgain=true; return; }
+  syncBusy=true; syncState='busy';
+  try{
+    const b=buildPatch(id, localSnapshotOf(id));
+    const r=await cloudRpc('yunulab_push', { p_token:token, p_patch:b.patch }, keepalive);
+    if(r && r.ok){
+      syncState='ok'; syncAt=Date.now();
+      if(applyCloudData(id, r.data)) reloadLocalState();
+    }else if(r && r.code==='token'){
+      syncState='auth';
+    }else{
+      syncState='off';
+    }
+  }catch(e){
+    syncState='off';
+  }finally{
+    syncBusy=false;
+    if(syncAgain){ syncAgain=false; scheduleCloudPush(500); }
+  }
+}
+function flushCloud(){
+  if(syncTimer){ clearTimeout(syncTimer); syncTimer=null; }
+  if(acct && cloudOn() && cloudToken(acct)) pushCloud(true);
+}
+
 /* ---------------- state ---------------- */
 const PRE = id => ART_IDS.has(id) ? 'art' : 'exp';
 const SK = {
@@ -2950,8 +3099,8 @@ const SK = {
 function nsKey(k){ return (acct ? 'u_'+acct+'_' : '') + k; }
 const LS = {
   get(k){ try{ return localStorage.getItem(nsKey(k)); }catch(e){ return null; } },
-  set(k,v){ try{ localStorage.setItem(nsKey(k),v); }catch(e){} },
-  del(k){ try{ localStorage.removeItem(nsKey(k)); }catch(e){} }
+  set(k,v){ try{ localStorage.setItem(nsKey(k),v); }catch(e){} if(acct) { stampLocal(k); scheduleCloudPush(); } },
+  del(k){ try{ localStorage.removeItem(nsKey(k)); }catch(e){} if(acct) { stampDead(k); scheduleCloudPush(); } }
 };
 let acct = null;
 (function restoreAccount(){
@@ -3422,12 +3571,15 @@ function loadState(){
 }
 function authMsg(m){ AUTH.err=m; const e=$('#authErr'); if(e) e.textContent=m; }
 function bindAuthInputs(){
-  const i=$('#authId'), p=$('#authPin');
+  const i=$('#authId'), p=$('#authPin'), p2=$('#linkPin');
   if(i) i.addEventListener('input', ()=>{ AUTH.draftId=i.value; });
-  if(p) p.addEventListener('input', ()=>{
-    const v=p.value.replace(/\D/g,'').slice(0,4);
-    if(v!==p.value) p.value=v;
-    AUTH.draftPin=v;
+  [p,p2].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('input', ()=>{
+      const v=el.value.replace(/\D/g,'').slice(0,4);
+      if(v!==el.value) el.value=v;
+      AUTH.draftPin=v;
+    });
   });
 }
 function renderAuth(){
@@ -3435,9 +3587,15 @@ function renderAuth(){
   $('#authTop').textContent = acct ? '🔐 내 계정' : '🔐 로그인';
   if(acct){
     const others=Object.keys(accounts()).filter(k=>k!==acct);
+    const needLink = cloudOn() && !cloudToken(acct);
     body.innerHTML='<div class="auth-wrap">'
       + '<div class="auth-me"><h3>'+esc(acct)+'</h3>'
-      + '<p>이 계정의 장바구니·완료 도장·준비물 체크가 따로 저장되고 있어요.</p></div>'
+      + '<p>이 계정의 장바구니·완료 도장·준비물 체크가 저장되고, 같은 아이디로 로그인한 다른 기기와 자동으로 맞춰져요.</p></div>'
+      + (syncLabel()? '<p class="auth-note" style="margin:-2px 0 10px">'+esc(syncLabel())+'</p>' : '')
+      + (needLink ? '<div class="auth-link"><p>☁️ 다른 기기와 이어지려면 PIN을 한 번만 더 넣어 주세요. 이 기기에 있던 기록은 그대로 합쳐져요.</p>'
+          + '<label class="auth-f"><span>4자리 PIN</span><input id="linkPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••"></label>'
+          + '<div class="auth-err" id="authErr"></div>'
+          + '<button class="btn solid auth-go" data-auth="link">☁️ 다른 기기와 연동 켜기</button></div>' : '')
       + '<div class="auth-btns">'
       + '<button class="btn solid auth-go" data-auth="switch">다른 계정으로</button>'
       + '<button class="btn ghost auth-go" data-auth="logout">로그아웃</button>'
@@ -3447,6 +3605,7 @@ function renderAuth(){
           + others.map(k=>'<button class="auth-chip" data-auth="pick" data-acct="'+esc(k)+'"><span>'+esc(k)+'</span><span class="sw">PIN 입력</span></button>').join('')
           + '</div>' : '')
       + '</div>';
+    bindAuthInputs();
     return;
   }
   const list=Object.keys(accounts());
@@ -3458,8 +3617,8 @@ function renderAuth(){
     + '<div class="auth-err" id="authErr">'+esc(AUTH.err)+'</div>'
     + '<button class="btn solid auth-go" data-auth="login">로그인</button>'
     + '<button class="btn ghost auth-go" data-auth="new">처음이에요 · 새 계정 만들기</button>'
-    + '<p class="auth-note">처음 쓰는 아이디로 로그인하면 그 자리에서 계정이 만들어져요. PIN은 이 기기에서 기록을 나누기 위한 것이고, 계정 정보는 이 기기의 저장소에만 들어가요.</p>'
-    + '<p class="auth-note">이 브라우저(기기)에 자동 저장돼요. 다른 기기에서는 기록이 공유되지 않아요.</p>'
+    + '<p class="auth-note">처음 쓰는 아이디로 로그인하면 그 자리에서 계정이 만들어져요. PIN은 나만의 기록을 지키는 숫자 4자리예요.</p>'
+    + '<p class="auth-note">같은 아이디·PIN으로 아이패드·아이폰 어디서든 로그인하면 기록이 자동으로 이어져요. 인터넷이 없을 때는 이 기기에 저장됐다가 연결되면 올려요.</p>'
     + (list.length? '<div class="auth-list"><h4>이 기기의 계정</h4>'
         + list.map(k=>'<button class="auth-chip" data-auth="pick" data-acct="'+esc(k)+'"><span>'+esc(k)+'</span><span class="sw">PIN 입력</span></button>').join('')
         + '</div>' : '')
@@ -3488,15 +3647,24 @@ function logoutNow(){
   toast('로그아웃했어요. 비로그인 기록으로 돌아왔어요.');
 }
 function validId(id){ return /^[0-9A-Za-z가-힣._-]{2,16}$/.test(id); }
+let authBusy=false;
+function setAuthBusy(on, label){
+  const b=document.querySelector('[data-auth="login"]');
+  if(b){ b.disabled=!!on; if(on) b.setAttribute('data-lbl', b.textContent); b.textContent = on ? (label||'연결 중…') : (b.getAttribute('data-lbl')||'로그인'); }
+}
 function doAuth(mode){
-  const idEl=$('#authId'), pinEl=$('#authPin');
-  const id=((idEl && idEl.value) || AUTH.draftId || '').trim();
-  const pin=((pinEl && pinEl.value) || AUTH.draftPin || '').trim();
+  const isLink = (mode==='link' && !!acct);
+  const pinEl = isLink ? $('#linkPin') : $('#authPin');
+  const idEl = isLink ? null : $('#authId');
+  const id = isLink ? acct : ((idEl && idEl.value) || AUTH.draftId || '').trim();
+  const pin=((pinEl && pinEl.value) || (isLink ? '' : AUTH.draftPin) || '').trim();
   AUTH.draftId=id; AUTH.draftPin=pin;
   if(!validId(id)) return authMsg('아이디는 한글·영문·숫자 2~16자로 적어 주세요.');
   if(!/^\d{4}$/.test(pin)) return authMsg('PIN은 숫자 4자리예요.');
   const accts=accounts();
   if(mode==='new' && accts[id]) return authMsg('이미 있는 아이디예요. 아래 로그인을 눌러 주세요.');
+  /* 클라우드가 켜져 있으면 서버가 PIN을 확인하고(처음이면 계정 생성) 이 기기 기록을 함께 올려요 */
+  if(cloudOn()){ cloudLogin(id, pin, mode, accts); return; }
   if(accts[id]){
     if(!accts[id].pin){
       /* 계정 목록을 되살리며 만든 자리 — 이 기기에서 PIN을 처음 정하는 셈이라 그대로 받아 줘요 */
@@ -3515,6 +3683,51 @@ function doAuth(mode){
     accts[id]={ pin:hashPin(pin,s), salt:s, created:Date.now() };
     saveAccounts(accts);
     loginAs(id, '처음이라 '+id+' 계정을 만들었어요. 기록이 따로 저장돼요');
+  }
+}
+/* 서버 로그인: PIN 확인(처음이면 계정 생성) + 이 기기 기록 올리기 + 서버 기록 내려받기를 한 번에 */
+async function cloudLogin(id, pin, mode, accts){
+  if(authBusy) return;
+  authBusy=true; setAuthBusy(true,'연결 중…'); authMsg('');
+  try{
+    const b=buildPatch(id, localSnapshotOf(id));
+    const r=await cloudRpc('yunulab_sync', { p_id:id, p_pin:pin, p_patch:b.patch });
+    if(r && r.ok===false){
+      if(r.code==='pin') return authMsg('PIN이 달라요. 이 아이디로 다른 기기에서 정한 PIN 4자리를 넣어 주세요.');
+      if(r.code==='id') return authMsg('아이디는 한글·영문·숫자 2~16자로 적어 주세요.');
+      if(r.code==='wait') return authMsg('PIN을 여러 번 틀렸어요. 10분 뒤에 다시 해 주세요.');
+      return authMsg('지금은 연결이 안 돼요. 잠시 뒤 다시 해 주세요.');
+    }
+    if(!r || !r.ok) throw new Error('bad');
+    const list=accounts();
+    if(!list[id]) list[id]={ created:Date.now() };
+    if(!list[id].salt) list[id].salt=salt();
+    list[id].pin=hashPin(pin, list[id].salt);   /* 인터넷이 끊겼을 때도 이 기기에서 열리도록 */
+    list[id].token=r.token||'';
+    list[id].cloud=true;
+    saveAccounts(list);
+    acct=id; rawSet(AUTH.CUR, id);
+    AUTH.err=''; AUTH.draftId=''; AUTH.draftPin='';
+    applyCloudData(id, r.data);
+    syncState='ok'; syncAt=Date.now();
+    if(mode==='link'){
+      renderAuth(); updateAuthUI();          /* 연동 켜기: 시트를 그대로 두고 상태만 바꿈 */
+    }else if(document.getElementById('authSheet').classList.contains('open')){
+      closeSheet('authSheet');
+    }
+    loadState();
+    toast(mode==='link' ? '☁️ 이제 다른 기기와 자동으로 이어져요'
+         : (r.created ? ('처음이라 '+id+' 계정을 만들었어요. 이제 다른 기기에서도 이어져요')
+                      : ('다시 만났네요! '+id+' 계정으로 로그인했어요')));
+  }catch(e){
+    /* 서버에 닿지 않아도 이 기기에 등록된 계정이면 로그인은 계속 (연결된 뒤 다시 로그인하면 연동돼요) */
+    if(accts[id] && accts[id].pin && accts[id].salt && accts[id].pin===hashPin(pin, accts[id].salt)){
+      loginAs(id, '인터넷이 없어 이 기기 기록으로 열었어요. 연결되면 다시 로그인해 주세요');
+    }else{
+      authMsg('지금은 연결이 안 돼요. 인터넷을 확인한 뒤 다시 해 주세요.');
+    }
+  }finally{
+    authBusy=false; setAuthBusy(false);
   }
 }
 
@@ -3609,6 +3822,7 @@ document.addEventListener('click', function(ev){
   if(ab){
     const act=ab.getAttribute('data-auth');
     if(act==='login'||act==='new'){ doAuth(act); }
+    else if(act==='link'){ doAuth('link'); }
     else if(act==='logout'){ logoutNow(); }
     else if(act==='switch'){ AUTH.err=''; AUTH.draftId=''; AUTH.draftPin=''; renderAuth(); $('#authTop').textContent='🔐 다른 계정으로 로그인'; const i=$('#authId'); if(i && i.focus) i.focus(); }
     else if(act==='pick'){ AUTH.draftId=ab.getAttribute('data-acct')||''; AUTH.draftPin=''; AUTH.err=''; renderAuth(); $('#authTop').textContent='🔐 '+(AUTH.draftId||'')+' 로그인'; const p=$('#authPin'); if(p && p.focus) p.focus(); }
@@ -3932,6 +4146,21 @@ function rollDice(){
     catch(e){ window.scrollTo(0,0); }
   });
   apply();
+})();
+
+/* ---------------- cloud bootstrap ---------------- */
+/* 다시 열었을 때·다시 화면으로 돌아왔을 때 서버의 최신 기록을 받아오고,
+   화면을 닫거나 앱이 백그라운드로 갈 때는 그때까지 바뀀 것을 바로 올려요. */
+(function cloudBoot(){
+  if(!cloudOn()) return;
+  if(acct && cloudToken(acct)) setTimeout(function(){ pushCloud(false); }, 700);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='hidden') flushCloud();
+    else if(acct && cloudToken(acct)) scheduleCloudPush(300);
+  });
+  window.addEventListener('pagehide', flushCloud);
+  window.addEventListener('online', function(){ if(acct && cloudToken(acct)) scheduleCloudPush(300); });
+  window.addEventListener('focus', function(){ if(acct && cloudToken(acct)) scheduleCloudPush(600); });
 })();
 
 /* ---------------- init ---------------- */
