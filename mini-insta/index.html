@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0C0E">
+<title>내 미니 인스타</title>
+<style>
+:root {
+  --bg: #0B0C0E;
+  --surface: #16181D;
+  --surface2: #22252D;
+  --text: #F5F6F8;
+  --muted: #9CA3AF;
+  --accent: #FF3B5C;
+  --border: rgba(255,255,255,0.08);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", system-ui, sans-serif;
+  overscroll-behavior-y: contain;
+}
+button { font-family: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 12, 14, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.brand {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.count-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface2);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.pill-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pill-btn.active { background: var(--text); color: var(--bg); }
+
+/* Category Chips */
+.cat-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.cat-strip::-webkit-scrollbar { display: none; }
+.cat-chip {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cat-chip.active { background: var(--text); color: var(--bg); }
+.cat-chip .cnt { font-size: 11px; opacity: 0.7; }
+
+/* Explore Grid */
+.grid-wrap { padding: 4px 4px calc(40px + env(safe-area-inset-bottom)); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px; }
+}
+.tile {
+  position: relative;
+  aspect-ratio: 9 / 14;
+  background: var(--surface);
+  overflow: hidden;
+  border-radius: 4px;
+}
+.tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #101216;
+}
+.tile-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: rgba(255,255,255,0.25);
+  pointer-events: none;
+}
+.tile-cat {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: rgba(0,0,0,0.62);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 6px;
+  max-width: calc(100% - 44px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tile-trash {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.58);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  z-index: 3;
+}
+.tile-trash:active { transform: scale(0.9); }
+.tile.removing { animation: tileOut 0.16s ease-in forwards; }
+@keyframes tileOut { to { opacity: 0; transform: scale(0.92); } }
+
+.sentinel {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Fullscreen Reels Viewer */
+.reels-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  display: none;
+  flex-direction: column;
+  height: 100dvh;
+}
+.reels-viewer.open { display: flex; }
+.reels-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.72), transparent);
+  pointer-events: none;
+}
+.reels-topbar > * { pointer-events: auto; }
+.reels-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reels-pos {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  background: rgba(0,0,0,0.45);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.reels-scroller {
+  flex: 1;
+  height: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.reels-scroller::-webkit-scrollbar { display: none; }
+.reel-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #000;
+  overflow: hidden;
+}
+.media-slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+.media-slot video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.slide-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255,255,255,0.55);
+  font-size: 22px;
+}
+.reel-overlay-bottom {
+  position: absolute;
+  left: 0;
+  right: 76px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.reel-overlay-bottom > * { pointer-events: auto; }
+.reel-cat-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  background: rgba(255,255,255,0.18);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.reel-link {
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  text-decoration: none;
+  align-self: flex-start;
+}
+.reel-actions {
+  position: absolute;
+  right: 12px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 5;
+}
+.act-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.act-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.act-circle.danger { background: rgba(255, 59, 92, 0.28); }
+.act-btn:active .act-circle { transform: scale(0.92); }
+
+/* Reclassify Bottom Sheet */
+.sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-bg.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 78dvh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sheet-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sheet-title-row { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 700; }
+.sheet-sub { font-size: 12px; color: var(--muted); }
+.cat-list {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.cat-pick {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cat-pick.current { background: var(--text); color: var(--bg); }
+.cat-pick .cnt { font-size: 11px; opacity: 0.6; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 300;
+  background: rgba(30, 32, 38, 0.95);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.toast.show { display: block; }
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="title-row">
+    <div class="brand">🎬 내 미니 인스타 <span class="count-pill" id="totalBadge">로딩중</span></div>
+    <div class="header-actions">
+      <button type="button" class="pill-btn" id="trashViewBtn">🗑️ 휴지통 <span id="trashCnt">0</span></button>
+    </div>
+  </div>
+  <div class="cat-strip" id="catStrip"></div>
+</header>
+
+<main class="grid-wrap">
+  <div class="grid" id="grid"></div>
+  <div class="sentinel" id="sentinel"></div>
+</main>
+
+<!-- Fullscreen Reels Viewer -->
+<div class="reels-viewer" id="reelsViewer">
+  <div class="reels-topbar">
+    <button type="button" class="reels-close" id="closeViewerBtn" aria-label="닫기">✕</button>
+    <div class="reels-pos" id="reelsPos">1 / 1</div>
+    <button type="button" class="reels-close" id="muteToggleBtn" aria-label="소리">🔇</button>
+  </div>
+  <div class="reels-scroller" id="reelsScroller"></div>
+</div>
+
+<!-- Reclassify Sheet -->
+<div class="sheet-bg" id="catSheet">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title-row">
+        <span>카테고리 재분류</span>
+        <button type="button" id="closeSheetBtn" style="font-size:18px;padding:4px 10px;">✕</button>
+      </div>
+      <div class="sheet-sub" id="sheetSub"></div>
+    </div>
+    <div class="cat-list" id="catPickList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const R2_BASE = "https://pub-dbc73da6aafe47fcad16dc1d71f159bb.r2.dev";
+  const PAGE_SIZE = 48;
+  const WINDOW = 2; // slides populated around the active one
+
+  let allCategories = [];
+  let allPosts = [];
+  let filteredPosts = [];
+
+  let selectedCat = "전체";
+  let trashMode = false;
+  let muted = true;
+  let renderLimit = PAGE_SIZE;
+
+  let activeIdx = 0;
+  let viewerOpen = false;
+  let reclassifyTarget = null;
+
+  // ---------- storage ----------
+  function getTrashSet() {
+    try { return new Set(JSON.parse(localStorage.getItem("mi_trash") || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function saveTrashSet(set) {
+    try { localStorage.setItem("mi_trash", JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+  function getOverrides() {
+    try { return JSON.parse(localStorage.getItem("mi_cat_overrides") || "{}"); }
+    catch (e) { return {}; }
+  }
+  function saveOverrides(obj) {
+    try { localStorage.setItem("mi_cat_overrides", JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function() { t.classList.remove("show"); }, 1800);
+  }
+
+  function getPostCat(p) {
+    const ov = getOverrides();
+    return ov[p.shortcode] || p.category;
+  }
+  function getVideoUrl(p) {
+    return R2_BASE + "/reels/" + p.shortcode + ".mp4";
+  }
+
+  // ---------- filtering ----------
+  function computeFiltered() {
+    const trash = getTrashSet();
+    const ov = getOverrides();
+    filteredPosts = allPosts.filter(function(p) {
+      const inTrash = trash.has(p.shortcode);
+      if (trashMode) return inTrash;
+      if (inTrash) return false;
+      const cat = ov[p.shortcode] || p.category;
+      if (selectedCat !== "전체" && cat !== selectedCat) return false;
+      return true;
+    });
+    document.getElementById("trashCnt").textContent = trash.size;
+    document.getElementById("totalBadge").textContent = filteredPosts.length + "개";
+  }
+
+  function renderCategories() {
+    const trash = getTrashSet();
+    const ov = getOverrides();
+    const counts = {};
+    allPosts.forEach(function(p) {
+      if (trash.has(p.shortcode)) return;
+      const c = ov[p.shortcode] || p.category;
+      counts[c] = (counts[c] || 0) + 1;
+    });
+    const strip = document.getElementById("catStrip");
+    strip.innerHTML = "";
+    const allChip = document.createElement("button");
+    allChip.type = "button";
+    allChip.className = "cat-chip" + (selectedCat === "전체" && !trashMode ? " active" : "");
+    allChip.innerHTML = '전체 <span class="cnt">' + (allPosts.length - trash.size) + '</span>';
+    allChip.onclick = function() { selectedCat = "전체"; trashMode = false; renderLimit = PAGE_SIZE; updateAll(); window.scrollTo(0, 0); };
+    strip.appendChild(allChip);
+
+    allCategories.forEach(function(c) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "cat-chip" + (selectedCat === c.name && !trashMode ? " active" : "");
+      chip.innerHTML = c.name + ' <span class="cnt">' + (counts[c.name] || 0) + '</span>';
+      chip.onclick = function() { selectedCat = c.name; trashMode = false; renderLimit = PAGE_SIZE; updateAll(); window.scrollTo(0, 0); };
+      strip.appendChild(chip);
+    });
+  }
+
+  // ---------- grid ----------
+  let gridLoadObserver = null;
+  let gridPlayObserver = null;
+  const observedVideos = [];
+
+  function resetGridObservers() {
+    if (gridLoadObserver) gridLoadObserver.disconnect();
+    if (gridPlayObserver) gridPlayObserver.disconnect();
+    observedVideos.length = 0;
+    gridLoadObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        const vid = entry.target;
+        if (!entry.isIntersecting) return;
+        if (!vid.getAttribute("src") && vid.dataset.src) {
+          vid.src = vid.dataset.src;
+          try { vid.load(); } catch (e) {}
+        }
+      });
+    }, { rootMargin: "500px 0px" });
+
+    gridPlayObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        const vid = entry.target;
+        if (entry.isIntersecting) {
+          if (!vid.getAttribute("src") && vid.dataset.src) {
+            vid.src = vid.dataset.src;
+            try { vid.load(); } catch (e) {}
+          }
+          if (!viewerOpen) {
+            const pr = vid.play();
+            if (pr && pr.catch) pr.catch(function() {});
+          }
+        } else {
+          vid.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+  }
+
+  function buildTile(p) {
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.dataset.shortcode = p.shortcode;
+
+    const vid = document.createElement("video");
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.setAttribute("muted", "");
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+    vid.preload = "none";
+    vid.dataset.src = getVideoUrl(p);
+    vid.addEventListener("error", function() {
+      if (vid.getAttribute("src")) {
+        vid.removeAttribute("src");
+        tile.querySelector(".tile-placeholder").style.display = "flex";
+      }
+    });
+    tile.appendChild(vid);
+
+    const ph = document.createElement("div");
+    ph.className = "tile-placeholder";
+    ph.textContent = "🎬";
+    tile.appendChild(ph);
+
+    const catTag = document.createElement("div");
+    catTag.className = "tile-cat";
+    catTag.textContent = getPostCat(p);
+    tile.appendChild(catTag);
+
+    const trashBtn = document.createElement("button");
+    trashBtn.type = "button";
+    trashBtn.className = "tile-trash";
+    trashBtn.textContent = trashMode ? "↩️" : "🗑️";
+    trashBtn.setAttribute("aria-label", trashMode ? "휴지통에서 복구" : "휴지통에 넣기");
+    trashBtn.onclick = function(e) {
+      e.stopPropagation();
+      trashFromGrid(p.shortcode, tile);
+    };
+    tile.appendChild(trashBtn);
+
+    tile.addEventListener("click", function() {
+      const idx = filteredPosts.findIndex(function(x) { return x.shortcode === p.shortcode; });
+      if (idx >= 0) openViewer(idx);
+    });
+
+    gridLoadObserver.observe(vid);
+    gridPlayObserver.observe(vid);
+    observedVideos.push(vid);
+    return tile;
+  }
+
+  function fillGridSlice(from, to) {
+    const grid = document.getElementById("grid");
+    const frag = document.createDocumentFragment();
+    for (let i = from; i < to && i < filteredPosts.length; i++) {
+      frag.appendChild(buildTile(filteredPosts[i]));
+    }
+    grid.appendChild(frag);
+  }
+
+  function updateSentinel() {
+    const grid = document.getElementById("grid");
+    const sent = document.getElementById("sentinel");
+    if (!filteredPosts.length) {
+      sent.textContent = trashMode ? "휴지통이 비어 있어요" : "표시할 릴스가 없어요";
+    } else if (grid.children.length < filteredPosts.length) {
+      sent.textContent = "불러오는 중...";
+    } else {
+      sent.textContent = "모두 봤어요";
+    }
+  }
+
+  function renderGrid(resetLimit) {
+    if (resetLimit) renderLimit = PAGE_SIZE;
+    const grid = document.getElementById("grid");
+    resetGridObservers();
+    grid.innerHTML = "";
+    if (!filteredPosts.length) {
+      const emp = document.createElement("div");
+      emp.className = "empty-state";
+      emp.textContent = trashMode ? "휴지통이 비어 있어요" : "표시할 릴스가 없어요";
+      grid.appendChild(emp);
+    } else {
+      fillGridSlice(0, Math.min(renderLimit, filteredPosts.length));
+    }
+    updateSentinel();
+  }
+
+  // Keep the grid in sync after trash / reclassify without resetting the scroll position.
+  function syncGridInPlace() {
+    const grid = document.getElementById("grid");
+    // Remove tiles that are no longer in filteredPosts
+    const wanted = new Set(filteredPosts.map(function(p) { return p.shortcode; }));
+    Array.from(grid.children).forEach(function(el) {
+      if (el.dataset && el.dataset.shortcode && !wanted.has(el.dataset.shortcode)) {
+        el.remove();
+      }
+    });
+    // Update category labels of remaining tiles
+    const bySc = {};
+    filteredPosts.forEach(function(p) { bySc[p.shortcode] = p; });
+    Array.from(grid.children).forEach(function(el) {
+      const sc = el.dataset && el.dataset.shortcode;
+      if (!sc) return;
+      const p = bySc[sc];
+      if (!p) return;
+      const tag = el.querySelector(".tile-cat");
+      if (tag) tag.textContent = getPostCat(p);
+    });
+    // Refill to keep the same rendered count (if new items became available)
+    if (filteredPosts.length) {
+      const emp = grid.querySelector(".empty-state");
+      if (emp) emp.remove();
+      while (grid.children.length < Math.min(renderLimit, filteredPosts.length)) {
+        const i = grid.children.length;
+        grid.appendChild(buildTile(filteredPosts[i]));
+      }
+    } else if (!grid.children.length) {
+      const emp = document.createElement("div");
+      emp.className = "empty-state";
+      emp.textContent = trashMode ? "휴지통이 비어 있어요" : "표시할 릴스가 없어요";
+      grid.appendChild(emp);
+    }
+    updateSentinel();
+  }
+
+  function pauseGridVideos() {
+    observedVideos.forEach(function(v) { try { v.pause(); } catch (e) {} });
+  }
+  function resumeVisibleGridVideos() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    observedVideos.forEach(function(v) {
+      const r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh && r.right > 0 && r.left < window.innerWidth) {
+        if (!v.getAttribute("src") && v.dataset.src) { v.src = v.dataset.src; try { v.load(); } catch (e) {} }
+        const pr = v.play();
+        if (pr && pr.catch) pr.catch(function() {});
+      }
+    });
+  }
+
+  const sentObserver = new IntersectionObserver(function(entries) {
+    if (!entries[0].isIntersecting) return;
+    const grid = document.getElementById("grid");
+    const current = grid.children.length;
+    if (current < filteredPosts.length) {
+      renderLimit = Math.min(filteredPosts.length, Math.max(renderLimit + PAGE_SIZE, current + PAGE_SIZE));
+      fillGridSlice(current, Math.min(renderLimit, filteredPosts.length));
+      updateSentinel();
+    }
+  });
+  sentObserver.observe(document.getElementById("sentinel"));
+
+  function trashFromGrid(sc, tileEl) {
+    const trash = getTrashSet();
+    if (trashMode) { trash.delete(sc); } else { trash.add(sc); }
+    saveTrashSet(trash);
+    computeFiltered();
+    renderCategories();
+    // animate/remove the tile, keep scroll position
+    if (tileEl) {
+      tileEl.classList.add("removing");
+      setTimeout(function() { tileEl.remove(); syncGridAfterQuickRemoval(); }, 120);
+    } else {
+      syncGridInPlace();
+    }
+  }
+  function syncGridAfterQuickRemoval() {
+    // re-sync everything without touching window scroll
+    const grid = document.getElementById("grid");
+    const bySc = {};
+    filteredPosts.forEach(function(p) { bySc[p.shortcode] = p; });
+    Array.from(grid.children).forEach(function(el) {
+      if (el.dataset && el.dataset.shortcode && !bySc[el.dataset.shortcode]) el.remove();
+    });
+    while (filteredPosts.length && grid.children.length < Math.min(renderLimit, filteredPosts.length)) {
+      grid.appendChild(buildTile(filteredPosts[grid.children.length]));
+    }
+    updateSentinel();
+  }
+
+  // ---------- fullscreen reels viewer ----------
+  const scroller = document.getElementById("reelsScroller");
+
+  function populateSlide(i) {
+    const p = filteredPosts[i];
+    if (!p) return null;
+    const slide = scroller.children[i];
+    if (!slide) return null;
+    if (slide.dataset.sc === p.shortcode && slide.dataset.populated === "1") {
+      // just refresh badge/actions
+      const badge = slide.querySelector(".reel-cat-badge");
+      if (badge) badge.textContent = "📁 " + getPostCat(p);
+      const trLabel = slide.querySelector(".act-trash-label");
+      if (trLabel) trLabel.textContent = trashMode ? "복구" : "휴지통";
+      const trIcon = slide.querySelector(".act-trash-icon");
+      if (trIcon) trIcon.textContent = trashMode ? "↩️" : "🗑️";
+      return slide;
+    }
+    slide.dataset.sc = p.shortcode;
+    slide.dataset.populated = "1";
+    slide.innerHTML = "";
+
+    const slot = document.createElement("div");
+    slot.className = "media-slot";
+    const loading = document.createElement("div");
+    loading.className = "slide-loading";
+    loading.textContent = "⏳";
+    slot.appendChild(loading);
+    slide.appendChild(slot);
+
+    const vid = document.createElement("video");
+    vid.muted = muted;
+    vid.defaultMuted = muted;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+    vid.preload = "auto";
+    vid.src = getVideoUrl(p);
+    vid.addEventListener("loadeddata", function() { if (loading.parentNode) loading.remove(); });
+    vid.addEventListener("error", function() {
+      loading.textContent = "재생할 수 없어요";
+      if (!loading.parentNode) slot.appendChild(loading);
+    });
+    vid.addEventListener("click", function() {
+      if (vid.paused) { const pr = vid.play(); if (pr && pr.catch) pr.catch(function() {}); }
+      else vid.pause();
+    });
+    slot.appendChild(vid);
+
+    const bottom = document.createElement("div");
+    bottom.className = "reel-overlay-bottom";
+    const badge = document.createElement("div");
+    badge.className = "reel-cat-badge";
+    badge.textContent = "📁 " + getPostCat(p);
+    bottom.appendChild(badge);
+    const link = document.createElement("a");
+    link.className = "reel-link";
+    link.href = p.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "인스타그램 원본 열기 ↗";
+    bottom.appendChild(link);
+    slide.appendChild(bottom);
+
+    const acts = document.createElement("div");
+    acts.className = "reel-actions";
+
+    const catBtn = document.createElement("button");
+    catBtn.type = "button";
+    catBtn.className = "act-btn";
+    catBtn.innerHTML = '<div class="act-circle">📁</div><span>재분류</span>';
+    catBtn.addEventListener("click", function() { openReclassify(p); });
+
+    const trBtn = document.createElement("button");
+    trBtn.type = "button";
+    trBtn.className = "act-btn";
+    trBtn.innerHTML = '<div class="act-circle danger act-trash-icon">' + (trashMode ? "↩️" : "🗑️") +
+      '</div><span class="act-trash-label">' + (trashMode ? "복구" : "휴지통") + '</span>';
+    trBtn.addEventListener("click", function() { handleReelTrash(p.shortcode); });
+
+    acts.appendChild(catBtn);
+    acts.appendChild(trBtn);
+    slide.appendChild(acts);
+    return slide;
+  }
+
+  function clearSlide(i) {
+    const slide = scroller.children[i];
+    if (!slide) return;
+    const v = slide.querySelector("video");
+    if (v) { try { v.pause(); } catch (e) {} v.removeAttribute("src"); try { v.load(); } catch (e) {} }
+    slide.innerHTML = "";
+    slide.dataset.populated = "0";
+    slide.dataset.sc = "";
+  }
+
+  function buildSlides() {
+    const prev = scroller.children.length;
+    scroller.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < filteredPosts.length; i++) {
+      const s = document.createElement("div");
+      s.className = "reel-slide";
+      s.dataset.idx = String(i);
+      s.dataset.populated = "0";
+      frag.appendChild(s);
+    }
+    scroller.appendChild(frag);
+  }
+
+  function setActive(idx) {
+    if (!filteredPosts.length) return;
+    idx = Math.max(0, Math.min(idx, filteredPosts.length - 1));
+    activeIdx = idx;
+    document.getElementById("reelsPos").textContent = (idx + 1) + " / " + filteredPosts.length;
+    const n = filteredPosts.length;
+    for (let j = 0; j < n; j++) {
+      const slide = scroller.children[j];
+      if (!slide) continue;
+      if (Math.abs(j - idx) <= WINDOW) {
+        populateSlide(j);
+      } else if (slide.dataset.populated === "1") {
+        clearSlide(j);
+      }
+    }
+    for (let j = Math.max(0, idx - WINDOW); j <= Math.min(n - 1, idx + WINDOW); j++) {
+      const slide = scroller.children[j];
+      if (!slide) continue;
+      const vid = slide.querySelector("video");
+      if (!vid) continue;
+      vid.muted = muted;
+      if (j === idx) {
+        const pr = vid.play();
+        if (pr && pr.catch) pr.catch(function() {});
+      } else {
+        vid.pause();
+      }
+    }
+  }
+
+  let scrollRaf = 0;
+  scroller.addEventListener("scroll", function() {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function() {
+      scrollRaf = 0;
+      if (!viewerOpen || !filteredPosts.length) return;
+      const slide = scroller.children[0];
+      const h = slide ? slide.offsetHeight : scroller.clientHeight;
+      if (!h) return;
+      const idx = Math.round(scroller.scrollTop / h);
+      if (idx !== activeIdx && idx >= 0 && idx < filteredPosts.length) {
+        setActive(idx);
+      }
+    });
+  }, { passive: true });
+
+  function scrollViewerTo(idx) {
+    // place scroll at idx immediately, then activate
+    const slide = scroller.children[idx];
+    const h = slide ? slide.offsetHeight : scroller.clientHeight;
+    scroller.scrollTop = idx * h;
+    // force layout
+    void scroller.scrollHeight;
+    setActive(idx);
+  }
+
+  function openViewer(idx) {
+    if (!filteredPosts.length) return;
+    idx = Math.max(0, Math.min(idx, filteredPosts.length - 1));
+    viewerOpen = true;
+    pauseGridVideos();
+    document.getElementById("reelsViewer").classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("reelsPos").textContent = (idx + 1) + " / " + filteredPosts.length;
+    buildSlides();
+    requestAnimationFrame(function() {
+      scrollViewerTo(idx);
+    });
+  }
+
+  function closeViewer() {
+    viewerOpen = false;
+    const vids = scroller.querySelectorAll("video");
+    vids.forEach(function(v) { try { v.pause(); } catch (e) {} v.removeAttribute("src"); });
+    document.getElementById("reelsViewer").classList.remove("open");
+    document.body.style.overflow = "";
+    scroller.innerHTML = "";
+    resumeVisibleGridVideos();
+  }
+
+  function rebuildViewerAt(idx) {
+    buildSlides();
+    scrollViewerTo(Math.max(0, Math.min(idx, filteredPosts.length - 1)));
+  }
+
+  function handleReelTrash(sc) {
+    const trash = getTrashSet();
+    if (trashMode) { trash.delete(sc); } else { trash.add(sc); }
+    saveTrashSet(trash);
+    const keepIdx = activeIdx;
+    computeFiltered();
+    renderCategories();
+    syncGridInPlace();
+    showToast(trashMode ? "휴지통에서 복구했어요" : "휴지통에 넣었어요");
+    if (!filteredPosts.length) { closeViewer(); return; }
+    rebuildViewerAt(Math.min(keepIdx, filteredPosts.length - 1));
+  }
+
+  // ---------- reclassify ----------
+  function openReclassify(p) {
+    reclassifyTarget = p;
+    const list = document.getElementById("catPickList");
+    list.innerHTML = "";
+    const cur = getPostCat(p);
+    document.getElementById("sheetSub").textContent = "현재: " + cur + " → 옮길 카테고리를 선택하세요";
+    allCategories.forEach(function(c) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-pick" + (c.name === cur ? " current" : "");
+      btn.innerHTML = "<span>" + c.name + "</span>" + (c.name === cur ? '<span class="cnt">✓</span>' : "");
+      btn.addEventListener("click", function() { applyReclassify(p, c.name); });
+      list.appendChild(btn);
+    });
+    document.getElementById("catSheet").classList.add("open");
+  }
+  function closeReclassify() {
+    document.getElementById("catSheet").classList.remove("open");
+    reclassifyTarget = null;
+  }
+
+  function applyReclassify(p, newCat) {
+    const cur = getPostCat(p);
+    if (cur === newCat) { closeReclassify(); return; }
+    const ov = getOverrides();
+    ov[p.shortcode] = newCat;
+    saveOverrides(ov);
+    closeReclassify();
+    const keepIdx = activeIdx;
+    computeFiltered();
+    renderCategories();
+    syncGridInPlace();
+    showToast("'" + newCat + "'(으)로 옮겼어요");
+    if (!viewerOpen) return;
+    if (!filteredPosts.length) { closeViewer(); return; }
+    const atIdx = filteredPosts[keepIdx];
+    if (atIdx && atIdx.shortcode === p.shortcode) {
+      // same position: keep playing, just refresh the badge
+      const slide = scroller.children[keepIdx];
+      if (slide) populateSlide(keepIdx);
+    } else {
+      // this reel left the current filter → show the reel that now sits at this index
+      rebuildViewerAt(Math.min(keepIdx, filteredPosts.length - 1));
+    }
+  }
+
+  // ---------- global controls ----------
+  function updateAll() {
+    document.getElementById("trashViewBtn").classList.toggle("active", trashMode);
+    computeFiltered();
+    renderCategories();
+    renderGrid(true);
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("trashViewBtn").onclick = function() {
+    trashMode = !trashMode;
+    updateAll();
+  };
+  document.getElementById("closeViewerBtn").onclick = closeViewer;
+  document.getElementById("closeSheetBtn").onclick = closeReclassify;
+  document.getElementById("catSheet").addEventListener("click", function(e) {
+    if (e.target === document.getElementById("catSheet")) closeReclassify();
+  });
+  document.getElementById("muteToggleBtn").onclick = function() {
+    muted = !muted;
+    document.getElementById("muteToggleBtn").textContent = muted ? "🔇" : "🔊";
+    const slide = scroller.children[activeIdx];
+    const vid = slide && slide.querySelector("video");
+    if (vid) { vid.muted = muted; if (!muted) { const pr = vid.play(); if (pr && pr.catch) pr.catch(function() {}); } }
+  };
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden) {
+      pauseGridVideos();
+      const v = scroller.querySelector("video");
+      if (v) v.pause();
+    } else if (!viewerOpen) {
+      resumeVisibleGridVideos();
+    }
+  });
+
+  // ---------- boot ----------
+  fetch("posts.json", { cache: "no-store" })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      allCategories = data.categories || [];
+      allPosts = data.posts || [];
+      updateAll();
+    })
+    .catch(function(err) {
+      document.getElementById("totalBadge").textContent = "로드 실패";
+      document.getElementById("sentinel").textContent = "posts.json을 불러오지 못했어요. 잠시 후 다시 열어 주세요.";
+    });
+})();
+</script>
+</body>
+</html>
