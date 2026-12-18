@@ -553,10 +553,19 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
     gridLoadObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         const vid = entry.target;
-        if (!entry.isIntersecting) return;
-        if (!vid.getAttribute("src") && vid.dataset.src) {
-          vid.src = vid.dataset.src;
-          try { vid.load(); } catch (e) {}
+        if (entry.isIntersecting) {
+          if (!vid.getAttribute("src") && vid.dataset.src) {
+            vid.src = vid.dataset.src;
+            try { vid.load(); } catch (e) {}
+          }
+        } else {
+          // Left the preload margin: stop downloading so fast scrolling does not
+          // pile up hundreds of video requests.
+          try { vid.pause(); } catch (e) {}
+          if (vid.getAttribute("src")) {
+            vid.removeAttribute("src");
+            try { vid.load(); } catch (e) {}
+          }
         }
       });
     }, { rootMargin: "500px 0px" });
@@ -711,7 +720,13 @@ button { font-family: inherit; color: inherit; border: 0; background: none; curs
   }
 
   function pauseGridVideos() {
-    observedVideos.forEach(function(v) { try { v.pause(); } catch (e) {} });
+    observedVideos.forEach(function(v) {
+      try { v.pause(); } catch (e) {}
+      if (v.getAttribute("src")) {
+        v.removeAttribute("src");
+        try { v.load(); } catch (e) {}
+      }
+    });
   }
   function resumeVisibleGridVideos() {
     const vh = window.innerHeight || document.documentElement.clientHeight;
