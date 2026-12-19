@@ -3788,7 +3788,7 @@ function openDetail(id, opt){
     +'<span class="pill" style="background:'+c.tint+';border-color:transparent;color:'+c.color+'">'+c.emoji+' '+c.name+'</span></div>';
   h+='<h2 class="dt-title">'+it.t+'</h2>';
   h+='<p class="dt-line">'+it.line+'</p>';
-  const buyHint='‘'+t.cartBtn.replace('🧺 ','')+'’에서 추천 상품 바로 구매!';
+  const buyHint='‘'+t.cartBtn+'’에서 추천 상품 바로 구매!';
   h+='<div class="sect"><h4>🧺 준비물 <span class="n">'+it.mat.length+'</span><span class="buy-hint">'+buyHint+'</span></h4><ul class="mat">';
   it.mat.forEach((m,i)=>{
     const on=S.prep.has(it.id+'_'+i);
